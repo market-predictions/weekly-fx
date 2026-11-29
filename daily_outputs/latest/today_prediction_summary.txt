@@ -1,7 +1,7 @@
 # today_prediction_summary
 
 prediction_score_version: v5.5_prediction_quality_v2
-prediction_reference_timestamp: 2026-11-29 15:27:59
+prediction_reference_timestamp: 2026-11-29 20:54:36
 snapshot_date: 2026-11-29
 prediction_top_n: 8
 
@@ -14,19 +14,19 @@ prediction_top_n: 8
 - shadow_watchlist_rows_in_prediction_snapshot: 0
 
 ## ranking
-1. USDCHF | side=SHORT | grade10=4.68 | grade100=46.8 | band=C | entry=0.8362 | sl=0.8368 | tp1=0.8354 | tp2=0.8348
-2. AUDNZD | side=LONG | grade10=3.93 | grade100=39.3 | band=D | entry=1.2159 | sl=1.2149 | tp1=1.217 | tp2=1.2179
-3. AUDCHF | side=SHORT | grade10=3.56 | grade100=35.6 | band=D | entry=0.5558 | sl=0.5565 | tp1=0.5549 | tp2=0.5543
-4. USDJPY | side=LONG | grade10=2.87 | grade100=28.7 | band=D | entry=159.584 | sl=159.46 | tp1=159.735 | tp2=159.852
-5. CADJPY | side=SHORT | grade10=2.19 | grade100=21.9 | band=E | entry=112.013 | sl=112.122 | tp1=111.881 | tp2=111.778
-6. EURGBP | side=LONG | grade10=1.2 | grade100=12.0 | band=E | entry=0.8346 | sl=0.8335 | tp1=0.8359 | tp2=0.8368
-7. EURAUD | side=LONG | grade10=1.17 | grade100=11.7 | band=E | entry=1.6449 | sl=1.6413 | tp1=1.6494 | tp2=1.6528
-8. GBPJPY | side=LONG | grade10=1.12 | grade100=11.2 | band=E | entry=209.035 | sl=208.872 | tp1=209.233 | tp2=209.386
-9. USDCAD | side=LONG | grade10=1.07 | grade100=10.7 | band=E | entry=1.4247 | sl=1.4236 | tp1=1.4261 | tp2=1.4272
-10. GBPUSD | side=LONG | grade10=0.71 | grade100=7.1 | band=E | entry=1.3099 | sl=1.3089 | tp1=1.3111 | tp2=1.3121
-11. NZDCAD | side=LONG | grade10=0.58 | grade100=5.8 | band=E | entry=0.7788 | sl=0.7782 | tp1=0.7796 | tp2=0.7801
-12. AUDUSD | side=LONG | grade10=0.36 | grade100=3.6 | band=E | entry=0.6646 | sl=0.6641 | tp1=0.6652 | tp2=0.6657
-13. EURJPY | side=LONG | grade10=0.36 | grade100=3.6 | band=E | entry=174.471 | sl=174.335 | tp1=174.637 | tp2=174.766
-14. EURUSD | side=LONG | grade10=0.1 | grade100=1.0 | band=E | entry=1.0932 | sl=1.0921 | tp1=1.0946 | tp2=1.0957
-15. GBPCAD | side=LONG | grade10=0.09 | grade100=0.9 | band=E | entry=1.8663 | sl=1.8648 | tp1=1.868 | tp2=1.8694
-16. EURCHF | side=LONG | grade10=0.0 | grade100=0.0 | band=E | entry=0.9141 | sl=0.9121 | tp1=0.9165 | tp2=0.9184
+1. EURCHF | side=SHORT | grade10=5.06 | grade100=50.6 | band=C | entry=0.9146 | sl=0.9155 | tp1=0.9136 | tp2=0.9127
+2. GBPCAD | side=SHORT | grade10=5.06 | grade100=50.6 | band=C | entry=1.8664 | sl=1.8679 | tp1=1.8646 | tp2=1.8632
+3. USDCAD | side=SHORT | grade10=4.75 | grade100=47.5 | band=C | entry=1.4244 | sl=1.4256 | tp1=1.4231 | tp2=1.422
+4. AUDNZD | side=LONG | grade10=4.65 | grade100=46.5 | band=C | entry=1.2179 | sl=1.217 | tp1=1.2191 | tp2=1.22
+5. NZDCAD | side=SHORT | grade10=4.16 | grade100=41.6 | band=C | entry=0.7787 | sl=0.78 | tp1=0.7772 | tp2=0.776
+6. EURAUD | side=SHORT | grade10=3.79 | grade100=37.9 | band=D | entry=1.6442 | sl=1.6462 | tp1=1.6417 | tp2=1.6398
+7. CADJPY | side=LONG | grade10=3.75 | grade100=37.5 | band=D | entry=112.046 | sl=111.959 | tp1=112.151 | tp2=112.232
+8. AUDUSD | side=LONG | grade10=3.44 | grade100=34.4 | band=D | entry=0.6653 | sl=0.6648 | tp1=0.6659 | tp2=0.6664
+9. EURUSD | side=SHORT | grade10=3.17 | grade100=31.7 | band=D | entry=1.0936 | sl=1.0945 | tp1=1.0926 | tp2=1.0918
+10. USDJPY | side=LONG | grade10=2.59 | grade100=25.9 | band=D | entry=159.558 | sl=159.434 | tp1=159.709 | tp2=159.826
+11. EURGBP | side=SHORT | grade10=2.2 | grade100=22.0 | band=E | entry=0.8351 | sl=0.8357 | tp1=0.8343 | tp2=0.8337
+12. GBPJPY | side=LONG | grade10=1.88 | grade100=18.8 | band=E | entry=208.947 | sl=208.784 | tp1=209.144 | tp2=209.298
+13. GBPUSD | side=LONG | grade10=1.77 | grade100=17.7 | band=E | entry=1.3103 | sl=1.3093 | tp1=1.3115 | tp2=1.3125
+14. AUDCHF | side=LONG | grade10=1.56 | grade100=15.6 | band=E | entry=0.5561 | sl=0.555 | tp1=0.5574 | tp2=0.5584
+15. USDCHF | side=LONG | grade10=1.08 | grade100=10.8 | band=E | entry=0.8363 | sl=0.8357 | tp1=0.8371 | tp2=0.8377
+16. EURJPY | side=SHORT | grade10=1.01 | grade100=10.1 | band=E | entry=174.477 | sl=174.776 | tp1=174.113 | tp2=173.831
