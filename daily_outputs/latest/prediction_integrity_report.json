@@ -2,8 +2,8 @@
   "snapshot_meta": {
     "prediction_enabled": true,
     "prediction_score_version": "v5.5_prediction_quality_v2",
-    "prediction_reference_timestamp": "2026-12-04 21:11:45",
-    "snapshot_date": "2026-12-04",
+    "prediction_reference_timestamp": "2026-12-05 15:33:25",
+    "snapshot_date": "2026-12-05",
     "prediction_input_fields": [
       "Instrument",
       "Preferred_Side",
