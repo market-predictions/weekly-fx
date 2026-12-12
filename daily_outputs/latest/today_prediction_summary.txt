@@ -1,7 +1,7 @@
 # today_prediction_summary
 
 prediction_score_version: v5.5_prediction_quality_v2
-prediction_reference_timestamp: 2026-12-12 06:08:10
+prediction_reference_timestamp: 2026-12-12 22:01:33
 snapshot_date: 2026-12-12
 prediction_top_n: 8
 
@@ -11,22 +11,22 @@ prediction_top_n: 8
 - prediction_uses_historical_outcome_fields: False
 - prediction_forbidden_fields_nonnull_count: 0
 - primary_shortlist_rows_in_prediction_snapshot: 0
-- shadow_watchlist_rows_in_prediction_snapshot: 0
+- shadow_watchlist_rows_in_prediction_snapshot: 1
 
 ## ranking
-1. NZDCAD | side=LONG | grade10=4.77 | grade100=47.7 | band=C | entry=0.7741 | sl=0.7735 | tp1=0.7748 | tp2=0.7754
-2. CADJPY | side=LONG | grade10=4.55 | grade100=45.5 | band=C | entry=112.263 | sl=112.175 | tp1=112.37 | tp2=112.453
-3. USDCHF | side=LONG | grade10=4.2 | grade100=42.0 | band=C | entry=0.863 | sl=0.8596 | tp1=0.8671 | tp2=0.8703
-4. GBPUSD | side=SHORT | grade10=4.01 | grade100=40.1 | band=C | entry=1.2922 | sl=1.2932 | tp1=1.291 | tp2=1.29
-5. EURJPY | side=SHORT | grade10=3.94 | grade100=39.4 | band=D | entry=174.039 | sl=174.245 | tp1=173.789 | tp2=173.595
-6. EURUSD | side=SHORT | grade10=3.9 | grade100=39.0 | band=D | entry=1.0777 | sl=1.08 | tp1=1.075 | tp2=1.0729
-7. GBPJPY | side=SHORT | grade10=3.28 | grade100=32.8 | band=D | entry=208.512 | sl=208.676 | tp1=208.313 | tp2=208.158
-8. USDJPY | side=LONG | grade10=2.83 | grade100=28.3 | band=D | entry=161.413 | sl=161.287 | tp1=161.565 | tp2=161.684
-9. AUDUSD | side=SHORT | grade10=2.49 | grade100=24.9 | band=E | entry=0.6524 | sl=0.6537 | tp1=0.6508 | tp2=0.6495
-10. USDCAD | side=SHORT | grade10=1.97 | grade100=19.7 | band=E | entry=1.4382 | sl=1.4405 | tp1=1.4355 | tp2=1.4334
-11. AUDNZD | side=SHORT | grade10=1.82 | grade100=18.2 | band=E | entry=1.212 | sl=1.213 | tp1=1.2109 | tp2=1.21
-12. EURAUD | side=SHORT | grade10=1.57 | grade100=15.7 | band=E | entry=1.6529 | sl=1.6543 | tp1=1.6513 | tp2=1.6501
-13. GBPCAD | side=SHORT | grade10=1.41 | grade100=14.1 | band=E | entry=1.8583 | sl=1.8611 | tp1=1.8549 | tp2=1.8523
-14. EURGBP | side=LONG | grade10=0.72 | grade100=7.2 | band=E | entry=0.8345 | sl=0.8338 | tp1=0.8353 | tp2=0.8359
-15. AUDCHF | side=SHORT | grade10=0.24 | grade100=2.4 | band=E | entry=0.5635 | sl=0.5646 | tp1=0.5622 | tp2=0.5612
-16. EURCHF | side=SHORT | grade10=0.0 | grade100=0.0 | band=E | entry=0.9314 | sl=0.9348 | tp1=0.9272 | tp2=0.924
+1. EURGBP | side=SHORT | grade10=4.96 | grade100=49.6 | band=C | entry=0.8344 | sl=0.835 | tp1=0.8336 | tp2=0.8329
+2. CADJPY | side=SHORT | grade10=4.88 | grade100=48.8 | band=C | entry=112.171 | sl=112.408 | tp1=111.884 | tp2=111.661
+3. NZDCAD | side=LONG | grade10=4.72 | grade100=47.2 | band=C | entry=0.7742 | sl=0.7736 | tp1=0.7749 | tp2=0.7755
+4. GBPCAD | side=LONG | grade10=4.42 | grade100=44.2 | band=C | entry=1.8597 | sl=1.8583 | tp1=1.8615 | tp2=1.8628
+5. USDJPY | side=SHORT | grade10=4.32 | grade100=43.2 | band=C | entry=161.317 | sl=161.443 | tp1=161.164 | tp2=161.045
+6. AUDCHF | side=SHORT | grade10=4.03 | grade100=40.3 | band=C | entry=0.5623 | sl=0.5631 | tp1=0.5613 | tp2=0.5606
+7. AUDUSD | side=SHORT | grade10=3.37 | grade100=33.7 | band=D | entry=0.6518 | sl=0.6523 | tp1=0.6512 | tp2=0.6507
+8. EURAUD | side=LONG | grade10=3.37 | grade100=33.7 | band=D | entry=1.6548 | sl=1.6532 | tp1=1.6567 | tp2=1.6582
+9. EURCHF | side=LONG | grade10=2.19 | grade100=21.9 | band=E | entry=0.9305 | sl=0.9286 | tp1=0.9327 | tp2=0.9345
+10. USDCHF | side=LONG | grade10=2.15 | grade100=21.5 | band=E | entry=0.8624 | sl=0.8605 | tp1=0.8646 | tp2=0.8664
+11. USDCAD | side=LONG | grade10=2.01 | grade100=20.1 | band=E | entry=1.438 | sl=1.4369 | tp1=1.4394 | tp2=1.4404
+12. AUDNZD | side=SHORT | grade10=1.66 | grade100=16.6 | band=E | entry=1.2113 | sl=1.2124 | tp1=1.2099 | tp2=1.2089
+13. GBPJPY | side=LONG | grade10=1.57 | grade100=15.7 | band=E | entry=208.609 | sl=208.446 | tp1=208.807 | tp2=208.962
+14. EURUSD | side=LONG | grade10=1.45 | grade100=14.5 | band=E | entry=1.0789 | sl=1.0781 | tp1=1.08 | tp2=1.0808
+15. GBPUSD | side=LONG | grade10=0.17 | grade100=1.7 | band=E | entry=1.2932 | sl=1.2922 | tp1=1.2945 | tp2=1.2954
+16. EURJPY | side=LONG | grade10=0.0 | grade100=0.0 | band=E | entry=174.037 | sl=173.901 | tp1=174.203 | tp2=174.331
