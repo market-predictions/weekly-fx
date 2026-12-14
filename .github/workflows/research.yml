@@ -1,4 +1,4 @@
-name: Rule research (temporary)
+name: Rebuild evidence (temporary)
 
 # One-off on the rebuild branch: candidate rules chosen on 2007–2016, tested on 2017–2026.
 # Removed again before merge.
@@ -19,11 +19,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q -r requirements.txt
-      - run: python -m v2.research
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libpango-1.0-0 libpangoft2-1.0-0 >/dev/null
+          pip install -q -r requirements.txt
+      - run: rm -rf v2/evidence/report_* && python -m v2.backfill
+      - run: python -m v2.simulate
+      - run: python -m v2.acceptance
       - name: Save on branch
         run: |
           git config user.name "weekly-fx-review-bot"
           git config user.email "weekly-fx-review-bot@users.noreply.github.com"
-          git add -f v2/evidence/research_rules.json
-          git commit -m "Rule research: results" && git push origin HEAD:${{ github.ref_name }}
+          git add -A -f v2/state v2/evidence
+          git commit -m "Backfill, historical test and report with the new rules" && git push origin HEAD:${{ github.ref_name }}

@@ -14,8 +14,11 @@ benchmark:
   label_en: "100% euro at the ECB rate"
 
 slots:
-  count: 4                 # at most 4 foreign currencies
-  weight_each: 0.12        # 12% each, so at most 48% outside the euro
+  # 2026-12-14: owner wants more dynamism and the pursuit of alpha. Chosen with v2/research.py on 2007–2016
+  # only (best return per unit of risk among 8 candidates fixed in advance), then tested once on 2017–2026:
+  # see evidence/research_rules.json. Was 4 × 12%.
+  count: 3                 # at most 3 foreign currencies
+  weight_each: 0.33        # 33% each: fully invested when 3 currencies qualify, otherwise the rest stays in euro
   hold_rank: 6             # a holding stays while it ranks in the top 6 and its trend is up
   replacement_margin_pts: 20
   trend_exit_confirm_weeks: 2

@@ -13,7 +13,7 @@ A euro account that may hold balances in other currencies. Long only, no leverag
 - **Universe:** USD, GBP, JPY, CHF, AUD, CAD, NZD, SEK, NOK, MXN (`universe.yml`).
 - **Score (0–100):** half the percentile rank of the policy-rate gap with the euro (carry), half the average
   percentile rank of the 3-, 6- and 12-month return against holding euros, interest included.
-- **Holdings:** at most 4 currencies of 12% (≤ 48% outside the euro). A currency enters when it ranks best and
+- **Holdings:** at most 3 currencies of 33% (fully invested when three qualify; otherwise the rest stays in euros). A currency enters when it ranks best and
   its trend is up (excess-return index above its 200-day average); it stays while it ranks in the top 6 and its
   trend holds (exit after 2 weekly closes below). A newcomer replaces the weakest holding only with ≥ 20 points more.
   At most 2 changes a week; resize only when > 3 points off target. 5 bp cost per exchange.
@@ -44,6 +44,7 @@ A euro account that may hold balances in other currencies. Long only, no leverag
 | `run_weekly.py` | The weekly cycle above |
 | `backfill.py` | (Re)start the portfolio from `track_record_start` with the same code |
 | `simulate.py` | Historical test since 2007 → `evidence/simulation.json` |
+| `research.py` | Candidate rules chosen on 2007–2016, tested on 2017–2026 → `evidence/research_rules.json` |
 | `acceptance.py` | Checks against `OUTCOME.md` (`python -m v2.acceptance`) |
 
 ## Operating
