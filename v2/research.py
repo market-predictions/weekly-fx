@@ -20,15 +20,22 @@ from v2 import run_weekly as W
 from v2.backfill import wednesdays
 from v2.simulate import SPLIT, period
 
-GRID = [  # (label, slots, weight each, carry weight)
-    ("4x12 mix", 4, 0.12, 0.5),
-    ("4x20 mix", 4, 0.20, 0.5),
-    ("4x25 mix", 4, 0.25, 0.5),
-    ("3x33 mix", 3, 0.33, 0.5),
-    ("4x25 carry", 4, 0.25, 1.0),
-    ("4x25 momentum", 4, 0.25, 0.0),
-    ("3x33 carry", 3, 0.33, 1.0),
-    ("3x33 momentum", 3, 0.33, 0.0),
+GRID = [  # (label, long slots, long weight each, carry weight, short slots, short weight each) — fixed before running
+    # round 1 (long only)
+    ("4x12 mix", 4, 0.12, 0.5, 0, 0.0),
+    ("4x20 mix", 4, 0.20, 0.5, 0, 0.0),
+    ("4x25 mix", 4, 0.25, 0.5, 0, 0.0),
+    ("3x33 mix", 3, 0.33, 0.5, 0, 0.0),
+    ("4x25 carry", 4, 0.25, 1.0, 0, 0.0),
+    ("4x25 momentum", 4, 0.25, 0.0, 0, 0.0),
+    ("3x33 carry", 3, 0.33, 1.0, 0, 0.0),
+    ("3x33 momentum", 3, 0.33, 0.0, 0, 0.0),
+    # round 2 (2026-12-14, owner allowed borrowing currencies): long-short, gross exposure at most 2x
+    ("3L3S x33 mix", 3, 0.33, 0.5, 3, 0.33),
+    ("3L3S x33 carry", 3, 0.33, 1.0, 3, 0.33),
+    ("3L3S x33 momentum", 3, 0.33, 0.0, 3, 0.33),
+    ("3L3S x20 mix", 3, 0.20, 0.5, 3, 0.20),
+    ("2L2S x25 mix", 2, 0.25, 0.5, 2, 0.25),
 ]
 MAX_DD_TRAIN = -25.0
 
@@ -49,16 +56,17 @@ def run(fetch_from: str = "2005-01-01", start: str = "2007-01-03") -> dict:
         last = max(max(s) for s in m.fx_dates.values())
         weeks = wednesdays(date.fromisoformat(start), date.fromisoformat(last))
         rows = []
-        for label, n, w, cw in GRID:
+        for label, n, w, cw, ns, ws in GRID:
             pol = copy.deepcopy(pol0)
             pol["slots"]["count"], pol["slots"]["weight_each"], pol["scoring"]["carry_weight"] = n, w, cw
+            pol["shorts"] = {"count": ns, "weight_each": ws}
             st = tmp / label.replace(" ", "_")
             st.mkdir()
             for d in weeks:
                 B.step(m, pol, uni["currencies"], st, d, "research")
             hist = B.read(st, "history.csv")
             tr, te = period(hist, hist[0]["date"], SPLIT), period(hist, SPLIT, hist[-1]["date"])
-            rows.append({"label": label, "slots": n, "weight_each": w, "carry_weight": cw,
+            rows.append({"label": label, "slots": n, "weight_each": w, "carry_weight": cw, "short_slots": ns, "short_weight_each": ws,
                          "train": tr, "test": te, "train_ratio": sharpe(tr), "test_ratio": sharpe(te),
                          "whole": period(hist, hist[0]["date"], hist[-1]["date"])})
             print(f"RESEARCH {label}: train {tr['portfolio']} ratio {sharpe(tr)} | test {te['portfolio']} ratio {sharpe(te)}", flush=True)

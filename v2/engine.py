@@ -168,56 +168,78 @@ class Decision:
     selected: list[str] = field(default_factory=list)
 
 
-def decide(m: Market, d: str, units: dict[str, float], cash: float, pol: dict, sc: dict) -> Decision:
-    sl = pol["slots"]
-    n, w_each = sl["count"], sl["weight_each"]
-    by = {r["id"]: r for r in sc["ranked"]}
-    v = nav(m, units, cash, d)
-    held = sorted(c for c, u in units.items() if u > 0)
+def _mirror(ranked: list[dict]) -> list[dict]:
+    """The same scan seen from the short side: weakest first, a downtrend counts as 'with the trend'."""
+    n = len(ranked)
+    out = []
+    for r in reversed(ranked):
+        x = dict(r)
+        x["rank"], x["score"] = n + 1 - r["rank"], 100 - r["score"]
+        x["trend_up"] = None if r["trend_up"] is None else not r["trend_up"]
+        x["trend_up_prev"] = None if r["trend_up_prev"] is None else not r["trend_up_prev"]
+        out.append(x)
+    return out
 
-    # 1. Which holdings stay
+
+def _side(ranked: list[dict], held: list[str], n: int, sl: dict, n_ranked: int, side: str) -> tuple[list[dict], list[dict]]:
+    """Which holdings on one side stay, which new ones enter, and why the others leave."""
+    by = {r["id"]: r for r in ranked}
     exits, kept = [], []
     for c in held:
         r = by.get(c)
         if r is None:
-            exits.append({"id": c, "why": "not_rankable", "params": {}})
+            exits.append({"id": c, "why": "not_rankable", "params": {}, "side": side})
         elif not r["trend_up"] and (sl["trend_exit_confirm_weeks"] < 2 or r["trend_up_prev"] is False):
-            exits.append({"id": c, "why": "trend_down", "params": {"rank": r["rank"]}})
+            exits.append({"id": c, "why": "trend_down" if side == "long" else "trend_up", "params": {"rank": r["rank"]}, "side": side})
         elif r["rank"] > sl["hold_rank"]:
-            exits.append({"id": c, "why": "rank_dropped", "params": {"rank": r["rank"], "n": sc["n_ranked"], "keep": sl["hold_rank"]}})
+            exits.append({"id": c, "why": "rank_dropped", "params": {"rank": r["rank"], "n": n_ranked, "keep": sl["hold_rank"]}, "side": side})
         else:
             kept.append(r)
     kept.sort(key=lambda r: r["rank"])
-
-    # 2. Fill free slots with the best ranked currencies in an uptrend
     sel = list(kept)
-    for r in sc["ranked"]:
+    for r in ranked:
         if len(sel) >= n:
             break
         if r["id"] not in held and r["trend_up"]:
             sel.append(r)
-
-    # 3. Full book: replace the weakest holding only by a clearly better currency
-    if len(kept) == n:
+    if n and len(kept) == n:
         weakest = max(kept, key=lambda r: r["rank"])
-        for r in sc["ranked"]:
+        for r in ranked:
             if r["id"] in held or not r["trend_up"]:
                 continue
             if r["score"] >= weakest["score"] + sl["replacement_margin_pts"]:
                 sel = [k for k in kept if k is not weakest] + [r]
-                exits.append({"id": weakest["id"], "why": "replaced",
+                exits.append({"id": weakest["id"], "why": "replaced", "side": side,
                               "params": {"new_id": r["id"], "new_score": r["score"], "old_score": weakest["score"], "margin": sl["replacement_margin_pts"]}})
             break
+    return sel, exits
 
+
+def decide(m: Market, d: str, units: dict[str, float], cash: float, pol: dict, sc: dict) -> Decision:
+    sl = pol["slots"]
+    n, w_each = sl["count"], sl["weight_each"]
+    sh = pol.get("shorts") or {"count": 0, "weight_each": 0.0}
+    by = {r["id"]: r for r in sc["ranked"]}
+    v = nav(m, units, cash, d)
+    longs = sorted(c for c, u in units.items() if u > 0)
+    shorts = sorted(c for c, u in units.items() if u < 0)
+    held = longs + shorts
+    sel_l, ex_l = _side(sc["ranked"], longs, n, sl, sc["n_ranked"], "long")
+    sel_s, ex_s = _side(_mirror(sc["ranked"]), shorts, sh["count"], sl, sc["n_ranked"], "short")
+    taken = {r["id"] for r in sel_l}
+    sel_s = [r for r in sel_s if r["id"] not in taken]
+    exits = ex_l + ex_s
+    sel = sel_l
     targets = {r["id"]: w_each for r in sel}
-    dec = Decision(d, v, {}, selected=[r["id"] for r in sel])
+    targets.update({r["id"]: -sh["weight_each"] for r in sel_s})
+    dec = Decision(d, v, {}, selected=[r["id"] for r in sel] + [r["id"] for r in sel_s])
 
     # 4. Changes: exits first, then entries by rank; at most N per week
     changes = [(0, "exit", e["id"], e) for e in exits if e["id"] not in targets]
     changes += [(1 + by[c]["rank"] / 100, "entry", c,
-                 {"id": c, "why": "selected", "params": {"rank": by[c]["rank"], "n": sc["n_ranked"], "score": by[c]["score"],
-                                                         "carry_pts": by[c]["carry_pts"]}})
-                for c in targets if c not in held]
+                 {"id": c, "why": "selected" if t > 0 else "selected_short", "params": {"rank": by[c]["rank"], "n": sc["n_ranked"], "score": by[c]["score"],
+                                                                         "carry_pts": by[c]["carry_pts"]}})
+                for c, t in targets.items() if c not in held]
     changes.sort(key=lambda x: x[0])
     lim = pol["turnover"]["max_currency_changes_per_week"]
     allowed, later = changes[:lim], changes[lim:]
@@ -248,12 +270,12 @@ def decide(m: Market, d: str, units: dict[str, float], cash: float, pol: dict, s
         reason = info or {"id": c, "why": "resize", "params": {"weight_pct": round(cur_v / v * 100, 1), "target_pct": round(tgt * 100, 1),
                                                                  "band_pts": pol["turnover"]["rebalance_band_pts"]}}
         if diff < 0:
-            u = units[c] if tgt == 0 else round(-diff * px, 2)
+            u = units[c] if (tgt == 0 and units.get(c, 0) > 0) else round(-diff * px, 2)
             amt = round(u / px, 2)
             orders.append({"id": c, "side": "sell", "units": u, "per_eur": px, "amount_eur": amt, "cost_eur": round(amt * bps, 2), "kind": kind or "resize", "reason": reason})
         else:
-            amt = round(diff, 2)
-            orders.append({"id": c, "side": "buy", "units": round(amt * px, 2), "per_eur": px, "amount_eur": amt, "cost_eur": round(amt * bps, 2), "kind": kind or "resize", "reason": reason})
+            amt = round(-units[c] / px, 2) if (tgt == 0 and units.get(c, 0) < 0) else round(diff, 2)
+            orders.append({"id": c, "side": "buy", "units": round(-units[c], 2) if (tgt == 0 and units.get(c, 0) < 0) else round(amt * px, 2), "per_eur": px, "amount_eur": amt, "cost_eur": round(amt * bps, 2), "kind": kind or "resize", "reason": reason})
     # Buys never exceed the euro cash available after sells (no borrowing); keep 1% as a buffer for costs.
     avail = cash + sum(o["amount_eur"] - o["cost_eur"] for o in orders if o["side"] == "sell") - 0.01 * v
     need = sum(o["amount_eur"] + o["cost_eur"] for o in orders if o["side"] == "buy")
@@ -274,7 +296,7 @@ def apply(units: dict[str, float], cash: float, trades: list[dict]) -> tuple[dic
     u, c = dict(units), cash
     for t in trades:
         if t["side"] == "sell":
-            u[t["id"]] = round(u[t["id"]] - t["units"], 2)
+            u[t["id"]] = round(u.get(t["id"], 0) - t["units"], 2)
             c = round(c + t["amount_eur"] - t["cost_eur"], 2)
         else:
             u[t["id"]] = round(u.get(t["id"], 0) + t["units"], 2)
