@@ -23,6 +23,7 @@ beslisregels of benchmark wijzigen (`v2/policy.yml`) · valuta's toevoegen of ve
 ## Besluiten
 - 2026-12-14 — Herbouw v2 op het model van `weekly-etf-eu`; oude opzet verwijderd (staat in de git-historie van `main` vóór deze wijziging). Eigenaar: "ga verder op basis van jouw aanbevelingen". Daarmee vastgesteld: basisvaluta EUR · alleen long, geen hefboom · universum G10 + MXN · benchmark 100% euro tegen de ECB-rente · donderdag, NL + EN · nieuwe start per 7 januari 2026, eerdere weken met dezelfde regels berekend · dagelijkse `prediction.py` en technische overlay gestopt (horen niet bij dit product).
 - 2026-12-14 — Eigenaar wil meer dynamiek en streven naar alpha, met redelijke demping. Regels naar 3 valuta's × 33% (gekozen op 2007–2016, getoetst op 2017–2026: +2,49%/jaar tegen 1,30% voor euro's, volatiliteit 5,5%, grootste daling −14%; `v2/evidence/research_rules.json`). Geen aantoonbare alpha: het verschil valt binnen de statistische ruis.
+- 2026-12-14 — Long-short onderzocht op verzoek van de eigenaar (5 varianten, max. 2x bruto, zelfde train/test): geen enkele variant beter dan long-only; beste test +1,68%/jaar bij −11% daling, momentum long-short −0,68%/jaar. Niet ingevoerd; de engine kan het wel (`shorts` in policy, standaard uit).
 - 2026-12-14 — Bronnen: ECB-referentiekoersen (primair), Yahoo (controle), BIS-beleidsrentes. Twelve Data niet meer nodig.
 - 2026-11-15 — Overgestapt op het outcome-first model (control-plane).
 - 2026-11-15 — Eigen product, los van `daily-fx` (dagelijks). Niet samenvoegen.
