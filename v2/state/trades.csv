@@ -1,0 +1,7 @@
+date,side,ccy,units,per_eur,amount_eur,cost_eur,reason
+2026-01-07,buy,MXN,252108.0,21.009,12000.0,6.0,"selected: rank=1, n=10, score=98, carry_pts=5.0"
+2026-01-07,buy,NOK,141102.0,11.7585,12000.0,6.0,"selected: rank=2, n=10, score=70, carry_pts=2.0"
+2026-01-14,buy,AUD,20985.54,1.745,12026.1,6.01,"selected: rank=4, n=10, score=63, carry_pts=1.6"
+2026-01-14,buy,GBP,10424.22,0.8668,12026.1,6.01,"selected: rank=3, n=10, score=70, carry_pts=1.75"
+2026-10-21,sell,MXN,265701.07,20.7632,12796.73,6.4,trend_down: rank=4
+2026-10-21,buy,USD,14269.1,1.1234,12701.71,6.35,"selected: rank=3, n=10, score=69, carry_pts=1.38"
