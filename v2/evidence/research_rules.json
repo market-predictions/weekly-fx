@@ -1,0 +1,816 @@
+{
+ "criterion": [
+  "period (excess return over euro cash / volatility), among candidates whose largest fall",
+  "on the training period stays above \u221225%."
+ ],
+ "split": "2016-12-31",
+ "data_problems": [],
+ "benchmark_train": {
+  "years": 9.98,
+  "ann_return_pct": 1.3,
+  "ann_vol_pct": 0.19,
+  "max_drawdown_pct": 0.0
+ },
+ "benchmark_test": {
+  "years": 9.93,
+  "ann_return_pct": 1.3,
+  "ann_vol_pct": 0.23,
+  "max_drawdown_pct": 0.0
+ },
+ "chosen_on_train": "3x33 mix",
+ "candidates": [
+  {
+   "label": "4x12 mix",
+   "slots": 4,
+   "weight_each": 0.12,
+   "carry_weight": 0.5,
+   "short_slots": 0,
+   "short_weight_each": 0.0,
+   "train": {
+    "from": "2007-01-03",
+    "to": "2016-12-28",
+    "portfolio": {
+     "years": 9.98,
+     "ann_return_pct": 1.61,
+     "ann_vol_pct": 3.47,
+     "max_drawdown_pct": -7.89
+    },
+    "benchmark": {
+     "years": 9.98,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.19,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 0.31
+   },
+   "test": {
+    "from": "2017-01-04",
+    "to": "2026-12-09",
+    "portfolio": {
+     "years": 9.93,
+     "ann_return_pct": 1.34,
+     "ann_vol_pct": 2.46,
+     "max_drawdown_pct": -7.36
+    },
+    "benchmark": {
+     "years": 9.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.23,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 0.04
+   },
+   "train_ratio": 0.089,
+   "test_ratio": 0.016,
+   "whole": {
+    "from": "2007-01-03",
+    "to": "2026-12-09",
+    "portfolio": {
+     "years": 19.93,
+     "ann_return_pct": 1.48,
+     "ann_vol_pct": 3.01,
+     "max_drawdown_pct": -9.95
+    },
+    "benchmark": {
+     "years": 19.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.21,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 0.18
+   }
+  },
+  {
+   "label": "4x20 mix",
+   "slots": 4,
+   "weight_each": 0.2,
+   "carry_weight": 0.5,
+   "short_slots": 0,
+   "short_weight_each": 0.0,
+   "train": {
+    "from": "2007-01-03",
+    "to": "2016-12-28",
+    "portfolio": {
+     "years": 9.98,
+     "ann_return_pct": 1.82,
+     "ann_vol_pct": 5.69,
+     "max_drawdown_pct": -12.79
+    },
+    "benchmark": {
+     "years": 9.98,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.19,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 0.52
+   },
+   "test": {
+    "from": "2017-01-04",
+    "to": "2026-12-09",
+    "portfolio": {
+     "years": 9.93,
+     "ann_return_pct": 1.35,
+     "ann_vol_pct": 3.99,
+     "max_drawdown_pct": -11.05
+    },
+    "benchmark": {
+     "years": 9.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.23,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 0.05
+   },
+   "train_ratio": 0.091,
+   "test_ratio": 0.013,
+   "whole": {
+    "from": "2007-01-03",
+    "to": "2026-12-09",
+    "portfolio": {
+     "years": 19.93,
+     "ann_return_pct": 1.6,
+     "ann_vol_pct": 4.91,
+     "max_drawdown_pct": -15.37
+    },
+    "benchmark": {
+     "years": 19.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.21,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 0.3
+   }
+  },
+  {
+   "label": "4x25 mix",
+   "slots": 4,
+   "weight_each": 0.25,
+   "carry_weight": 0.5,
+   "short_slots": 0,
+   "short_weight_each": 0.0,
+   "train": {
+    "from": "2007-01-03",
+    "to": "2016-12-28",
+    "portfolio": {
+     "years": 9.98,
+     "ann_return_pct": 1.81,
+     "ann_vol_pct": 6.87,
+     "max_drawdown_pct": -15.39
+    },
+    "benchmark": {
+     "years": 9.98,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.19,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 0.51
+   },
+   "test": {
+    "from": "2017-01-04",
+    "to": "2026-12-09",
+    "portfolio": {
+     "years": 9.93,
+     "ann_return_pct": 1.29,
+     "ann_vol_pct": 4.83,
+     "max_drawdown_pct": -13.5
+    },
+    "benchmark": {
+     "years": 9.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.23,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": -0.01
+   },
+   "train_ratio": 0.074,
+   "test_ratio": -0.002,
+   "whole": {
+    "from": "2007-01-03",
+    "to": "2026-12-09",
+    "portfolio": {
+     "years": 19.93,
+     "ann_return_pct": 1.57,
+     "ann_vol_pct": 5.94,
+     "max_drawdown_pct": -18.84
+    },
+    "benchmark": {
+     "years": 19.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.21,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 0.27
+   }
+  },
+  {
+   "label": "3x33 mix",
+   "slots": 3,
+   "weight_each": 0.33,
+   "carry_weight": 0.5,
+   "short_slots": 0,
+   "short_weight_each": 0.0,
+   "train": {
+    "from": "2007-01-03",
+    "to": "2016-12-28",
+    "portfolio": {
+     "years": 9.98,
+     "ann_return_pct": 2.15,
+     "ann_vol_pct": 7.84,
+     "max_drawdown_pct": -16.65
+    },
+    "benchmark": {
+     "years": 9.98,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.19,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 0.85
+   },
+   "test": {
+    "from": "2017-01-04",
+    "to": "2026-12-09",
+    "portfolio": {
+     "years": 9.93,
+     "ann_return_pct": 2.49,
+     "ann_vol_pct": 5.54,
+     "max_drawdown_pct": -14.24
+    },
+    "benchmark": {
+     "years": 9.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.23,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 1.19
+   },
+   "train_ratio": 0.108,
+   "test_ratio": 0.215,
+   "whole": {
+    "from": "2007-01-03",
+    "to": "2026-12-09",
+    "portfolio": {
+     "years": 19.93,
+     "ann_return_pct": 2.33,
+     "ann_vol_pct": 6.78,
+     "max_drawdown_pct": -17.82
+    },
+    "benchmark": {
+     "years": 19.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.21,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 1.03
+   }
+  },
+  {
+   "label": "4x25 carry",
+   "slots": 4,
+   "weight_each": 0.25,
+   "carry_weight": 1.0,
+   "short_slots": 0,
+   "short_weight_each": 0.0,
+   "train": {
+    "from": "2007-01-03",
+    "to": "2016-12-28",
+    "portfolio": {
+     "years": 9.98,
+     "ann_return_pct": 1.38,
+     "ann_vol_pct": 6.41,
+     "max_drawdown_pct": -15.66
+    },
+    "benchmark": {
+     "years": 9.98,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.19,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 0.08
+   },
+   "test": {
+    "from": "2017-01-04",
+    "to": "2026-12-09",
+    "portfolio": {
+     "years": 9.93,
+     "ann_return_pct": 1.09,
+     "ann_vol_pct": 4.9,
+     "max_drawdown_pct": -12.61
+    },
+    "benchmark": {
+     "years": 9.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.23,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": -0.21
+   },
+   "train_ratio": 0.012,
+   "test_ratio": -0.043,
+   "whole": {
+    "from": "2007-01-03",
+    "to": "2026-12-09",
+    "portfolio": {
+     "years": 19.93,
+     "ann_return_pct": 1.26,
+     "ann_vol_pct": 5.7,
+     "max_drawdown_pct": -16.17
+    },
+    "benchmark": {
+     "years": 19.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.21,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": -0.04
+   }
+  },
+  {
+   "label": "4x25 momentum",
+   "slots": 4,
+   "weight_each": 0.25,
+   "carry_weight": 0.0,
+   "short_slots": 0,
+   "short_weight_each": 0.0,
+   "train": {
+    "from": "2007-01-03",
+    "to": "2016-12-28",
+    "portfolio": {
+     "years": 9.98,
+     "ann_return_pct": 1.77,
+     "ann_vol_pct": 6.84,
+     "max_drawdown_pct": -13.18
+    },
+    "benchmark": {
+     "years": 9.98,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.19,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 0.47
+   },
+   "test": {
+    "from": "2017-01-04",
+    "to": "2026-12-09",
+    "portfolio": {
+     "years": 9.93,
+     "ann_return_pct": 1.5,
+     "ann_vol_pct": 4.68,
+     "max_drawdown_pct": -11.49
+    },
+    "benchmark": {
+     "years": 9.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.23,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 0.2
+   },
+   "train_ratio": 0.069,
+   "test_ratio": 0.043,
+   "whole": {
+    "from": "2007-01-03",
+    "to": "2026-12-09",
+    "portfolio": {
+     "years": 19.93,
+     "ann_return_pct": 1.66,
+     "ann_vol_pct": 5.86,
+     "max_drawdown_pct": -17.9
+    },
+    "benchmark": {
+     "years": 19.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.21,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 0.36
+   }
+  },
+  {
+   "label": "3x33 carry",
+   "slots": 3,
+   "weight_each": 0.33,
+   "carry_weight": 1.0,
+   "short_slots": 0,
+   "short_weight_each": 0.0,
+   "train": {
+    "from": "2007-01-03",
+    "to": "2016-12-28",
+    "portfolio": {
+     "years": 9.98,
+     "ann_return_pct": 1.44,
+     "ann_vol_pct": 7.43,
+     "max_drawdown_pct": -18.47
+    },
+    "benchmark": {
+     "years": 9.98,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.19,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 0.14
+   },
+   "test": {
+    "from": "2017-01-04",
+    "to": "2026-12-09",
+    "portfolio": {
+     "years": 9.93,
+     "ann_return_pct": 2.11,
+     "ann_vol_pct": 5.66,
+     "max_drawdown_pct": -14.18
+    },
+    "benchmark": {
+     "years": 9.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.23,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 0.81
+   },
+   "train_ratio": 0.019,
+   "test_ratio": 0.143,
+   "whole": {
+    "from": "2007-01-03",
+    "to": "2026-12-09",
+    "portfolio": {
+     "years": 19.93,
+     "ann_return_pct": 1.81,
+     "ann_vol_pct": 6.6,
+     "max_drawdown_pct": -19.91
+    },
+    "benchmark": {
+     "years": 19.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.21,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 0.51
+   }
+  },
+  {
+   "label": "3x33 momentum",
+   "slots": 3,
+   "weight_each": 0.33,
+   "carry_weight": 0.0,
+   "short_slots": 0,
+   "short_weight_each": 0.0,
+   "train": {
+    "from": "2007-01-03",
+    "to": "2016-12-28",
+    "portfolio": {
+     "years": 9.98,
+     "ann_return_pct": 1.34,
+     "ann_vol_pct": 7.87,
+     "max_drawdown_pct": -15.07
+    },
+    "benchmark": {
+     "years": 9.98,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.19,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 0.04
+   },
+   "test": {
+    "from": "2017-01-04",
+    "to": "2026-12-09",
+    "portfolio": {
+     "years": 9.93,
+     "ann_return_pct": 1.44,
+     "ann_vol_pct": 5.23,
+     "max_drawdown_pct": -12.71
+    },
+    "benchmark": {
+     "years": 9.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.23,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 0.14
+   },
+   "train_ratio": 0.005,
+   "test_ratio": 0.027,
+   "whole": {
+    "from": "2007-01-03",
+    "to": "2026-12-09",
+    "portfolio": {
+     "years": 19.93,
+     "ann_return_pct": 1.4,
+     "ann_vol_pct": 6.68,
+     "max_drawdown_pct": -20.76
+    },
+    "benchmark": {
+     "years": 19.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.21,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 0.1
+   }
+  },
+  {
+   "label": "3L3S x33 mix",
+   "slots": 3,
+   "weight_each": 0.33,
+   "carry_weight": 0.5,
+   "short_slots": 3,
+   "short_weight_each": 0.33,
+   "train": {
+    "from": "2007-01-03",
+    "to": "2016-12-28",
+    "portfolio": {
+     "years": 9.98,
+     "ann_return_pct": 0.69,
+     "ann_vol_pct": 8.71,
+     "max_drawdown_pct": -17.8
+    },
+    "benchmark": {
+     "years": 9.98,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.19,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": -0.61
+   },
+   "test": {
+    "from": "2017-01-04",
+    "to": "2026-12-09",
+    "portfolio": {
+     "years": 9.93,
+     "ann_return_pct": 1.39,
+     "ann_vol_pct": 6.13,
+     "max_drawdown_pct": -22.86
+    },
+    "benchmark": {
+     "years": 9.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.23,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 0.09
+   },
+   "train_ratio": -0.07,
+   "test_ratio": 0.015,
+   "whole": {
+    "from": "2007-01-03",
+    "to": "2026-12-09",
+    "portfolio": {
+     "years": 19.93,
+     "ann_return_pct": 1.04,
+     "ann_vol_pct": 7.53,
+     "max_drawdown_pct": -28.92
+    },
+    "benchmark": {
+     "years": 19.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.21,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": -0.26
+   }
+  },
+  {
+   "label": "3L3S x33 carry",
+   "slots": 3,
+   "weight_each": 0.33,
+   "carry_weight": 1.0,
+   "short_slots": 3,
+   "short_weight_each": 0.33,
+   "train": {
+    "from": "2007-01-03",
+    "to": "2016-12-28",
+    "portfolio": {
+     "years": 9.98,
+     "ann_return_pct": 0.91,
+     "ann_vol_pct": 8.17,
+     "max_drawdown_pct": -17.46
+    },
+    "benchmark": {
+     "years": 9.98,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.19,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": -0.39
+   },
+   "test": {
+    "from": "2017-01-04",
+    "to": "2026-12-09",
+    "portfolio": {
+     "years": 9.93,
+     "ann_return_pct": 0.88,
+     "ann_vol_pct": 6.26,
+     "max_drawdown_pct": -17.21
+    },
+    "benchmark": {
+     "years": 9.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.23,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": -0.42
+   },
+   "train_ratio": -0.048,
+   "test_ratio": -0.067,
+   "whole": {
+    "from": "2007-01-03",
+    "to": "2026-12-09",
+    "portfolio": {
+     "years": 19.93,
+     "ann_return_pct": 0.92,
+     "ann_vol_pct": 7.28,
+     "max_drawdown_pct": -22.59
+    },
+    "benchmark": {
+     "years": 19.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.21,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": -0.38
+   }
+  },
+  {
+   "label": "3L3S x33 momentum",
+   "slots": 3,
+   "weight_each": 0.33,
+   "carry_weight": 0.0,
+   "short_slots": 3,
+   "short_weight_each": 0.33,
+   "train": {
+    "from": "2007-01-03",
+    "to": "2016-12-28",
+    "portfolio": {
+     "years": 9.98,
+     "ann_return_pct": -0.65,
+     "ann_vol_pct": 9.4,
+     "max_drawdown_pct": -25.26
+    },
+    "benchmark": {
+     "years": 9.98,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.19,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": -1.95
+   },
+   "test": {
+    "from": "2017-01-04",
+    "to": "2026-12-09",
+    "portfolio": {
+     "years": 9.93,
+     "ann_return_pct": -0.68,
+     "ann_vol_pct": 6.35,
+     "max_drawdown_pct": -27.13
+    },
+    "benchmark": {
+     "years": 9.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.23,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": -1.98
+   },
+   "train_ratio": -0.207,
+   "test_ratio": -0.312,
+   "whole": {
+    "from": "2007-01-03",
+    "to": "2026-12-09",
+    "portfolio": {
+     "years": 19.93,
+     "ann_return_pct": -0.63,
+     "ann_vol_pct": 8.02,
+     "max_drawdown_pct": -40.24
+    },
+    "benchmark": {
+     "years": 19.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.21,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": -1.93
+   }
+  },
+  {
+   "label": "3L3S x20 mix",
+   "slots": 3,
+   "weight_each": 0.2,
+   "carry_weight": 0.5,
+   "short_slots": 3,
+   "short_weight_each": 0.2,
+   "train": {
+    "from": "2007-01-03",
+    "to": "2016-12-28",
+    "portfolio": {
+     "years": 9.98,
+     "ann_return_pct": 1.27,
+     "ann_vol_pct": 5.31,
+     "max_drawdown_pct": -9.48
+    },
+    "benchmark": {
+     "years": 9.98,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.19,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": -0.03
+   },
+   "test": {
+    "from": "2017-01-04",
+    "to": "2026-12-09",
+    "portfolio": {
+     "years": 9.93,
+     "ann_return_pct": 1.33,
+     "ann_vol_pct": 3.76,
+     "max_drawdown_pct": -14.7
+    },
+    "benchmark": {
+     "years": 9.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.23,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 0.03
+   },
+   "train_ratio": -0.006,
+   "test_ratio": 0.008,
+   "whole": {
+    "from": "2007-01-03",
+    "to": "2026-12-09",
+    "portfolio": {
+     "years": 19.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 4.6,
+     "max_drawdown_pct": -18.42
+    },
+    "benchmark": {
+     "years": 19.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.21,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 0.0
+   }
+  },
+  {
+   "label": "2L2S x25 mix",
+   "slots": 2,
+   "weight_each": 0.25,
+   "carry_weight": 0.5,
+   "short_slots": 2,
+   "short_weight_each": 0.25,
+   "train": {
+    "from": "2007-01-03",
+    "to": "2016-12-28",
+    "portfolio": {
+     "years": 9.98,
+     "ann_return_pct": 1.6,
+     "ann_vol_pct": 5.57,
+     "max_drawdown_pct": -13.65
+    },
+    "benchmark": {
+     "years": 9.98,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.19,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 0.3
+   },
+   "test": {
+    "from": "2017-01-04",
+    "to": "2026-12-09",
+    "portfolio": {
+     "years": 9.93,
+     "ann_return_pct": 1.68,
+     "ann_vol_pct": 3.85,
+     "max_drawdown_pct": -10.59
+    },
+    "benchmark": {
+     "years": 9.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.23,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 0.38
+   },
+   "train_ratio": 0.054,
+   "test_ratio": 0.099,
+   "whole": {
+    "from": "2007-01-03",
+    "to": "2026-12-09",
+    "portfolio": {
+     "years": 19.93,
+     "ann_return_pct": 1.64,
+     "ann_vol_pct": 4.78,
+     "max_drawdown_pct": -13.65
+    },
+    "benchmark": {
+     "years": 19.93,
+     "ann_return_pct": 1.3,
+     "ann_vol_pct": 0.21,
+     "max_drawdown_pct": 0.0
+    },
+    "excess_ann_return_pts": 0.34
+   }
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "report_date": "2026-12-09",
+ "commentary_source": {
+  "en": "fallback",
+  "nl": "fallback"
+ },
+ "commentary_problems": {
+  "en": [
+   "no OPENAI_API_KEY"
+  ],
+  "nl": [
+   "no OPENAI_API_KEY"
+  ]
+ },
+ "render": {
+  "nl": {
+   "pages": 3,
+   "problems": []
+  },
+  "en": {
+   "pages": 3,
+   "problems": []
+  }
+ },
+ "source": "backfill (not sent)"
+}

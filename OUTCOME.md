@@ -1,24 +1,29 @@
 # OUTCOME — weekly-fx (wekelijks FX-rapport)
 
-> **Doel bevestigd door de eigenaar op 2026-11-15.** De invulling van "klaar als" volgt bij de herbouw (ronde B).
+**Doel:** elke donderdag vóór 08:00 (NL-tijd) een correct, helder NL/EN-rapport over een regelgebaseerde
+valuta-modelportefeuille in euro bij de lezers. Opbouw zoals `weekly-etf-eu`, met wat FX eigen maakt:
+renteverschillen (carry), centrale banken, valuta's in plaats van fondsen.
 
-**Doel:** Elke week een correct FX-rapport over een FX-modelportefeuille bij de lezers. Opbouw zoals `weekly-etf-eu`, maar met wat FX eigen maakt (paren in plaats van fondsen, rente en carry, centrale banken, andere lezersbehoefte).
+**Klaar als** (automatisch getoetst):
+- de wekelijkse run is geslaagd en het rapport verzonden, of de eigenaar kreeg een waarschuwing (`weekly.yml`);
+- elke week in de historie is uit de grootboeken (transacties + rente) na te rekenen, en waarde = eenheden × koers + kas, tot op de cent (`acceptance.yml`);
+- het rapport is maximaal 4 pagina's, zonder interne termen, en elk getal in de tekst staat in de berekende feiten (`acceptance.yml`);
+- de portefeuille houdt zich aan `v2/policy.yml`: alleen long, geen hefboom, ≤ 36% per valuta (3 × 33% + 3 punt marge), ≤ 2 wissels per week (`acceptance.yml`);
+- geen koers ouder dan de woensdag van het rapport; geen e-mailadressen in de repo.
 
-**Klaar als:**
-- Het rapport is op de vaste dag vóór het vaste tijdstip verzonden.
-- Elk getal in het rapport komt uit de berekende feiten; de portefeuille-historie sluit op de cent.
-- Eén `acceptance.yml` toetst dit (te bouwen).
+**Alleen met akkoord van de eigenaar:** naar lezers versturen (`v2/delivery.yml` → `live`) · ontvangers wijzigen ·
+beslisregels of benchmark wijzigen (`v2/policy.yml`) · valuta's toevoegen of verwijderen (`v2/universe.yml`).
 
-**Alleen met akkoord van de eigenaar:** ontvangers en live verzenden; beslisregels en benchmark; startportefeuille.
+**Status:** zie de laatste run van *Weekly FX Review (v2)*.
 
-**Status:** laatste run van de wekelijkse workflow (na herbouw).
-
-## Open vragen aan de eigenaar
-- Verzenddag en tijdstip?
-- Taal: NL en EN, zoals weekly-etf-eu?
-- Wat is de portefeuille: posities in valutaparen met een basisvaluta (EUR?), en mag er hefboom in?
+## Open vraag aan de eigenaar
+- Hoe voert een lezer dit uit (multi-valutarekening, termijncontracten, valuta-ETF's)? Het model gaat nu uit van een
+  rekening met tegoeden in vreemde valuta die de beleidsrente opleveren; het antwoord kan de kosten en de rente veranderen.
 
 ## Besluiten
-- 2026-11-15 — Overgestapt op het outcome-first model (control-plane). Oudere plan-, status- en controledocumenten in deze repo zijn niet meer leidend.
+- 2026-12-14 — Herbouw v2 op het model van `weekly-etf-eu`; oude opzet verwijderd (staat in de git-historie van `main` vóór deze wijziging). Eigenaar: "ga verder op basis van jouw aanbevelingen". Daarmee vastgesteld: basisvaluta EUR · alleen long, geen hefboom · universum G10 + MXN · benchmark 100% euro tegen de ECB-rente · donderdag, NL + EN · nieuwe start per 7 januari 2026, eerdere weken met dezelfde regels berekend · dagelijkse `prediction.py` en technische overlay gestopt (horen niet bij dit product).
+- 2026-12-14 — Eigenaar wil meer dynamiek en streven naar alpha, met redelijke demping. Regels naar 3 valuta's × 33% (gekozen op 2007–2016, getoetst op 2017–2026: +2,49%/jaar tegen 1,30% voor euro's, volatiliteit 5,5%, grootste daling −14%; `v2/evidence/research_rules.json`). Geen aantoonbare alpha: het verschil valt binnen de statistische ruis.
+- 2026-12-14 — Long-short onderzocht op verzoek van de eigenaar (5 varianten, max. 2x bruto, zelfde train/test): geen enkele variant beter dan long-only; beste test +1,68%/jaar bij −11% daling, momentum long-short −0,68%/jaar. Niet ingevoerd; de engine kan het wel (`shorts` in policy, standaard uit).
+- 2026-12-14 — Bronnen: ECB-referentiekoersen (primair), Yahoo (controle), BIS-beleidsrentes. Twelve Data niet meer nodig.
+- 2026-11-15 — Overgestapt op het outcome-first model (control-plane).
 - 2026-11-15 — Eigen product, los van `daily-fx` (dagelijks). Niet samenvoegen.
-- 2026-11-15 — Herbouw volgens het model van `weekly-etf-eu`: vaste pijplijn (data → beslissen → feiten → tekst → rapport → mail), AI rekent nooit, één acceptatietoets.

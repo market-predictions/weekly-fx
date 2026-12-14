@@ -1,0 +1,610 @@
+{
+ "report_date": "2026-12-09",
+ "track_record_start": "2026-01-07",
+ "first_live_week": null,
+ "portfolio": {
+  "value_eur": 110267.25,
+  "cash_eur": 1107.37,
+  "cash_pct": 1.0,
+  "foreign_pct": 99.0,
+  "n_positions": 3,
+  "week_return_pct": -0.28,
+  "since_start_return_pct": 10.3,
+  "benchmark_week_return_pct": 0.05,
+  "benchmark_since_start_return_pct": 2.04,
+  "difference_vs_benchmark_pts": 8.27,
+  "interest_week_eur": 92.65,
+  "interest_since_start_eur": 4811.58,
+  "costs_since_start_eur": 117.83,
+  "ecb_rate_pct": 2.5
+ },
+ "positions": [
+  {
+   "id": "AUD",
+   "name_nl": "Australische dollar",
+   "name_en": "Australian dollar",
+   "units": 57856.15,
+   "per_eur": 1.6507,
+   "value_eur": 35049.46,
+   "weight_pct": 31.8,
+   "rate_pct": 4.85,
+   "carry_pts": 2.35,
+   "spot_week_pct": -0.73,
+   "rank": 4,
+   "score": 67,
+   "trend": "down"
+  },
+  {
+   "id": "NOK",
+   "name_nl": "Noorse kroon",
+   "name_en": "Norwegian krone",
+   "units": 403351.35,
+   "per_eur": 10.703,
+   "value_eur": 37685.82,
+   "weight_pct": 34.2,
+   "rate_pct": 4.5,
+   "carry_pts": 2.0,
+   "spot_week_pct": -0.18,
+   "rank": 2,
+   "score": 74,
+   "trend": "up"
+  },
+  {
+   "id": "USD",
+   "name_nl": "Amerikaanse dollar",
+   "name_en": "US dollar",
+   "units": 39629.97,
+   "per_eur": 1.088,
+   "value_eur": 36424.6,
+   "weight_pct": 33.0,
+   "rate_pct": 3.875,
+   "carry_pts": 1.38,
+   "spot_week_pct": -0.22,
+   "rank": 1,
+   "score": 76,
+   "trend": "up"
+  }
+ ],
+ "trades": [],
+ "deferred": [],
+ "scan": [
+  {
+   "rank": 1,
+   "id": "USD",
+   "name_nl": "Amerikaanse dollar",
+   "name_en": "US dollar",
+   "score": 76,
+   "carry_pts": 1.38,
+   "return_3m_pct": 6.9,
+   "return_6m_pct": 7.27,
+   "return_12m_pct": 9.44,
+   "trend": "up",
+   "held": true
+  },
+  {
+   "rank": 2,
+   "id": "NOK",
+   "name_nl": "Noorse kroon",
+   "name_en": "Norwegian krone",
+   "score": 74,
+   "carry_pts": 2.0,
+   "return_3m_pct": 1.21,
+   "return_6m_pct": 4.2,
+   "return_12m_pct": 13.02,
+   "trend": "up",
+   "held": true
+  },
+  {
+   "rank": 3,
+   "id": "GBP",
+   "name_nl": "Britse pond",
+   "name_en": "British pound",
+   "score": 69,
+   "carry_pts": 1.5,
+   "return_3m_pct": 3.25,
+   "return_6m_pct": 4.41,
+   "return_12m_pct": 6.81,
+   "trend": "up",
+   "held": false
+  },
+  {
+   "rank": 4,
+   "id": "AUD",
+   "name_nl": "Australische dollar",
+   "name_en": "Australian dollar",
+   "score": 67,
+   "carry_pts": 2.35,
+   "return_3m_pct": -1.58,
+   "return_6m_pct": 0.45,
+   "return_12m_pct": 8.76,
+   "trend": "down",
+   "held": true
+  },
+  {
+   "rank": 5,
+   "id": "MXN",
+   "name_nl": "Mexicaanse peso",
+   "name_en": "Mexican peso",
+   "score": 56,
+   "carry_pts": 3.75,
+   "return_3m_pct": -7.75,
+   "return_6m_pct": -5.56,
+   "return_12m_pct": 2.7,
+   "trend": "down",
+   "held": false
+  },
+  {
+   "rank": 6,
+   "id": "CAD",
+   "name_nl": "Canadese dollar",
+   "name_en": "Canadian dollar",
+   "score": 54,
+   "carry_pts": 0.0,
+   "return_3m_pct": 3.67,
+   "return_6m_pct": 4.86,
+   "return_12m_pct": 4.29,
+   "trend": "up",
+   "held": false
+  },
+  {
+   "rank": 7,
+   "id": "JPY",
+   "name_nl": "Japanse yen",
+   "name_en": "Japanese yen",
+   "score": 39,
+   "carry_pts": -1.25,
+   "return_3m_pct": 1.5,
+   "return_6m_pct": 5.38,
+   "return_12m_pct": 3.04,
+   "trend": "up",
+   "held": false
+  },
+  {
+   "rank": 8,
+   "id": "NZD",
+   "name_nl": "Nieuw-Zeelandse dollar",
+   "name_en": "New Zealand dollar",
+   "score": 35,
+   "carry_pts": 0.25,
+   "return_3m_pct": -0.55,
+   "return_6m_pct": -0.54,
+   "return_12m_pct": 1.0,
+   "trend": "down",
+   "held": false
+  },
+  {
+   "rank": 9,
+   "id": "SEK",
+   "name_nl": "Zweedse kroon",
+   "name_en": "Swedish krona",
+   "score": 19,
+   "carry_pts": -0.5,
+   "return_3m_pct": -0.21,
+   "return_6m_pct": -3.35,
+   "return_12m_pct": -3.56,
+   "trend": "down",
+   "held": false
+  },
+  {
+   "rank": 10,
+   "id": "CHF",
+   "name_nl": "Zwitserse frank",
+   "name_en": "Swiss franc",
+   "score": 13,
+   "carry_pts": -2.5,
+   "return_3m_pct": 0.98,
+   "return_6m_pct": -1.97,
+   "return_12m_pct": -1.82,
+   "trend": "down",
+   "held": false
+  }
+ ],
+ "rates": [
+  {
+   "id": "EUR",
+   "bank": "ECB",
+   "rate_pct": 2.5,
+   "rate_3m_ago_pct": 2.25,
+   "rate_1y_ago_pct": 2.0,
+   "changed_on": "2026-09-16",
+   "spot_week_pct": null,
+   "spot_12m_pct": null,
+   "stale": false
+  },
+  {
+   "id": "USD",
+   "bank": "Federal Reserve",
+   "rate_pct": 3.875,
+   "rate_3m_ago_pct": 3.625,
+   "rate_1y_ago_pct": 3.875,
+   "changed_on": "2026-09-17",
+   "spot_week_pct": -0.22,
+   "spot_12m_pct": 6.96,
+   "stale": false
+  },
+  {
+   "id": "GBP",
+   "bank": "Bank of England",
+   "rate_pct": 4.0,
+   "rate_3m_ago_pct": 3.75,
+   "rate_1y_ago_pct": 4.0,
+   "changed_on": "2026-11-05",
+   "spot_week_pct": -0.01,
+   "spot_12m_pct": 4.75,
+   "stale": false
+  },
+  {
+   "id": "JPY",
+   "bank": "Bank of Japan",
+   "rate_pct": 1.25,
+   "rate_3m_ago_pct": 1.0,
+   "rate_1y_ago_pct": 0.5,
+   "changed_on": "2026-09-24",
+   "spot_week_pct": -0.12,
+   "spot_12m_pct": 3.75,
+   "stale": false
+  },
+  {
+   "id": "CHF",
+   "bank": "Swiss National Bank",
+   "rate_pct": 0.0,
+   "rate_3m_ago_pct": 0.0,
+   "rate_1y_ago_pct": 0.0,
+   "changed_on": "2025-06-20",
+   "spot_week_pct": -0.86,
+   "spot_12m_pct": 0.88,
+   "stale": false
+  },
+  {
+   "id": "AUD",
+   "bank": "Reserve Bank of Australia",
+   "rate_pct": 4.85,
+   "rate_3m_ago_pct": 4.35,
+   "rate_1y_ago_pct": 3.6,
+   "changed_on": "2026-11-04",
+   "spot_week_pct": -0.73,
+   "spot_12m_pct": 6.21,
+   "stale": false
+  },
+  {
+   "id": "CAD",
+   "bank": "Bank of Canada",
+   "rate_pct": 2.5,
+   "rate_3m_ago_pct": 2.25,
+   "rate_1y_ago_pct": 2.25,
+   "changed_on": "2026-10-29",
+   "spot_week_pct": -0.09,
+   "spot_12m_pct": 4.02,
+   "stale": false
+  },
+  {
+   "id": "NZD",
+   "bank": "Reserve Bank of New Zealand",
+   "rate_pct": 2.75,
+   "rate_3m_ago_pct": 2.75,
+   "rate_1y_ago_pct": 2.25,
+   "changed_on": "2026-09-03",
+   "spot_week_pct": -0.07,
+   "spot_12m_pct": 0.37,
+   "stale": false
+  },
+  {
+   "id": "SEK",
+   "bank": "Riksbank",
+   "rate_pct": 2.0,
+   "rate_3m_ago_pct": 1.75,
+   "rate_1y_ago_pct": 1.75,
+   "changed_on": "2026-11-11",
+   "spot_week_pct": -0.13,
+   "spot_12m_pct": -3.04,
+   "stale": false
+  },
+  {
+   "id": "NOK",
+   "bank": "Norges Bank",
+   "rate_pct": 4.5,
+   "rate_3m_ago_pct": 4.25,
+   "rate_1y_ago_pct": 4.0,
+   "changed_on": "2026-09-25",
+   "spot_week_pct": -0.18,
+   "spot_12m_pct": 10.1,
+   "stale": false
+  },
+  {
+   "id": "MXN",
+   "bank": "Banco de México",
+   "rate_pct": 6.25,
+   "rate_3m_ago_pct": 6.5,
+   "rate_1y_ago_pct": 7.25,
+   "changed_on": "2026-11-06",
+   "spot_week_pct": -1.16,
+   "spot_12m_pct": -1.25,
+   "stale": false
+  }
+ ],
+ "contribution_eur": [
+  {
+   "id": "NOK",
+   "eur": 4669.32
+  },
+  {
+   "id": "MXN",
+   "eur": 2156.91
+  },
+  {
+   "id": "AUD",
+   "eur": 1856.64
+  },
+  {
+   "id": "USD",
+   "eur": 1313.21
+  },
+  {
+   "id": "GBP",
+   "eur": 237.42
+  },
+  {
+   "id": "EUR",
+   "eur": 33.75
+  }
+ ],
+ "chart": [
+  {
+   "date": "2026-01-07",
+   "portfolio_index": 100.0,
+   "benchmark_index": 100.0
+  },
+  {
+   "date": "2026-01-14",
+   "portfolio_index": 100.55,
+   "benchmark_index": 100.04
+  },
+  {
+   "date": "2026-01-21",
+   "portfolio_index": 101.01,
+   "benchmark_index": 100.08
+  },
+  {
+   "date": "2026-01-28",
+   "portfolio_index": 101.62,
+   "benchmark_index": 100.12
+  },
+  {
+   "date": "2026-02-04",
+   "portfolio_index": 102.58,
+   "benchmark_index": 100.15
+  },
+  {
+   "date": "2026-02-11",
+   "portfolio_index": 103.09,
+   "benchmark_index": 100.19
+  },
+  {
+   "date": "2026-02-18",
+   "portfolio_index": 103.61,
+   "benchmark_index": 100.23
+  },
+  {
+   "date": "2026-02-25",
+   "portfolio_index": 103.87,
+   "benchmark_index": 100.27
+  },
+  {
+   "date": "2026-03-04",
+   "portfolio_index": 103.98,
+   "benchmark_index": 100.31
+  },
+  {
+   "date": "2026-03-11",
+   "portfolio_index": 104.94,
+   "benchmark_index": 100.35
+  },
+  {
+   "date": "2026-03-18",
+   "portfolio_index": 105.36,
+   "benchmark_index": 100.38
+  },
+  {
+   "date": "2026-03-25",
+   "portfolio_index": 103.59,
+   "benchmark_index": 100.42
+  },
+  {
+   "date": "2026-04-01",
+   "portfolio_index": 103.64,
+   "benchmark_index": 100.46
+  },
+  {
+   "date": "2026-04-08",
+   "portfolio_index": 104.69,
+   "benchmark_index": 100.5
+  },
+  {
+   "date": "2026-04-15",
+   "portfolio_index": 105.04,
+   "benchmark_index": 100.54
+  },
+  {
+   "date": "2026-04-22",
+   "portfolio_index": 106.13,
+   "benchmark_index": 100.58
+  },
+  {
+   "date": "2026-04-29",
+   "portfolio_index": 106.45,
+   "benchmark_index": 100.62
+  },
+  {
+   "date": "2026-05-06",
+   "portfolio_index": 106.76,
+   "benchmark_index": 100.65
+  },
+  {
+   "date": "2026-05-13",
+   "portfolio_index": 107.78,
+   "benchmark_index": 100.69
+  },
+  {
+   "date": "2026-05-20",
+   "portfolio_index": 107.62,
+   "benchmark_index": 100.73
+  },
+  {
+   "date": "2026-05-27",
+   "portfolio_index": 107.49,
+   "benchmark_index": 100.77
+  },
+  {
+   "date": "2026-06-03",
+   "portfolio_index": 107.95,
+   "benchmark_index": 100.81
+  },
+  {
+   "date": "2026-06-10",
+   "portfolio_index": 106.83,
+   "benchmark_index": 100.85
+  },
+  {
+   "date": "2026-06-17",
+   "portfolio_index": 107.26,
+   "benchmark_index": 100.89
+  },
+  {
+   "date": "2026-06-24",
+   "portfolio_index": 106.79,
+   "benchmark_index": 100.93
+  },
+  {
+   "date": "2026-07-01",
+   "portfolio_index": 106.27,
+   "benchmark_index": 100.97
+  },
+  {
+   "date": "2026-07-08",
+   "portfolio_index": 106.87,
+   "benchmark_index": 101.02
+  },
+  {
+   "date": "2026-07-15",
+   "portfolio_index": 107.68,
+   "benchmark_index": 101.06
+  },
+  {
+   "date": "2026-07-22",
+   "portfolio_index": 108.33,
+   "benchmark_index": 101.1
+  },
+  {
+   "date": "2026-07-29",
+   "portfolio_index": 108.07,
+   "benchmark_index": 101.15
+  },
+  {
+   "date": "2026-08-05",
+   "portfolio_index": 108.24,
+   "benchmark_index": 101.19
+  },
+  {
+   "date": "2026-08-12",
+   "portfolio_index": 108.98,
+   "benchmark_index": 101.23
+  },
+  {
+   "date": "2026-08-19",
+   "portfolio_index": 108.87,
+   "benchmark_index": 101.28
+  },
+  {
+   "date": "2026-08-26",
+   "portfolio_index": 109.44,
+   "benchmark_index": 101.32
+  },
+  {
+   "date": "2026-09-02",
+   "portfolio_index": 110.02,
+   "benchmark_index": 101.37
+  },
+  {
+   "date": "2026-09-09",
+   "portfolio_index": 110.65,
+   "benchmark_index": 101.41
+  },
+  {
+   "date": "2026-09-16",
+   "portfolio_index": 110.19,
+   "benchmark_index": 101.45
+  },
+  {
+   "date": "2026-09-23",
+   "portfolio_index": 110.09,
+   "benchmark_index": 101.5
+  },
+  {
+   "date": "2026-09-30",
+   "portfolio_index": 108.31,
+   "benchmark_index": 101.55
+  },
+  {
+   "date": "2026-10-07",
+   "portfolio_index": 110.17,
+   "benchmark_index": 101.6
+  },
+  {
+   "date": "2026-10-14",
+   "portfolio_index": 110.31,
+   "benchmark_index": 101.65
+  },
+  {
+   "date": "2026-10-21",
+   "portfolio_index": 110.37,
+   "benchmark_index": 101.7
+  },
+  {
+   "date": "2026-10-28",
+   "portfolio_index": 111.71,
+   "benchmark_index": 101.75
+  },
+  {
+   "date": "2026-11-04",
+   "portfolio_index": 110.67,
+   "benchmark_index": 101.79
+  },
+  {
+   "date": "2026-11-11",
+   "portfolio_index": 110.05,
+   "benchmark_index": 101.84
+  },
+  {
+   "date": "2026-11-18",
+   "portfolio_index": 110.54,
+   "benchmark_index": 101.89
+  },
+  {
+   "date": "2026-11-25",
+   "portfolio_index": 109.39,
+   "benchmark_index": 101.94
+  },
+  {
+   "date": "2026-12-02",
+   "portfolio_index": 110.62,
+   "benchmark_index": 101.99
+  },
+  {
+   "date": "2026-12-09",
+   "portfolio_index": 110.3,
+   "benchmark_index": 102.04
+  }
+ ],
+ "rules": {
+  "slots": 3,
+  "weight_each_pct": 33,
+  "hold_rank": 6,
+  "margin_pts": 20,
+  "max_changes_per_week": 2,
+  "band_pts": 3,
+  "cost_bps": 5,
+  "n_currencies": 10,
+  "max_foreign_pct": 99
+ },
+ "source": "backfill (not sent)"
+}

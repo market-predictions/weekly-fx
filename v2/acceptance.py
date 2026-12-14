@@ -1,0 +1,121 @@
+"""Acceptance: does the product meet OUTCOME.md? Offline, deterministic, under a minute.
+
+Each check names the failure it prevents. Run: python -m v2.acceptance
+"""
+from __future__ import annotations
+
+import json
+import tempfile
+from datetime import date
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent
+REPO = ROOT.parent
+STATE = ROOT / "state"
+failures: list[str] = []
+
+
+def check(ok: bool, what: str) -> None:
+    print(("PASS " if ok else "FAIL ") + what)
+    if not ok:
+        failures.append(what)
+
+
+def pol() -> dict:
+    return yaml.safe_load((ROOT / "policy.yml").read_text())
+
+
+def history_reconciles() -> None:
+    """Prevents: a value that does not equal units × rate + cash, or holdings that no ledger explains (the v1 failure: 3.24 USD gap, weights summing to 132%)."""
+    from v2 import book as B
+    bad = B.replay(STATE, float(pol()["starting_capital_eur"]))
+    n = len(B.read(STATE, "history.csv"))
+    check(n > 0 and not bad, f"every saved week replays from the ledgers and reconciles to the cent ({n} weeks){' — ' + '; '.join(bad[:3]) if bad else ''}")
+
+
+def fresh_state() -> None:
+    """Prevents: a report built on a portfolio that stopped being updated (v1: last report 5 Aug 2026)."""
+    from v2 import book as B
+    age = (date.today() - date.fromisoformat(B.load(STATE)["as_of"])).days
+    check(age <= 15, f"saved portfolio is at most 15 days old ({age} days)")
+
+
+def rules_hold() -> None:
+    """Prevents: holdings or trading outside the agreed limits (leverage, concentration, churn)."""
+    from v2 import book as B
+    p = pol()
+    hist = B.read(STATE, "history.csv")
+    vals = B.read(STATE, "valuations.csv")
+    nav = {h["date"]: float(h["nav_eur"]) for h in hist}
+    max_w = max((float(v["value_eur"]) / nav[v["date"]] for v in vals), default=0)
+    cap = p["slots"]["weight_each"] + p["turnover"]["rebalance_band_pts"] / 100
+    check(max_w <= cap + 1e-9, f"no currency above {cap:.0%} of the portfolio after trading (max {max_w:.1%})")
+    count = {}
+    for v in vals:
+        count[v["date"]] = count.get(v["date"], 0) + 1
+    check(max(count.values(), default=0) <= p["slots"]["count"] + p["turnover"]["max_currency_changes_per_week"],
+          f"at most {p['slots']['count']} currencies held (+ changes still pending): max {max(count.values(), default=0)}")
+    check(all(float(h["cash_eur"]) >= 0 for h in hist) and all(float(v["units"]) > 0 for v in vals), "no borrowing: euro cash and every balance stay positive")
+    changes = {}
+    for t in B.read(STATE, "trades.csv"):
+        if not t["reason"].startswith("resize"):
+            changes[t["date"]] = changes.get(t["date"], 0) + 1
+    first = hist[0]["date"] if hist else ""
+    mx = max((n for d, n in changes.items() if d != first), default=0)
+    check(mx <= p["turnover"]["max_currency_changes_per_week"], f"at most {p['turnover']['max_currency_changes_per_week']} currency changes a week after the start (max {mx})")
+
+
+def report_ok() -> None:
+    """Prevents: a broken or too long report, internal words, or numbers in the text that the facts do not contain."""
+    from v2 import narrate as N
+    from v2 import render as R
+    latest = sorted((ROOT / "evidence").glob("report_*"))
+    check(bool(latest), "a report exists in evidence/")
+    if not latest:
+        return
+    facts = json.loads((latest[-1] / "facts.json").read_text())
+    saved = json.loads((latest[-1] / "commentary.json").read_text())
+    for lang in ("nl", "en"):
+        probs = N.check(saved[lang], lang, facts)
+        check(not probs, f"latest report text ({lang.upper()}): every number is in the facts{' — ' + '; '.join(probs[:3]) if probs else ''}")
+    commentary = N.narrate(facts)  # fallback without a key; raises if it fails the number check
+    with tempfile.TemporaryDirectory() as tmp:
+        res = R.render(facts, commentary, Path(tmp))
+    for lang, r in res.items():
+        check(r["pages"] <= 4 and not r["problems"], f"report {lang.upper()} ≤ 4 pages, no layout problems ({r['pages']} pages{'; ' + '; '.join(r['problems']) if r['problems'] else ''})")
+
+
+def no_addresses_in_repo() -> None:
+    """Prevents: email addresses in a public repository (v1 had the recipient in the code)."""
+    import re
+    hits = []
+    for p in REPO.rglob("*"):
+        if p.is_file() and ".git" not in p.parts and p.suffix in (".py", ".yml", ".yaml", ".md", ".txt", ".json") and "evidence" not in p.parts:
+            if re.search(r"[A-Za-z0-9._%+-]+@(gmail|outlook|hotmail|yahoo)\.", p.read_text(errors="ignore")):
+                hits.append(str(p.relative_to(REPO)))
+    check(not hits, f"no email addresses in the repository{' — ' + ', '.join(hits) if hits else ''}")
+
+
+def size_budget() -> None:
+    """Prevents: the document and workflow growth that buried v1 (16 workflows, 25 prompt and control files)."""
+    docs = [p for p in REPO.rglob("*.md") if ".git" not in p.parts]
+    flows = list((REPO / ".github" / "workflows").glob("*.yml"))
+    check(len(docs) <= 5, f"≤ 5 documentation files ({len(docs)}: {', '.join(sorted(str(p.relative_to(REPO)) for p in docs)[:8])})")
+    check(len(flows) <= 5, f"≤ 5 workflows ({len(flows)})")
+
+
+def main() -> None:
+    for step in (history_reconciles, fresh_state, rules_hold, report_ok, no_addresses_in_repo, size_budget):
+        try:
+            step()
+        except Exception as exc:  # a crashing check is a failing check
+            check(False, f"{step.__name__} crashed: {type(exc).__name__}: {exc}")
+    print(f"\nACCEPTANCE {'OK' if not failures else 'FAILED'} ({len(failures)} failing)")
+    if failures:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

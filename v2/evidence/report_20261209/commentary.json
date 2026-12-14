@@ -1,0 +1,36 @@
+{
+ "source": {
+  "en": "fallback",
+  "nl": "fallback"
+ },
+ "problems": {
+  "en": [
+   "no OPENAI_API_KEY"
+  ],
+  "nl": [
+   "no OPENAI_API_KEY"
+  ]
+ },
+ "en": {
+  "headline": "Portfolio fell 0.28% this week",
+  "what_happened": "The model portfolio fell 0.28% this week, against 0.05% for euros at the ECB rate. Since 7 January 2026 it returned 10.30% against 2.04%, 8.27 percentage points ahead.",
+  "why": "Since the start the Norwegian krone contributed most (4,669.32 euros). Interest on all balances has earned 4,811.58 euros since the start, 92.65 euros of it this week.",
+  "what_we_do": "No trades this week. Held after this week: AUD, NOK, USD; 99.0% outside the euro.",
+  "trades": [],
+  "markets": "Strongest currency against the euro this week: the British pound (-0.01%); weakest: the Mexican peso (-1.16%). The ECB rate stands at 2.50%.",
+  "watch": [
+   "No planned changes."
+  ]
+ },
+ "nl": {
+  "headline": "Portefeuille daalde 0,28% deze week",
+  "what_happened": "De modelportefeuille daalde deze week 0,28%, tegen 0,05% voor euro's tegen de ECB-rente. Sinds 7 januari 2026 is het rendement 10,30% tegen 2,04%, een voorsprong van 8,27 procentpunt.",
+  "why": "Sinds de start leverde Noorse kroon het meeste op (4.669,32 euro). Rente op alle tegoeden bracht sinds de start 4.811,58 euro op, waarvan 92,65 euro deze week.",
+  "what_we_do": "Geen transacties deze week. In bezit na deze week: AUD, NOK, USD; 99,0% buiten de euro.",
+  "trades": [],
+  "markets": "Sterkste valuta tegen de euro deze week: Britse pond (-0,01%); zwakste: Mexicaanse peso (-1,16%). De ECB-rente staat op 2,50%.",
+  "watch": [
+   "Geen geplande wijzigingen."
+  ]
+ }
+}
