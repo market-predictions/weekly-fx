@@ -44,6 +44,7 @@ A euro account that may hold balances in other currencies. Long only, no leverag
 | `run_weekly.py` | The weekly cycle above |
 | `backfill.py` | (Re)start the portfolio from `track_record_start` with the same code |
 | `simulate.py` | Historical test since 2007 → `evidence/simulation.json` |
+| `expectations.py` | OECD 3-month money-market rates: what the market prices per central bank (report context, not a rule input) |
 | `research.py` | Candidate rules chosen on 2007–2016, tested on 2017–2026 → `evidence/research_rules.json` |
 | `acceptance.py` | Checks against `OUTCOME.md` (`python -m v2.acceptance`) |
 

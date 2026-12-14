@@ -31,6 +31,7 @@ def run(state=W.STATE, last: str | None = None, out_root=None) -> dict:
     last = last or os.environ.get("V2_LAST") or W.report_date()
     if os.environ.get("V2_OFFLINE") != "1":
         problems = market.fetch(start - timedelta(days=800), state, keep_from=start - timedelta(days=800))
+        market.fetch_expect(state, date.fromisoformat(last) - timedelta(days=430))
         if problems:
             raise SystemExit("BACKFILL_BLOCKED: " + "; ".join(problems))
         m, pol, uni = W.load(state)

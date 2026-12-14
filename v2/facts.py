@@ -49,6 +49,19 @@ def build(m: E.Market, pol: dict, uni: dict, state, step: dict) -> dict:
                           "score": r["score"], "carry_pts": r["carry_pts"], "return_3m_pct": r["r63"], "return_6m_pct": r["r126"],
                           "return_12m_pct": r["r252"], "trend": "up" if r["trend_up"] else "down", "held": r["id"] in port_ids(port)})
 
+    def priced(c):
+        """Latest published 3-month money-market rate and what it prices against the policy rate (report context, not a rule input)."""
+        ser = m.expect.get(c, {})
+        months = [mo for mo in ser if mo < d[:7]]
+        if not months:
+            return {"exp_3m_pct": None, "exp_month": None, "exp_priced_pts": None, "exp_stale": True}
+        mo = max(months)
+        y, k = int(mo[:4]), int(mo[5:])
+        end = (date(y + k // 12, k % 12 + 1, 1) - timedelta(days=1)).isoformat()
+        pr = m.rate(c, end)
+        stale = (int(d[:4]) * 12 + int(d[5:7])) - (y * 12 + k) > 3
+        return {"exp_3m_pct": round(ser[mo], 2), "exp_month": mo, "exp_priced_pts": round(ser[mo] - pr, 2) if pr is not None else None, "exp_stale": stale}
+
     rates = []
     for c in [uni["base"]["id"]] + [x["id"] for x in uni["currencies"]]:
         last_obs = m.rate_last_obs(c)
@@ -57,7 +70,23 @@ def build(m: E.Market, pol: dict, uni: dict, state, step: dict) -> dict:
                       "rate_1y_ago_pct": m.rate(c, (date.fromisoformat(d) - timedelta(days=365)).isoformat()),
                       "changed_on": m.rate_changed_on(c, d), "spot_week_pct": _p(E.spot_change(m, c, prev["date"], d)) if c != "EUR" else None,
                       "spot_12m_pct": _p(E.spot_change(m, c, (date.fromisoformat(d) - timedelta(days=365)).isoformat(), d)) if c != "EUR" else None,
+                      **priced(c),
                       "stale": bool(last_obs and (date.fromisoformat(d) - date.fromisoformat(min(last_obs, d))).days > pol["data"]["max_rate_staleness_days"])})
+
+    sl = pol["slots"]
+    outlook = []
+    for p in positions:
+        r = by.get(p["id"], {})
+        outlook.append({"id": p["id"], "held": True, "rank": r.get("rank"), "keep_while_rank_at_most": sl["hold_rank"],
+                        "trend_gap_pct": r.get("trend_gap_pct"), "trend": p["trend"]})
+    held_ids = {p["id"] for p in positions}
+    weakest = max((by[c] for c in held_ids if c in by), key=lambda r: r["rank"], default=None)
+    for r in sc["ranked"]:
+        if r["id"] not in held_ids:
+            outlook.append({"id": r["id"], "held": False, "rank": r["rank"], "score": r["score"], "trend": "up" if r["trend_up"] else "down",
+                            "trend_gap_pct": r.get("trend_gap_pct"),
+                            "score_needed_to_replace": (weakest["score"] + sl["replacement_margin_pts"]) if weakest and len(held_ids) >= sl["count"] else None})
+            break
 
     def trade(t):
         return {"id": t["id"], "side": t["side"], "kind": t["kind"], "amount_eur": t["amount_eur"], "units": t["units"],
@@ -81,10 +110,11 @@ def build(m: E.Market, pol: dict, uni: dict, state, step: dict) -> dict:
         "deferred": [{"id": x["id"], "kind": x["kind"], "why": x["why"], "params": x.get("params", {}), "limit": x["limit"]} for x in dec.deferred],
         "scan": scan_rows,
         "rates": rates,
+        "outlook": outlook,
         "contribution_eur": contrib,
         "chart": [{"date": h["date"], "portfolio_index": round(float(h["nav_eur"]) / float(hist[0]["nav_eur"]) * 100, 2),
                    "benchmark_index": round(float(h["benchmark_index"]), 2)} for h in hist],
-        "rules": {"slots": pol["slots"]["count"], "weight_each_pct": round(pol["slots"]["weight_each"] * 100), "hold_rank": pol["slots"]["hold_rank"],
+        "rules": {"trend_sma_days": pol["scoring"]["trend_sma_days"], "slots": pol["slots"]["count"], "weight_each_pct": round(pol["slots"]["weight_each"] * 100), "hold_rank": pol["slots"]["hold_rank"],
                   "margin_pts": pol["slots"]["replacement_margin_pts"], "max_changes_per_week": pol["turnover"]["max_currency_changes_per_week"],
                   "band_pts": pol["turnover"]["rebalance_band_pts"], "cost_bps": pol["execution"]["cost_bps"], "n_currencies": len(cur),
                   "max_foreign_pct": round(pol["slots"]["count"] * pol["slots"]["weight_each"] * 100)},

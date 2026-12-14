@@ -140,6 +140,7 @@ def scan(m: Market, currencies: list[dict], pol: dict, d: str) -> dict:
         sma = sum(s[-n:]) / n if len(s) >= n else None
         row = {"id": c, "per_eur": px, "rate_pct": rc, "carry_pts": round(rc - rb, 2),
                "trend_up": (s[-1] > sma) if sma else None,
+               "trend_gap_pct": round((s[-1] / sma - 1) * 100, 2) if sma else None,
                "trend_up_prev": (s[-6] > sum(s[-n - 5:-5]) / n) if len(s) >= n + 5 else None}
         for w in wins:
             r = _ret(s, w)
