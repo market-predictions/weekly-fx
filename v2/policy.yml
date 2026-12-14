@@ -1,0 +1,43 @@
+# Weekly FX v2 — investment rules (owner go-ahead 2026-12-14: "ga verder op basis van jouw aanbevelingen").
+# Every number here is applied mechanically by v2/engine.py. The AI never changes them.
+#
+# The portfolio is a euro account that may hold deposits in other currencies:
+# long only, no leverage, no borrowing. Each currency earns its own central-bank
+# policy rate (booked weekly as interest); euro cash earns the ECB rate.
+
+schema_version: weekly_fx_policy_v2
+base_currency: EUR
+starting_capital_eur: 100000
+track_record_start: "2026-01-07"   # first Wednesday of 2026; weeks before the first live run are computed by the same rules (backfill)
+benchmark:
+  label_nl: "100% euro tegen de ECB-rente"
+  label_en: "100% euro at the ECB rate"
+
+slots:
+  count: 4                 # at most 4 foreign currencies
+  weight_each: 0.12        # 12% each, so at most 48% outside the euro
+  hold_rank: 6             # a holding stays while it ranks in the top 6 and its trend is up
+  replacement_margin_pts: 20
+  trend_exit_confirm_weeks: 2
+
+scoring:
+  # Score 0–100 = average of (a) the percentile rank of the interest-rate gap with the euro (carry)
+  # and (b) the average percentile rank of the 3-, 6- and 12-month return in euro including interest, minus euro interest.
+  carry_weight: 0.5
+  momentum_windows_days: [63, 126, 252]
+  trend_sma_days: 200
+  min_history_days: 260
+
+turnover:
+  max_currency_changes_per_week: 2   # an entry or a full exit counts as one change
+  rebalance_band_pts: 3              # resize only when a holding is more than 3 points off its 12% target
+
+execution:
+  price: ecb_reference_rate_wednesday   # ECB euro reference rate of the valuation Wednesday (published ~16:00 CET)
+  cost_bps: 5                           # assumed spread per exchange, both directions
+  day_count: 365                        # interest = balance × rate × days / 365 (all currencies, simplified)
+
+data:
+  max_fx_staleness_days: 3       # a holiday Wednesday uses the latest fix up to 3 days old
+  max_rate_staleness_days: 45    # a policy rate older than this (no confirmation from the source) blocks the run
+  crosscheck_tolerance_pct: 2.0  # Yahoo vs ECB; larger gaps block the run (the two are taken hours apart)

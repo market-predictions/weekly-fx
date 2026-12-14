@@ -1,0 +1,15 @@
+# Currencies the scan may rank. Base currency is EUR (not ranked; held as cash).
+# ecb: code in the ECB reference-rate feed (units per 1 EUR)
+# bis: reference area of the central-bank policy rate in the BIS dataset WS_CBPOL
+base: {id: EUR, bis: XM, name_nl: Euro, name_en: Euro, bank: ECB}
+currencies:
+  - {id: USD, bis: US, name_nl: Amerikaanse dollar, name_en: US dollar, bank: Federal Reserve}
+  - {id: GBP, bis: GB, name_nl: Britse pond, name_en: British pound, bank: Bank of England}
+  - {id: JPY, bis: JP, name_nl: Japanse yen, name_en: Japanese yen, bank: Bank of Japan}
+  - {id: CHF, bis: CH, name_nl: Zwitserse frank, name_en: Swiss franc, bank: Swiss National Bank}
+  - {id: AUD, bis: AU, name_nl: Australische dollar, name_en: Australian dollar, bank: Reserve Bank of Australia}
+  - {id: CAD, bis: CA, name_nl: Canadese dollar, name_en: Canadian dollar, bank: Bank of Canada}
+  - {id: NZD, bis: NZ, name_nl: Nieuw-Zeelandse dollar, name_en: New Zealand dollar, bank: Reserve Bank of New Zealand}
+  - {id: SEK, bis: SE, name_nl: Zweedse kroon, name_en: Swedish krona, bank: Riksbank}
+  - {id: NOK, bis: "NO", name_nl: Noorse kroon, name_en: Norwegian krone, bank: Norges Bank}
+  - {id: MXN, bis: MX, name_nl: Mexicaanse peso, name_en: Mexican peso, bank: Banco de México}

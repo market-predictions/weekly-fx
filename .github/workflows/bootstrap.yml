@@ -1,0 +1,42 @@
+name: Bootstrap (temporary)
+
+# One-off for the rebuild branch: fetch real data, compute the portfolio from the start date,
+# run the historical test, build the latest report (not sent) and save it on this branch.
+# Removed again before merge.
+on:
+  push:
+    branches: [claude/project-thread-rybykl]
+    paths: ["v2/**", ".github/workflows/bootstrap.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libpango-1.0-0 libpangoft2-1.0-0 poppler-utils >/dev/null
+          pip install -q -r requirements.txt
+      - name: Backfill and latest report
+        run: python -m v2.backfill
+      - name: Historical test
+        run: python -m v2.simulate
+      - name: Acceptance
+        run: python -m v2.acceptance
+      - name: Save on branch
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "weekly-fx-review-bot"
+          git config user.email "weekly-fx-review-bot@users.noreply.github.com"
+          git add -f v2/state v2/evidence || true
+          if git diff --cached --quiet; then echo "nothing to save"; exit 0; fi
+          git commit -m "Bootstrap: backfilled state, historical test and latest report"
+          git push origin HEAD:${{ github.ref_name }}
