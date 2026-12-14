@@ -31,6 +31,8 @@ Hard rules:
    each currency earns its own central-bank rate ("carry"). Never claim or imply that the rules will beat holding euros.
 6. Rates with "stale": true must be described as not current, or left out.
 
+Never write field names or codes with underscores (such as risk_on or risk_off); use plain words.
+
 Return a JSON object with exactly these keys, in the requested language:
 - "headline": one sentence, at most 14 words.
 - "what_happened": 2-3 sentences: result this week and since the start, against the benchmark (euros earning the ECB rate).
@@ -44,6 +46,7 @@ Return a JSON object with exactly these keys, in the requested language:
 
 # ── Number check ─────────────────────────────────────────────────────────────
 NUM_RE = re.compile(r"(?<![\w])-?\d[\d.,]*")
+IDENT_RE = re.compile(r"\b[a-z]+_[a-z_]+\b")  # field names such as risk_on must never reach the reader
 
 
 def _parse(token: str, lang: str) -> float | None:
@@ -67,7 +70,8 @@ def allowed_numbers(facts: Any) -> set[float]:
         if isinstance(x, bool):
             return
         if isinstance(x, (int, float)):
-            out.add(round(abs(float(x)), 2))  # exact displayed value only
+            out.add(round(abs(float(x)), 2))  # the value as displayed (2 decimals)
+            out.add(abs(float(x)))  # or exactly as it stands in the facts
         elif isinstance(x, str):
             for tok in NUM_RE.findall(x):
                 v = _parse(tok, "en")
@@ -92,7 +96,7 @@ def unknown_numbers(text: str, lang: str, allowed: set[float]) -> list[str]:
         if v is None:
             continue
         a = abs(v)
-        if round(a, 2) != a or a not in allowed:
+        if a not in allowed:
             bad.append(tok)
     return bad
 
@@ -111,6 +115,8 @@ def check(sections: dict, lang: str, facts: dict) -> list[str]:
     blob = "\n".join(texts)
     for tok in unknown_numbers(blob, lang, allowed):
         problems.append(f"number not in facts: {tok}")
+    for tok in sorted(set(IDENT_RE.findall(blob))):
+        problems.append(f"internal identifier: {tok} (write plain words)")
     low = blob.lower()
     for b in BANNED[lang]:
         if b in low:
