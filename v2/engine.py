@@ -254,6 +254,17 @@ def decide(m: Market, d: str, units: dict[str, float], cash: float, pol: dict, s
         else:
             amt = round(diff, 2)
             orders.append({"id": c, "side": "buy", "units": round(amt * px, 2), "per_eur": px, "amount_eur": amt, "cost_eur": round(amt * bps, 2), "kind": kind or "resize", "reason": reason})
+    # Buys never exceed the euro cash available after sells (no borrowing); keep 1% as a buffer for costs.
+    avail = cash + sum(o["amount_eur"] - o["cost_eur"] for o in orders if o["side"] == "sell") - 0.01 * v
+    need = sum(o["amount_eur"] + o["cost_eur"] for o in orders if o["side"] == "buy")
+    if need > 0 and need > avail:
+        k = max(0.0, avail) / need
+        for o in orders:
+            if o["side"] == "buy":
+                o["amount_eur"] = round(o["amount_eur"] * k, 2)
+                o["units"] = round(o["amount_eur"] * o["per_eur"], 2)
+                o["cost_eur"] = round(o["amount_eur"] * bps, 2)
+        orders = [o for o in orders if o["side"] == "sell" or o["amount_eur"] > 0]
     dec.trades = sorted(orders, key=lambda o: o["side"] != "sell")
     dec.targets = {c: t for c, t in targets.items() if t}
     return dec
