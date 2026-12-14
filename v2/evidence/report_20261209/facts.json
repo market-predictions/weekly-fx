@@ -211,7 +211,7 @@
    "spot_12m_pct": null,
    "exp_3m_pct": 2.79,
    "exp_month": "2026-11",
-   "exp_priced_pts": 0.29,
+   "exp_priced_pts": 0.26,
    "exp_stale": false,
    "stale": false
   },
@@ -226,7 +226,7 @@
    "spot_12m_pct": 6.96,
    "exp_3m_pct": 4.19,
    "exp_month": "2026-11",
-   "exp_priced_pts": 0.32,
+   "exp_priced_pts": 0.28,
    "exp_stale": false,
    "stale": false
   },
@@ -241,7 +241,7 @@
    "spot_12m_pct": 4.75,
    "exp_3m_pct": 3.62,
    "exp_month": "2026-02",
-   "exp_priced_pts": -0.13,
+   "exp_priced_pts": -0.04,
    "exp_stale": true,
    "stale": false
   },
@@ -256,7 +256,7 @@
    "spot_12m_pct": 3.75,
    "exp_3m_pct": 1.85,
    "exp_month": "2026-11",
-   "exp_priced_pts": 0.6,
+   "exp_priced_pts": 0.28,
    "exp_stale": false,
    "stale": false
   },
@@ -271,7 +271,7 @@
    "spot_12m_pct": 0.88,
    "exp_3m_pct": -0.04,
    "exp_month": "2026-11",
-   "exp_priced_pts": -0.04,
+   "exp_priced_pts": -0.0,
    "exp_stale": false,
    "stale": false
   },
@@ -286,7 +286,7 @@
    "spot_12m_pct": 6.21,
    "exp_3m_pct": 4.93,
    "exp_month": "2026-11",
-   "exp_priced_pts": 0.08,
+   "exp_priced_pts": 0.01,
    "exp_stale": false,
    "stale": false
   },
@@ -301,7 +301,7 @@
    "spot_12m_pct": 4.02,
    "exp_3m_pct": 2.63,
    "exp_month": "2026-11",
-   "exp_priced_pts": 0.13,
+   "exp_priced_pts": 0.19,
    "exp_stale": false,
    "stale": false
   },
@@ -316,7 +316,7 @@
    "spot_12m_pct": 0.37,
    "exp_3m_pct": 3.19,
    "exp_month": "2026-11",
-   "exp_priced_pts": 0.44,
+   "exp_priced_pts": 0.22,
    "exp_stale": false,
    "stale": false
   },
@@ -331,7 +331,7 @@
    "spot_12m_pct": -3.04,
    "exp_3m_pct": 2.15,
    "exp_month": "2026-11",
-   "exp_priced_pts": 0.15,
+   "exp_priced_pts": -0.01,
    "exp_stale": false,
    "stale": false
   },
@@ -346,7 +346,7 @@
    "spot_12m_pct": 10.1,
    "exp_3m_pct": 4.67,
    "exp_month": "2026-11",
-   "exp_priced_pts": 0.17,
+   "exp_priced_pts": -0.01,
    "exp_stale": false,
    "stale": false
   },
@@ -361,7 +361,7 @@
    "spot_12m_pct": -1.25,
    "exp_3m_pct": 6.63,
    "exp_month": "2026-11",
-   "exp_priced_pts": 0.38,
+   "exp_priced_pts": -0.0,
    "exp_stale": false,
    "stale": false
   }
