@@ -6,19 +6,19 @@
  },
  "commentary_problems": {
   "en": [
-   "no OPENAI_API_KEY"
+   "no CLAUDE_CODE_OAUTH_TOKEN"
   ],
   "nl": [
-   "no OPENAI_API_KEY"
+   "no CLAUDE_CODE_OAUTH_TOKEN"
   ]
  },
  "render": {
   "nl": {
-   "pages": 3,
+   "pages": 4,
    "problems": []
   },
   "en": {
-   "pages": 3,
+   "pages": 4,
    "problems": []
   }
  },

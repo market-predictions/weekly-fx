@@ -209,6 +209,10 @@
    "changed_on": "2026-09-16",
    "spot_week_pct": null,
    "spot_12m_pct": null,
+   "exp_3m_pct": 2.79,
+   "exp_month": "2026-11",
+   "exp_priced_pts": 0.29,
+   "exp_stale": false,
    "stale": false
   },
   {
@@ -220,6 +224,10 @@
    "changed_on": "2026-09-17",
    "spot_week_pct": -0.22,
    "spot_12m_pct": 6.96,
+   "exp_3m_pct": 4.19,
+   "exp_month": "2026-11",
+   "exp_priced_pts": 0.32,
+   "exp_stale": false,
    "stale": false
   },
   {
@@ -231,6 +239,10 @@
    "changed_on": "2026-11-05",
    "spot_week_pct": -0.01,
    "spot_12m_pct": 4.75,
+   "exp_3m_pct": 3.62,
+   "exp_month": "2026-02",
+   "exp_priced_pts": -0.13,
+   "exp_stale": true,
    "stale": false
   },
   {
@@ -242,6 +254,10 @@
    "changed_on": "2026-09-24",
    "spot_week_pct": -0.12,
    "spot_12m_pct": 3.75,
+   "exp_3m_pct": 1.85,
+   "exp_month": "2026-11",
+   "exp_priced_pts": 0.6,
+   "exp_stale": false,
    "stale": false
   },
   {
@@ -253,6 +269,10 @@
    "changed_on": "2025-06-20",
    "spot_week_pct": -0.86,
    "spot_12m_pct": 0.88,
+   "exp_3m_pct": -0.04,
+   "exp_month": "2026-11",
+   "exp_priced_pts": -0.04,
+   "exp_stale": false,
    "stale": false
   },
   {
@@ -264,6 +284,10 @@
    "changed_on": "2026-11-04",
    "spot_week_pct": -0.73,
    "spot_12m_pct": 6.21,
+   "exp_3m_pct": 4.93,
+   "exp_month": "2026-11",
+   "exp_priced_pts": 0.08,
+   "exp_stale": false,
    "stale": false
   },
   {
@@ -275,6 +299,10 @@
    "changed_on": "2026-10-29",
    "spot_week_pct": -0.09,
    "spot_12m_pct": 4.02,
+   "exp_3m_pct": 2.63,
+   "exp_month": "2026-11",
+   "exp_priced_pts": 0.13,
+   "exp_stale": false,
    "stale": false
   },
   {
@@ -286,6 +314,10 @@
    "changed_on": "2026-09-03",
    "spot_week_pct": -0.07,
    "spot_12m_pct": 0.37,
+   "exp_3m_pct": 3.19,
+   "exp_month": "2026-11",
+   "exp_priced_pts": 0.44,
+   "exp_stale": false,
    "stale": false
   },
   {
@@ -297,6 +329,10 @@
    "changed_on": "2026-11-11",
    "spot_week_pct": -0.13,
    "spot_12m_pct": -3.04,
+   "exp_3m_pct": 2.15,
+   "exp_month": "2026-11",
+   "exp_priced_pts": 0.15,
+   "exp_stale": false,
    "stale": false
   },
   {
@@ -308,6 +344,10 @@
    "changed_on": "2026-09-25",
    "spot_week_pct": -0.18,
    "spot_12m_pct": 10.1,
+   "exp_3m_pct": 4.67,
+   "exp_month": "2026-11",
+   "exp_priced_pts": 0.17,
+   "exp_stale": false,
    "stale": false
   },
   {
@@ -319,7 +359,46 @@
    "changed_on": "2026-11-06",
    "spot_week_pct": -1.16,
    "spot_12m_pct": -1.25,
+   "exp_3m_pct": 6.63,
+   "exp_month": "2026-11",
+   "exp_priced_pts": 0.38,
+   "exp_stale": false,
    "stale": false
+  }
+ ],
+ "outlook": [
+  {
+   "id": "AUD",
+   "held": true,
+   "rank": 4,
+   "keep_while_rank_at_most": 6,
+   "trend_gap_pct": -0.33,
+   "trend": "down"
+  },
+  {
+   "id": "NOK",
+   "held": true,
+   "rank": 2,
+   "keep_while_rank_at_most": 6,
+   "trend_gap_pct": 2.45,
+   "trend": "up"
+  },
+  {
+   "id": "USD",
+   "held": true,
+   "rank": 1,
+   "keep_while_rank_at_most": 6,
+   "trend_gap_pct": 5.73,
+   "trend": "up"
+  },
+  {
+   "id": "GBP",
+   "held": false,
+   "rank": 3,
+   "score": 69,
+   "trend": "up",
+   "trend_gap_pct": 3.19,
+   "score_needed_to_replace": 87
   }
  ],
  "contribution_eur": [
@@ -596,6 +675,7 @@
   }
  ],
  "rules": {
+  "trend_sma_days": 200,
   "slots": 3,
   "weight_each_pct": 33,
   "hold_rank": 6,
