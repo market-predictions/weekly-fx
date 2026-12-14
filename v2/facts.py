@@ -50,17 +50,27 @@ def build(m: E.Market, pol: dict, uni: dict, state, step: dict) -> dict:
                           "return_12m_pct": r["r252"], "trend": "up" if r["trend_up"] else "down", "held": r["id"] in port_ids(port)})
 
     def priced(c):
-        """Latest published 3-month money-market rate and what it prices against the policy rate (report context, not a rule input)."""
+        """What the money market prices against the policy rate, relative to its usual gap (report context, not a rule input).
+        The 3-month money-market rate normally sits a little above or below the policy rate (credit and term premium);
+        the median gap of the previous 24 months is taken as 'normal', so only the part above or below normal is shown."""
         ser = m.expect.get(c, {})
-        months = [mo for mo in ser if mo < d[:7]]
+        months = sorted(mo for mo in ser if mo < d[:7])
         if not months:
             return {"exp_3m_pct": None, "exp_month": None, "exp_priced_pts": None, "exp_stale": True}
-        mo = max(months)
+
+        def gap(mo):
+            y, k = int(mo[:4]), int(mo[5:])
+            pr = m.rate(c, (date(y + k // 12, k % 12 + 1, 1) - timedelta(days=1)).isoformat())
+            return None if pr is None else ser[mo] - pr
+        mo = months[-1]
+        hist = sorted(g for g in (gap(x) for x in months[-25:-1]) if g is not None)
+        now = gap(mo)
         y, k = int(mo[:4]), int(mo[5:])
-        end = (date(y + k // 12, k % 12 + 1, 1) - timedelta(days=1)).isoformat()
-        pr = m.rate(c, end)
         stale = (int(d[:4]) * 12 + int(d[5:7])) - (y * 12 + k) > 3
-        return {"exp_3m_pct": round(ser[mo], 2), "exp_month": mo, "exp_priced_pts": round(ser[mo] - pr, 2) if pr is not None else None, "exp_stale": stale}
+        if now is None or len(hist) < 12:
+            return {"exp_3m_pct": round(ser[mo], 2), "exp_month": mo, "exp_priced_pts": None, "exp_stale": stale}
+        normal = hist[len(hist) // 2]
+        return {"exp_3m_pct": round(ser[mo], 2), "exp_month": mo, "exp_priced_pts": round(now - normal, 2), "exp_stale": stale}
 
     rates = []
     for c in [uni["base"]["id"]] + [x["id"] for x in uni["currencies"]]:

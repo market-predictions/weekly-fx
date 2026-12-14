@@ -113,7 +113,7 @@ def main() -> None:
         raise SystemExit(f"RUN_BLOCKED: a week is missing between {hist[-1]['date']} and {d}; run the backfill for the missing weeks")
 
     problems = market.fetch(date.fromisoformat(d) - timedelta(days=800), STATE, keep_from=date.fromisoformat(d) - timedelta(days=800))
-    market.fetch_expect(STATE, date.fromisoformat(d) - timedelta(days=430))
+    market.fetch_expect(STATE, date.fromisoformat(d) - timedelta(days=900))
     m, pol, uni = load()
     held = [p["ccy"] for p in B.load(STATE)["positions"]]
     blockers = data_blockers(m, pol, uni, d, held)

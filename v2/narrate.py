@@ -28,8 +28,9 @@ Hard rules:
 3. Explain trades mechanically from their "why" and "params": which rule triggered, with its numbers.
 4. No forecasts of your own, no personal advice, no "you should". This is a model portfolio run by fixed rules.
    Looking ahead is wanted, but only in two factual ways: (a) what the money market prices for each central bank
-   ("rates": exp_priced_pts = 3-month money-market rate minus the policy rate in exp_month; above 0 = the market prices
-   hikes, below 0 = cuts; describe it as "the market prices", never as your view), and (b) how close the rules are to a
+   ("rates": exp_priced_pts = the gap between the 3-month money-market rate and the policy rate in exp_month, compared with
+   its usual level over the two years before; above 0 = the market leans towards hikes, below 0 = towards cuts; describe it
+   as "the market leans towards", never as your view; it is a lean, not a certain decision), and (b) how close the rules are to a
    decision ("outlook": rank against the hold limit, distance to the 200-day trend in trend_gap_pct, the score a candidate
    would need). Rates with exp_stale true are not current: say so or leave them out.
 5. Calm, precise, plain language for private investors. The portfolio holds at most a few foreign currencies next to euros;
@@ -269,18 +270,19 @@ def outlook_text(facts: dict, lang: str) -> str:
             v = r["exp_priced_pts"]
             who = r["bank"]
             if abs(v) < 0.1:
-                return (f"bij {who} geen duidelijke wijziging ({f(v)} procentpunt)" if nl else f"no clear change at the {who} ({f(v)} percentage points)")
-            return ((f"bij {who} een verhoging ({'+' if v > 0 else ''}{f(v)} procentpunt)" if v > 0 else f"bij {who} een verlaging ({f(v)} procentpunt)") if nl
-                    else (f"a hike at the {who} (+{f(v)} percentage points)" if v > 0 else f"a cut at the {who} ({f(v)} percentage points)"))
+                return (f"{who}: geen duidelijke richting ({f(v)})" if nl else f"{who}: no clear lean ({f(v)})")
+            return ((f"{who}: neiging naar verhoging (+{f(v)})" if v > 0 else f"{who}: neiging naar verlaging ({f(v)})") if nl
+                    else (f"{who}: leaning towards a hike (+{f(v)})" if v > 0 else f"{who}: leaning towards a cut ({f(v)})"))
         hs = [r for r in pr if r["id"] in held]
-        parts.append((f"De geldmarkt prijste in {mlabel}: " if nl else f"In {mlabel} the money market priced ") + "; ".join(say(r) for r in hs) + ".")
+        parts.append((f"Wat de geldmarkt in {mlabel} prijsde, in procentpunt boven of onder normaal: " if nl else f"What the money market priced in {mlabel}, in percentage points above or below normal: ") + "; ".join(say(r) for r in hs) + ".")
         big = max((r for r in pr if r["id"] not in held), key=lambda r: abs(r["exp_priced_pts"]), default=None)
         if big and abs(big["exp_priced_pts"]) >= 0.1:
-            parts.append((f"Buiten de portefeuille is de grootste verwachte stap die {say(big)}." if nl else f"Outside the portfolio the largest move priced is {say(big)}."))
+            parts.append((f"Sterkste neiging buiten de portefeuille: {say(big)}." if nl else f"Strongest lean outside the portfolio: {say(big)}."))
     for o in facts.get("outlook", []):
         if o["held"] and o.get("trend_gap_pct") is not None and o["trend_gap_pct"] < 1:
-            parts.append(f"{o['id']} staat {f(o['trend_gap_pct'])}% van zijn 200-daags gemiddelde; zakt hij er twee weken onder, dan verkopen de regels." if nl
-                         else f"{o['id']} is {f(o['trend_gap_pct'])}% from its 200-day average; two weeks below it and the rules sell.")
+            g = o["trend_gap_pct"]
+            parts.append((f"{o['id']} staat {f(abs(g))}% {'boven' if g >= 0 else 'onder'} zijn 200-daags gemiddelde; twee weken eronder en de regels verkopen." if nl
+                          else f"{o['id']} is {f(abs(g))}% {'above' if g >= 0 else 'below'} its 200-day average; two weeks below it and the rules sell."))
         if not o["held"] and o.get("score_needed_to_replace"):
             parts.append(f"Eerste kandidaat is {o['id']} (score {o['score']}); die komt erin bij een score van {o['score_needed_to_replace']} en een opwaartse trend." if nl
                          else f"First candidate is {o['id']} (score {o['score']}); it enters at a score of {o['score_needed_to_replace']} with an uptrend.")
