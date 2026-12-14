@@ -25,6 +25,9 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq libpango-1.0-0 libpangoft2-1.0-0 poppler-utils >/dev/null
           pip install -q -r requirements.txt
       - name: Rehearse the weekly run (scratch copy, no email)
+        env:
+          MRKT_RPRTS_MAIL_FROM: ${{ secrets.MRKT_RPRTS_MAIL_FROM }}
+          V2_TRIAL_TO: ${{ secrets.V2_TRIAL_TO }}
         run: |
           set -euo pipefail
           cp -r . /tmp/r && cd /tmp/r
