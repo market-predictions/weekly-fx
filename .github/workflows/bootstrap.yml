@@ -24,10 +24,19 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq libpango-1.0-0 libpangoft2-1.0-0 poppler-utils >/dev/null
           pip install -q -r requirements.txt
+      - name: Rehearse the weekly run (scratch copy, no email)
+        run: |
+          set -euo pipefail
+          cp -r . /tmp/r && cd /tmp/r
+          last=$(python -c "from v2.run_weekly import report_date; print(report_date())")
+          prev=$(python -c "from datetime import date,timedelta; print(date.fromisoformat('$last')-timedelta(days=7))")
+          V2_LAST=$prev python -m v2.backfill
+          V2_REPORT_DATE=$last V2_DRY_RUN=1 python -m v2.run_weekly
+          tail -2 v2/state/history.csv
       - name: Backfill and latest report
-        run: python -m v2.backfill
-      - name: Historical test
-        run: python -m v2.simulate
+        run: |
+          python -m v2.backfill
+          tail -1 v2/state/history.csv
       - name: Acceptance
         run: python -m v2.acceptance
       - name: Save on branch

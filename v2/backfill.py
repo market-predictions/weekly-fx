@@ -4,6 +4,7 @@ report (not sent). Replaces any saved state.
 
   python -m v2.backfill            fetch data, rebuild state, write evidence/report_<date>/
   V2_OFFLINE=1                     use the saved state/fx.csv and rates.csv (no fetch)
+  V2_LAST=YYYY-MM-DD               stop at this Wednesday instead of the latest one
 """
 from __future__ import annotations
 
@@ -27,7 +28,7 @@ def wednesdays(a: date, b: date) -> list[str]:
 def run(state=W.STATE, last: str | None = None, out_root=None) -> dict:
     m, pol, uni = W.load(state)
     start = date.fromisoformat(pol["track_record_start"])
-    last = last or W.report_date()
+    last = last or os.environ.get("V2_LAST") or W.report_date()
     if os.environ.get("V2_OFFLINE") != "1":
         problems = market.fetch(start - timedelta(days=800), state, keep_from=start - timedelta(days=800))
         if problems:
