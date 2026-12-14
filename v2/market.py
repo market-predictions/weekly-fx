@@ -40,6 +40,32 @@ def load_rates(state: Path) -> dict[str, dict[str, float]]:
     return out
 
 
+def load_expect(state: Path) -> dict[str, dict[str, float]]:
+    out: dict[str, dict[str, float]] = {}
+    p = state / "expect.csv"
+    if p.exists():
+        for r in csv.DictReader(p.open()):
+            out.setdefault(r["ccy"], {})[r["month"]] = float(r["rate3m_pct"])
+    return out
+
+
+def fetch_expect(state: Path, start: date) -> list[str]:
+    """Monthly 3-month money-market rates (OECD) → state/expect.csv. Report context only: never blocks a run."""
+    from v2 import expectations as X
+    new, problems = X.fetch(start)
+    old = load_expect(state)
+    with (state / "expect.csv").open("w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["ccy", "month", "rate3m_pct"])
+        for c in sorted(set(old) | set(new)):
+            merged = {**old.get(c, {}), **new.get(c, {})}
+            for mo in sorted(merged):
+                if mo >= start.strftime("%Y-%m"):
+                    w.writerow([c, mo, merged[mo]])
+    print(f"EXPECTATIONS last={ {c: max(v) for c, v in new.items() if v} } problems={problems}", flush=True)
+    return problems
+
+
 def compress(series: dict[str, float]) -> dict[str, float]:
     """Keep only the dates where the rate changes, plus the latest observation."""
     out, last = {}, None

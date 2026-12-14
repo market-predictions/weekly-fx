@@ -1,6 +1,6 @@
 """Render the weekly report (NL + EN) to HTML and PDF with WeasyPrint.
 
-Pages: 1 summary · 2 decisions, positions & method · 3 scan & rates. Every number
+Pages: 1 summary · 2 decisions, positions & method · 3 scan · 4 central banks & outlook. Every number
 comes from facts; every sentence of commentary comes from narrate (AI or fallback).
 """
 from __future__ import annotations
@@ -57,6 +57,10 @@ T = {
     "m3ago": {"en": "3 mo ago", "nl": "3 mnd geleden"}, "y1ago": {"en": "1 yr ago", "nl": "1 jaar geleden"},
     "changed": {"en": "Last change", "nl": "Laatste wijziging"}, "vs_eur": {"en": "vs € 1 wk", "nl": "t.o.v. € 1 wk"}, "vs_eur12": {"en": "12 mo", "nl": "12 mnd"},
     "not_current": {"en": "not current", "nl": "niet actueel"},
+    "priced": {"en": "Priced", "nl": "Markt prijst"},
+    "outlook": {"en": "Looking ahead", "nl": "Vooruitblik"},
+    "priced_note": {"en": "Priced: the gap between the 3-month money-market rate and the policy rate (latest published month, OECD), compared with its usual level over the previous two years. Above 0 the market leans towards hikes, below 0 towards cuts. Context only: the rules do not use it.",
+                    "nl": "Markt prijst: het verschil tussen de 3-maands geldmarktrente en de beleidsrente (laatst gepubliceerde maand, OECD), vergeleken met het gebruikelijke verschil over de twee jaar daarvoor. Boven 0 neigt de markt naar verhogingen, onder 0 naar verlagingen. Alleen ter informatie: de regels gebruiken dit niet."},
     "watch": {"en": "What the rules are watching", "nl": "Waar de regels op letten"},
     "method": {"en": "How this portfolio works", "nl": "Zo werkt deze portefeuille"},
     "data": {"en": "Data and method", "nl": "Data en methode"},
@@ -244,16 +248,22 @@ def page_scan(f, c, lang):
                   f'<td class="num">{num(r["rate_3m_ago_pct"], lang)}%</td><td class="num">{num(r["rate_1y_ago_pct"], lang)}%</td>'
                   f'<td class="num sub-inline">{long_date(r["changed_on"], lang) if r["changed_on"] else "–"}</td>'
                   f'<td class="num {tone(r["spot_week_pct"])}">{num(r["spot_week_pct"], lang, sign=True) + "%" if r["spot_week_pct"] is not None else ""}</td>'
-                  f'<td class="num {tone(r["spot_12m_pct"])}">{num(r["spot_12m_pct"], lang, 1, True) + "%" if r["spot_12m_pct"] is not None else ""}</td></tr>')
+                  f'<td class="num {tone(r["spot_12m_pct"])}">{num(r["spot_12m_pct"], lang, 1, True) + "%" if r["spot_12m_pct"] is not None else ""}</td>'
+                  f'<td class="num {tone(r.get("exp_priced_pts"))}">{"" if r.get("exp_priced_pts") is None or r.get("exp_stale") else num(r["exp_priced_pts"], lang, 2, True)}</td></tr>')
     return f'''<section class="page">
 <h2 class="top">{t("scan", lang)}</h2>
 <p class="note">{t("scan_intro", lang)}</p>
 <table class="scan"><thead><tr><th class="num">#</th><th>{t("currency", lang)}</th><th class="num">{t("score", lang)}</th><th class="num">{t("carry", lang)}</th>
 <th class="num">{t("m3", lang)}</th><th class="num">{t("m6", lang)}</th><th class="num">{t("m12", lang)}</th><th>{t("trend", lang)}</th></tr></thead><tbody>{"".join(rows)}</tbody></table>
-<h2>{t("rates", lang)}</h2>
+</section>
+<section class="page">
+<h2 class="top">{t("rates", lang)}</h2>
 <p>{e(c["markets"])}</p>
 <table><thead><tr><th>{t("bank", lang)}</th><th class="num">{t("now", lang)}</th><th class="num">{t("m3ago", lang)}</th><th class="num">{t("y1ago", lang)}</th>
-<th class="num">{t("changed", lang)}</th><th class="num">{t("vs_eur", lang)}</th><th class="num">{t("vs_eur12", lang)}</th></tr></thead><tbody>{"".join(rt)}</tbody></table>
+<th class="num">{t("changed", lang)}</th><th class="num">{t("vs_eur", lang)}</th><th class="num">{t("vs_eur12", lang)}</th><th class="num">{t("priced", lang)}</th></tr></thead><tbody>{"".join(rt)}</tbody></table>
+<p class="note">{t("priced_note", lang)}</p>
+<h2>{t("outlook", lang)}</h2>
+<p>{e(c.get("outlook", ""))}</p>
 </section>'''
 
 

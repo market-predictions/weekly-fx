@@ -14,7 +14,7 @@ from typing import Any
 import subprocess
 
 LANGS = ("en", "nl")
-SECTIONS = ("headline", "what_happened", "why", "what_we_do", "trades", "markets", "watch")
+SECTIONS = ("headline", "what_happened", "why", "what_we_do", "trades", "markets", "outlook", "watch")
 BANNED = {
     "en": ["you should", "we recommend", "guaranteed", "will rise", "will fall", "certain to", "buy now", "sell now"],
     "nl": ["u moet", "je moet", "wij raden", "we raden", "gegarandeerd", "zal stijgen", "zal dalen", "nu kopen", "nu verkopen"],
@@ -26,7 +26,13 @@ Hard rules:
 1. Use ONLY the facts in the JSON you receive. Do not add any number, date, rate, event, central-bank decision or name that is not in it.
 2. Copy every number exactly as it appears in the facts (same rounding). You may drop a minus sign when the sentence already says "fell"/"daalde".
 3. Explain trades mechanically from their "why" and "params": which rule triggered, with its numbers.
-4. No forecasts, no personal advice, no "you should". This is a model portfolio run by fixed rules.
+4. No forecasts of your own, no personal advice, no "you should". This is a model portfolio run by fixed rules.
+   Looking ahead is wanted, but only in two factual ways: (a) what the money market prices for each central bank
+   ("rates": exp_priced_pts = the gap between the 3-month money-market rate and the policy rate in exp_month, compared with
+   its usual level over the two years before; above 0 = the market leans towards hikes, below 0 = towards cuts; describe it
+   as "the market leans towards", never as your view; it is a lean, not a certain decision), and (b) how close the rules are to a
+   decision ("outlook": rank against the hold limit, distance to the 200-day trend in trend_gap_pct, the score a candidate
+   would need). Rates with exp_stale true are not current: say so or leave them out.
 5. Calm, precise, plain language for private investors. The portfolio holds at most a few foreign currencies next to euros;
    each currency earns its own central-bank rate ("carry"). Never claim or imply that the rules will beat holding euros.
 6. Rates with "stale": true must be described as not current, or left out.
@@ -40,6 +46,8 @@ Return a JSON object with exactly these keys, in the requested language:
 - "what_we_do": 2-3 sentences: what the rules decided this week and why.
 - "trades": a list with one object {"id": <currency code>, "text": <one sentence>} per trade, then one per deferred change.
 - "markets": 3-4 sentences on the rates table: policy rates, recent changes, and currency moves against the euro.
+- "outlook": 3-4 sentences looking ahead: what the money market prices for the central banks of the held currencies
+  and the euro, and which central banks are priced to move most; then what would make the rules act.
 - "watch": a list of 2-3 short sentences on what the rules are watching next.
 """
 
@@ -108,7 +116,7 @@ def check(sections: dict, lang: str, facts: dict) -> list[str]:
             problems.append(f"missing section {k}")
     allowed = allowed_numbers(facts)
     texts = []
-    for k in ("headline", "what_happened", "why", "what_we_do", "markets"):
+    for k in ("headline", "what_happened", "why", "what_we_do", "markets", "outlook"):
         texts.append(str(sections.get(k, "")))
     texts += [str(t.get("text", "")) for t in sections.get("trades", []) if isinstance(t, dict)]
     texts += [str(t) for t in sections.get("watch", [])]
@@ -245,7 +253,40 @@ def fallback(facts: dict, lang: str) -> dict:
     watch += [(f"{r['id']} staat op plaats {r['rank']}; boven plaats {facts['rules']['hold_rank']} blijft de positie." if nl
                else f"{r['id']} ranks {r['rank']}; the position stays while it ranks {facts['rules']['hold_rank']} or better.") for r in edge[:2]]
     watch = watch or ["Geen geplande wijzigingen." if nl else "No planned changes."]
-    return {"headline": headline, "what_happened": happened, "why": why, "what_we_do": what_we_do, "trades": trades, "markets": markets, "watch": watch}
+    return {"headline": headline, "what_happened": happened, "why": why, "what_we_do": what_we_do, "trades": trades, "markets": markets,
+            "outlook": outlook_text(facts, lang), "watch": watch}
+
+
+def outlook_text(facts: dict, lang: str) -> str:
+    nl, f = lang == "nl", (lambda v, nd=2: _fmt(v, lang, nd))
+    held = {p["id"] for p in facts["positions"]} | {"EUR"}
+    pr = [r for r in facts["rates"] if r["exp_priced_pts"] is not None and not r["exp_stale"]]
+    parts = []
+    if pr:
+        mo = max(r["exp_month"] for r in pr)
+        from v2.render import MONTHS
+        mlabel = f"{MONTHS[lang][int(mo[5:]) - 1]} {mo[:4]}"
+        def say(r):
+            v = r["exp_priced_pts"]
+            who = r["bank"]
+            if abs(v) < 0.1:
+                return (f"{who}: geen duidelijke richting ({f(v)})" if nl else f"{who}: no clear lean ({f(v)})")
+            return ((f"{who}: neiging naar verhoging (+{f(v)})" if v > 0 else f"{who}: neiging naar verlaging ({f(v)})") if nl
+                    else (f"{who}: leaning towards a hike (+{f(v)})" if v > 0 else f"{who}: leaning towards a cut ({f(v)})"))
+        hs = [r for r in pr if r["id"] in held]
+        parts.append((f"Wat de geldmarkt in {mlabel} prijsde, in procentpunt boven of onder normaal: " if nl else f"What the money market priced in {mlabel}, in percentage points above or below normal: ") + "; ".join(say(r) for r in hs) + ".")
+        big = max((r for r in pr if r["id"] not in held), key=lambda r: abs(r["exp_priced_pts"]), default=None)
+        if big and abs(big["exp_priced_pts"]) >= 0.1:
+            parts.append((f"Sterkste neiging buiten de portefeuille: {say(big)}." if nl else f"Strongest lean outside the portfolio: {say(big)}."))
+    for o in facts.get("outlook", []):
+        if o["held"] and o.get("trend_gap_pct") is not None and o["trend_gap_pct"] < 1:
+            g = o["trend_gap_pct"]
+            parts.append((f"{o['id']} staat {f(abs(g))}% {'boven' if g >= 0 else 'onder'} zijn 200-daags gemiddelde; twee weken eronder en de regels verkopen." if nl
+                          else f"{o['id']} is {f(abs(g))}% {'above' if g >= 0 else 'below'} its 200-day average; two weeks below it and the rules sell."))
+        if not o["held"] and o.get("score_needed_to_replace"):
+            parts.append(f"Eerste kandidaat is {o['id']} (score {o['score']}); die komt erin bij een score van {o['score_needed_to_replace']} en een opwaartse trend." if nl
+                         else f"First candidate is {o['id']} (score {o['score']}); it enters at a score of {o['score_needed_to_replace']} with an uptrend.")
+    return " ".join(parts) or ("Geen gegevens over verwachtingen beschikbaar." if nl else "No expectation data available.")
 
 
 def narrate(facts: dict) -> dict:

@@ -5,10 +5,10 @@
  },
  "problems": {
   "en": [
-   "no OPENAI_API_KEY"
+   "no CLAUDE_CODE_OAUTH_TOKEN"
   ],
   "nl": [
-   "no OPENAI_API_KEY"
+   "no CLAUDE_CODE_OAUTH_TOKEN"
   ]
  },
  "en": {
@@ -18,6 +18,7 @@
   "what_we_do": "No trades this week. Held after this week: AUD, NOK, USD; 99.0% outside the euro.",
   "trades": [],
   "markets": "Strongest currency against the euro this week: the British pound (-0.01%); weakest: the Mexican peso (-1.16%). The ECB rate stands at 2.50%.",
+  "outlook": "What the money market priced in November 2026, in percentage points above or below normal: ECB: leaning towards a hike (+0.26); Federal Reserve: leaning towards a hike (+0.28); Reserve Bank of Australia: no clear lean (0.01); Norges Bank: no clear lean (-0.01). Strongest lean outside the portfolio: Bank of Japan: leaning towards a hike (+0.28). AUD is 0.33% below its 200-day average; two weeks below it and the rules sell. First candidate is GBP (score 69); it enters at a score of 87 with an uptrend.",
   "watch": [
    "No planned changes."
   ]
@@ -29,6 +30,7 @@
   "what_we_do": "Geen transacties deze week. In bezit na deze week: AUD, NOK, USD; 99,0% buiten de euro.",
   "trades": [],
   "markets": "Sterkste valuta tegen de euro deze week: Britse pond (-0,01%); zwakste: Mexicaanse peso (-1,16%). De ECB-rente staat op 2,50%.",
+  "outlook": "Wat de geldmarkt in november 2026 prijsde, in procentpunt boven of onder normaal: ECB: neiging naar verhoging (+0,26); Federal Reserve: neiging naar verhoging (+0,28); Reserve Bank of Australia: geen duidelijke richting (0,01); Norges Bank: geen duidelijke richting (-0,01). Sterkste neiging buiten de portefeuille: Bank of Japan: neiging naar verhoging (+0,28). AUD staat 0,33% onder zijn 200-daags gemiddelde; twee weken eronder en de regels verkopen. Eerste kandidaat is GBP (score 69); die komt erin bij een score van 87 en een opwaartse trend.",
   "watch": [
    "Geen geplande wijzigingen."
   ]
