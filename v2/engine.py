@@ -28,6 +28,7 @@ class Market:
         self.r_dates = {c: sorted(s) for c, s in rates.items() if s}
         self.r_vals = {c: [rates[c][d] for d in ds] for c, ds in self.r_dates.items()}
         self._idx: dict[str, tuple[list[str], list[float]]] = {}
+        self.expect: dict[str, dict[str, float]] = {}  # {ccy: {YYYY-MM: 3-month interbank rate}}, optional
 
     # ── lookups (as of a date, never after it) ──
     def fx(self, c: str, d: str, max_stale: int = 3) -> float | None:
@@ -95,6 +96,34 @@ def spot_change(m: Market, c: str, a: str, b: str) -> float | None:
     return fa / fb - 1 if fa and fb else None
 
 
+def expectation(m: Market, c: str, d: str) -> dict:
+    """What the money market prices, relative to the euro, as published by date d.
+    level:  (3-month rate − policy rate) of c minus the same for EUR: > 0 = relatively more hikes (or fewer cuts) expected.
+    change: change over 3 months of the 3-month rate gap c − EUR: the market moving toward c."""
+    from datetime import timedelta
+    from v2.expectations import usable
+
+    def gap(ccy, month):
+        x = m.expect.get(ccy, {}).get(month)
+        if x is None:
+            return None
+        y, mo = int(month[:4]), int(month[5:])
+        end = (date(y + mo // 12, mo % 12 + 1, 1) - timedelta(days=1)).isoformat()
+        p = m.rate(ccy, end)
+        return None if p is None else x - p
+    u_c, u_b = usable(m.expect.get(c, {}), d), usable(m.expect.get(m.base, {}), d)
+    if not u_c or not u_b or u_c[0] != u_b[0]:
+        return {"exp_level_pts": None, "exp_change_pts": None, "exp_month": None}
+    mo = u_c[0]
+    gc, gb = gap(c, mo), gap(m.base, mo)
+    level = round(gc - gb, 3) if gc is not None and gb is not None else None
+    y, k = int(mo[:4]), int(mo[5:]) - 3
+    prev = f"{y - (k <= 0)}-{(k - 1) % 12 + 1:02d}"
+    a, b = m.expect.get(c, {}).get(prev), m.expect.get(m.base, {}).get(prev)
+    change = round((u_c[1] - u_b[1]) - (a - b), 3) if a is not None and b is not None else None
+    return {"exp_level_pts": level, "exp_change_pts": change, "exp_month": mo}
+
+
 # ── Scan ─────────────────────────────────────────────────────────────────────
 def scan(m: Market, currencies: list[dict], pol: dict, d: str) -> dict:
     sc, wins = pol["scoring"], pol["scoring"]["momentum_windows_days"]
@@ -128,9 +157,24 @@ def scan(m: Market, currencies: list[dict], pol: dict, d: str) -> dict:
         pct(f"r{w}")
     pct("carry_pts")
     cw = sc["carry_weight"]
+    ew = sc.get("expectation_weights") or {}  # optional: {"level": w, "change": w}, taken from carry + momentum pro rata
+    if ew and m.expect:
+        for r in ranked:
+            r.update(expectation(m, r["id"], d))
+        for key in ("exp_level_pts", "exp_change_pts"):
+            have = [r for r in ranked if r.get(key) is not None]
+            order = sorted(have, key=lambda r: r[key])
+            for i, r in enumerate(order):
+                r["pct_" + key] = 100.0 * i / (len(order) - 1) if len(order) > 1 else 50.0
+            for r in ranked:
+                r.setdefault("pct_" + key, 50.0)  # no published expectation: neutral
+    e_tot = sum(ew.values()) if (ew and m.expect) else 0.0
     for r in ranked:
         mom = sum(r[f"pct_r{w}"] for w in wins) / len(wins)
-        r["score"] = round(cw * r["pct_carry_pts"] + (1 - cw) * mom)
+        base = cw * r["pct_carry_pts"] + (1 - cw) * mom
+        if e_tot:
+            base = (1 - e_tot) * base + ew.get("level", 0) * r["pct_exp_level_pts"] + ew.get("change", 0) * r["pct_exp_change_pts"]
+        r["score"] = round(base)
     ranked.sort(key=lambda r: (-r["score"], -r["carry_pts"], r["id"]))
     for i, r in enumerate(ranked, 1):
         r["rank"] = i

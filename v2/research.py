@@ -36,6 +36,12 @@ GRID = [  # (label, long slots, long weight each, carry weight, short slots, sho
     ("3L3S x33 momentum", 3, 0.33, 0.0, 3, 0.33),
     ("3L3S x20 mix", 3, 0.20, 0.5, 3, 0.20),
     ("2L2S x25 mix", 2, 0.25, 0.5, 2, 0.25),
+    # round 3 (2026-12-14, owner: anticipate central-bank policy): add money-market expectations
+    # (v2/expectations.py: OECD 3-month rates, used only 45 days after month end) to the current 3x33 rules
+    ("3x33 +exp level", 3, 0.33, 0.5, 0, 0.0, {"level": 1 / 3}),
+    ("3x33 +exp change", 3, 0.33, 0.5, 0, 0.0, {"change": 1 / 3}),
+    ("3x33 +exp both", 3, 0.33, 0.5, 0, 0.0, {"level": 0.25, "change": 0.25}),
+    ("3x33 momentum+exp change", 3, 0.33, 0.0, 0, 0.0, {"change": 0.5}),
 ]
 MAX_DD_TRAIN = -25.0
 
@@ -56,17 +62,21 @@ def run(fetch_from: str = "2005-01-01", start: str = "2007-01-03") -> dict:
         last = max(max(s) for s in m.fx_dates.values())
         weeks = wednesdays(date.fromisoformat(start), date.fromisoformat(last))
         rows = []
-        for label, n, w, cw, ns, ws in GRID:
+        from v2 import expectations as X
+        m.expect, xp = X.fetch(date.fromisoformat(fetch_from))
+        problems = problems + xp
+        for label, n, w, cw, ns, ws, *rest in GRID:
             pol = copy.deepcopy(pol0)
             pol["slots"]["count"], pol["slots"]["weight_each"], pol["scoring"]["carry_weight"] = n, w, cw
             pol["shorts"] = {"count": ns, "weight_each": ws}
+            pol["scoring"]["expectation_weights"] = rest[0] if rest else {}
             st = tmp / label.replace(" ", "_")
             st.mkdir()
             for d in weeks:
                 B.step(m, pol, uni["currencies"], st, d, "research")
             hist = B.read(st, "history.csv")
             tr, te = period(hist, hist[0]["date"], SPLIT), period(hist, SPLIT, hist[-1]["date"])
-            rows.append({"label": label, "slots": n, "weight_each": w, "carry_weight": cw, "short_slots": ns, "short_weight_each": ws,
+            rows.append({"label": label, "slots": n, "weight_each": w, "carry_weight": cw, "short_slots": ns, "short_weight_each": ws, "expectation_weights": rest[0] if rest else {},
                          "train": tr, "test": te, "train_ratio": sharpe(tr), "test_ratio": sharpe(te),
                          "whole": period(hist, hist[0]["date"], hist[-1]["date"])})
             print(f"RESEARCH {label}: train {tr['portfolio']} ratio {sharpe(tr)} | test {te['portfolio']} ratio {sharpe(te)}", flush=True)

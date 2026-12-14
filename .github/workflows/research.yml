@@ -1,0 +1,24 @@
+name: Rule research (temporary)
+on:
+  push:
+    branches: [claude/project-thread-rybykl]
+    paths: [".github/workflows/research.yml", "v2/research.py"]
+permissions:
+  contents: write
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - run: python -m v2.research
+      - name: Save on branch
+        run: |
+          git config user.name "weekly-fx-review-bot"
+          git config user.email "weekly-fx-review-bot@users.noreply.github.com"
+          git add -f v2/evidence/research_rules.json
+          git commit -m "Rule research round 3 (rate expectations): results" && git push origin HEAD:${{ github.ref_name }}
