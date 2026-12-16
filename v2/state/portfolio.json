@@ -1,21 +1,21 @@
 {
- "as_of": "2026-12-09",
+ "as_of": "2026-12-16",
  "track_record_start": "2026-01-07",
  "base_currency": "EUR",
- "cash_eur": 1107.37,
- "nav_eur": 110267.25,
+ "cash_eur": 1100.42,
+ "nav_eur": 110006.93,
  "positions": [
   {
-   "ccy": "AUD",
-   "units": 57856.15
+   "ccy": "GBP",
+   "units": 29025.72
   },
   {
    "ccy": "NOK",
-   "units": 403351.35
+   "units": 403699.45
   },
   {
    "ccy": "USD",
-   "units": 39629.97
+   "units": 39659.42
   }
  ]
 }

@@ -1,0 +1,56 @@
+{
+ "source": {
+  "en": "ai:claude-sonnet:attempt1",
+  "nl": "ai:claude-sonnet:attempt1"
+ },
+ "problems": {
+  "en": [],
+  "nl": []
+ },
+ "en": {
+  "headline": "Portfolio fell 0.24% this week; Australian dollar replaced by British pound",
+  "what_happened": "The portfolio fell 0.24% this week, while the benchmark (euros earning the ECB rate) rose 0.05%. Since the start on 2026-01-07 the portfolio is up 10.04% against 2.09% for the benchmark, a difference of 7.96 points. The portfolio is worth 110006.93 euros, with 1.0% in cash.",
+  "why": "Since the start, the Norwegian krone contributed most (4237.18 euros), followed by the Mexican peso (2156.91), the US dollar (1939.64) and the Australian dollar (1418.8). The British pound added 220.12 and euros 34.28. Interest was part of the result: 92.34 euros this week and 4903.92 euros since the start, against 152.44 euros in trading costs.",
+  "what_we_do": "The rules made two changes this week. The Australian dollar, ranked 3rd, was sold because it is below its 200-day trend. The freed money went into the British pound, which ranked 4th of 10 and is in an uptrend. The portfolio now holds the US dollar, Norwegian krone and British pound at roughly a third each.",
+  "trades": [
+   {
+    "id": "AUD",
+    "text": "Sold 34628.93 euros of Australian dollar (57909.96 units) because its price is below the 200-day trend, even though it ranked 3rd."
+   },
+   {
+    "id": "GBP",
+    "text": "Bought 34601.8 euros of British pound (29025.72 units) as a new position, since it ranked 4th of 10 with a score of 59 and a carry of 1.5 points."
+   }
+  ],
+  "markets": "The ECB policy rate is 2.5%, unchanged for three months and last changed on 2026-09-16. The Federal Reserve raised its rate to 4.125% on 2026-12-10, from 3.625% three months earlier. The Bank of England is at 4.0% (changed 2026-11-05) and Norges Bank at 4.5%. Against the euro this week the US dollar rose 1.64%, while the Norwegian krone fell 1.23% and the British pound fell 0.59%.",
+  "outlook": "For the euro, the money market leans towards hikes by 0.26 points above its usual level, and for the US dollar by 0.28 points. For the Norwegian krone the pricing is about flat (-0.01 points). The British pound's money-market reading is not current, so it is left out. Among all currencies tracked, the yen (0.28 points) and the New Zealand dollar (0.22 points) lean most towards hikes, alongside the US dollar. The rules would act if a held currency fell below rank 6 or under its 200-day trend, or if a candidate scored high enough to replace one.",
+  "watch": [
+   "The Norwegian krone is 1.08% above its 200-day trend, the closest of the three held currencies; the British pound is 2.48% above and the US dollar 7.26%.",
+   "All three held currencies rank well inside the hold limit of rank 6 (US dollar 1st, Norwegian krone 2nd, British pound 4th).",
+   "The Australian dollar would need a score of 79 to replace a holding; it scores 65 and is 1.61% below its trend."
+  ]
+ },
+ "nl": {
+  "headline": "Portefeuille daalde 0,24% deze week; Britse pond vervangt Australische dollar",
+  "what_happened": "De portefeuille daalde deze week met 0,24% naar een waarde van 110.006,93 euro, terwijl het alternatief (euro's tegen het ECB-tarief) 0,05% steeg. Sinds de start op 2026-01-07 is het resultaat 10,04%, tegenover 2,09% voor het alternatief. Het verschil is 7,96 procentpunt.",
+  "why": "Sinds de start droegen de Noorse kroon (4.237,18 euro), de Mexicaanse peso (2.156,91 euro) en de Amerikaanse dollar (1.939,64 euro) het meest bij, gevolgd door de Australische dollar (1.418,80 euro). De Britse pond droeg 220,12 euro bij. Rente speelt een rol: elke vreemde valuta verdient de eigen rente, en dat leverde sinds de start 4.903,92 euro op (deze week 92,34 euro), tegenover 152,44 euro aan kosten.",
+  "what_we_do": "De regels verkochten de Australische dollar omdat de koers onder de trend van 200 dagen zakte, ook al stond de munt op rang 3. In die vrije plek kwam de Britse pond, die als rang 4 van 10 met score 59 werd geselecteerd. Daarmee blijven er drie vreemde valuta's in portefeuille en is 1,0% contant.",
+  "trades": [
+   {
+    "id": "AUD",
+    "text": "Verkocht voor 34.628,93 euro (57.909,96 eenheden): de trend van de Australische dollar stond omlaag, waardoor de regels de positie sluiten (rang 3)."
+   },
+   {
+    "id": "GBP",
+    "text": "Gekocht voor 34.601,80 euro (29.025,72 eenheden): de Britse pond werd geselecteerd met rang 4 van 10, score 59 en 1,5 procentpunt rentevoordeel (carry)."
+   }
+  ],
+  "markets": "Het ECB-tarief staat op 2,5% en veranderde sinds 2026-09-16 niet. De Federal Reserve verhoogde op 2026-12-10 naar 4,125% (3 maanden eerder 3,625%), de Bank of England staat op 4,0% (laatste wijziging 2026-11-05) en Norges Bank op 4,5%. Tegenover de euro steeg de Amerikaanse dollar deze week 1,64%, terwijl de Britse pond 0,59% en de Noorse kroon 1,23% daalde. De Australische dollar daalde 1,29% en de Japanse yen steeg 1,13%.",
+  "outlook": "De geldmarkt neigt bij de Fed (0,28), de Bank of Japan (0,28) en het ECB (0,26) het meest naar renteverhogingen, ten opzichte van het gebruikelijke niveau. Bij Norges Bank is het beeld nagenoeg neutraal (-0,01). Voor de Bank of England zijn de marktcijfers niet actueel, dus daar zeggen we niets over. Het is een neiging van de markt, geen zekere beslissing. De regels grijpen in als een gehouden valuta onder rang 6 zakt of onder de trend van 200 dagen komt; nu staan alle drie op rang 4 of hoger en boven de trend.",
+  "watch": [
+   "De Noorse kroon staat 1,08% boven de trend van 200 dagen, het dichtst bij de grens van de drie posities.",
+   "De Australische dollar zou een score van 79 nodig hebben om een positie over te nemen; nu is dat 65 en ligt de koers 1,61% onder de trend.",
+   "De Britse pond staat 2,48% en de Amerikaanse dollar 7,26% boven de trend."
+  ]
+ }
+}
