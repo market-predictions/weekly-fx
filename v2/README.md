@@ -28,7 +28,7 @@ A euro account that may hold balances in other currencies. Long only, no leverag
    No ECB rate for that Wednesday (outside TARGET holidays) or a stale policy rate **blocks** the run.
 2. **Cross-check** – every ECB rate against Yahoo; > 2% apart **blocks** the run.
 3. **Book** – interest since last week, scan, decide, trade (`book.step`, `engine.py`).
-4. **Report** – facts → commentary (AI or fixed fallback) → PDF ×2 → checks (incl. a full ledger replay).
+4. **Report** – facts → Kansenradar (`thesis.py`, information only) → commentary (AI or fixed fallback) → PDF ×2 → checks (incl. a full ledger replay).
 5. **Deliver** – per `delivery.yml` (`off` / `trial` / `live`).
 6. **Commit** – only if every step succeeded. A failed run changes nothing, alerts the owner and can be rerun.
 
@@ -46,6 +46,7 @@ A euro account that may hold balances in other currencies. Long only, no leverag
 | `simulate.py` | Historical test since 2007 → `evidence/simulation.json` |
 | `expectations.py` | OECD 3-month money-market rates: what the market prices per central bank (report context, not a rule input) |
 | `research.py` | Candidate rules chosen on 2007–2016, tested on 2017–2026 → `evidence/research_rules.json` |
+| `thesis.py`, `thesis.yml` | Kansenradar (information only, since 2026-12-17): Claude (Opus, owner's subscription, 2 calls a week, no fallback model) writes a world view on central banks, terms of trade and risk appetite, gives every currency a chance to beat a euro deposit over 4 weeks, and proposes at most 2 theses (up or down; down = warning); a red team not told the analyst's chance argues against each. Logged in `state/theses.json`, `thesis_*.csv`, scored against momentum (pre-registered). Same `thesis.py` as weekly-etf and weekly-index. Reasoning: English PDF attached to the mail |
 | `acceptance.py` | Checks against `OUTCOME.md` (`python -m v2.acceptance`) |
 
 ## Operating

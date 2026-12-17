@@ -77,6 +77,7 @@ def report_ok() -> None:
         return
     facts = json.loads((latest[-1] / "facts.json").read_text())
     saved = json.loads((latest[-1] / "commentary.json").read_text())
+    full_theses(facts)
     for lang in ("nl", "en"):
         probs = N.check(saved[lang], lang, facts)
         check(not probs, f"latest report text ({lang.upper()}): every number is in the facts{' — ' + '; '.join(probs[:3]) if probs else ''}")
@@ -119,6 +120,26 @@ def worst_week(facts: dict, commentary: dict) -> tuple[dict, dict]:
     return f, c
 
 
+def full_theses(facts: dict) -> dict:
+    """The Kansenradar at its fullest is a normal week once it runs: every row, the longest titles, a full world view."""
+    from v2 import thesis as TH
+    facts["theses"] = TH.fullest(TH.config(), [r["id"] for r in facts["scan"]] or ["USD", "GBP", "JPY"], facts["report_date"])
+    return facts
+
+
+def radar() -> None:
+    """Prevents: an ungrounded or anchored thesis, a broken score, or a reasoning attachment that does not render."""
+    from v2 import render as R
+    from v2 import thesis as TH
+    ids = [c["id"] for c in yaml.safe_load((ROOT / "universe.yml").read_text())["currencies"]]
+    for ok, what in TH.acceptance_checks(TH.config(), ids, held=ids[0]):
+        check(ok, what)
+    f = full_theses({"report_date": "2026-12-16", "scan": [{"id": i} for i in ids]})
+    with tempfile.TemporaryDirectory() as tmp:
+        res = R.render_cards(f, Path(tmp))
+        check(bool(res) and res["en"].exists() and res["en"].stat().st_size > 5000, "radar: the English reasoning attachment renders")
+
+
 def no_addresses_in_repo() -> None:
     """Prevents: email addresses in a public repository (v1 had the recipient in the code)."""
     import re
@@ -139,7 +160,7 @@ def size_budget() -> None:
 
 
 def main() -> None:
-    for step in (history_reconciles, fresh_state, rules_hold, report_ok, no_addresses_in_repo, size_budget):
+    for step in (history_reconciles, fresh_state, rules_hold, radar, report_ok, no_addresses_in_repo, size_budget):
         try:
             step()
         except Exception as exc:  # a crashing check is a failing check

@@ -1,0 +1,117 @@
+# Kansenradar for Weekly FX Review (information only). Code: v2/thesis.py (the same file as in weekly-etf and
+# weekly-index). Nothing here ever changes a decision of the rules in policy.yml.
+#
+# Pre-registered on 2026-12-17, before any live result. Owner 2026-12-17: "Bouw hem alvast. Ik wil hem eigenlijk in alle 4
+# zien ... FX is wat anders dan indexen en is wat anders dan ETF's". Design in 10 iterations per report: project file
+# kansenradar-uitrol/ontwerp-kansenradar-per-rapport.md. Lessons from the ETF EU pilot and its review (2026-12-14):
+# no anchors in the prompts, the red team is not told the analyst's probability, no fallback model, a probability for
+# every currency each week (the cross-section), judged against momentum.
+# A change to a number below after the start is a new pilot: log it with date and reason in OUTCOME.md.
+
+narrative:
+  report: Weekly FX Review
+  role: >-
+    The portfolio is a euro account that may hold deposits in up to 3 of 10 foreign currencies (G10 plus the Mexican
+    peso), long only, no leverage. Each deposit earns its own central bank's policy rate; euros earn the ECB rate.
+  story: >-
+    Currencies are the price of money: they move on the expected path of interest rates and on capital flows. The drivers:
+    which central bank will ease or tighten sooner or further than its money market already prices (the "priced" data),
+    growth gaps between economies, terms of trade (oil for the Norwegian krone, Canadian dollar and Mexican peso; metals
+    and China for the Australian and New Zealand dollars), risk appetite (the yen and Swiss franc gain in panics, carry
+    currencies fall), intervention (Japan's finance ministry, the Swiss National Bank), and politics (US tariffs for the
+    peso and Canadian dollar, Federal Reserve independence, UK budgets). Every view is relative to the euro and the ECB.
+  hunt: >-
+    A SURPRISE against what is priced, not the known rate gap: the carry is already in every forecast. Look for a central
+    bank, a commodity or a risk shift that will move a currency against the euro beyond its interest rate. A warning on a
+    currency the portfolio holds is just as valuable as a new idea.
+  event: >-
+    a deposit in the currency (its exchange-rate change against the euro plus its interest rate) beats a euro deposit at the
+    ECB rate over the period. For a "down" thesis: it does worse than the euro deposit.
+  extra_rules: >-
+    4. Rate futures, forecasts and positioning are not in the inputs: reason about them only in words, without numbers.
+  redteam_focus: >-
+    Always test the carry-crash risk (what happens to the currency if markets panic), whether the move is already priced
+    in the money market ("priced" per central bank) and in the recent exchange-rate run, and the euro side of the pair.
+
+parameters:
+  model: opus                # Claude via the owner's subscription (CLAUDE_CODE_OAUTH_TOKEN); no API key, no fallback model
+  directions: [up, down]     # "down" = the currency will lag a euro deposit: a warning (the portfolio stays long only)
+  exclude_held: true         # "up" theses only on currencies the portfolio does not hold
+  min_probability: 0.52      # final = mean(analyst, red team) must reach this, and the red team itself >= 0.5
+  max_open: 4
+  max_new_per_week: 2
+  horizons_weeks: {1m: 4, 3m: 13}   # currency stories age fast: no 6-month theses
+  score_horizon_weeks: 4
+  confirm_within_pct: 1.0    # "active" up = trend up or at most 1% below the 200-day average; down = below it
+  max_news_items: 72
+  max_news_per_feed: 4
+  max_news_age_days: 10
+  primary_ref: EUR
+  top_n: 3                   # the portfolio holds 3 currencies
+  show_top: 2
+
+evaluation:
+  start: 2026-12-23
+  process_check_after_weeks: 26
+  verdict_after_weeks: 52
+  primary: >-
+    Cross-section: each week the rank correlation (IC) of Claude's chances with each currency's 4-week return including
+    interest minus the euro deposit, next to the IC of 12-month momentum, and the Claude coefficient in a regression on both
+    (Newey-West t, lag 3). With 10 currencies that move together against the euro this needs more weeks than the other
+    reports: the first verdict is a first look, not proof.
+  success_if: >-
+    At the verdict: Claude coefficient > 0 with t >= 2, AND the theses' Brier score below that of the trend alone
+    (55% if the trend agrees with the direction, else 45%).
+  also_measured: "Claude top 3 vs momentum top 3 vs the euro deposit (shadow baskets); hits of down warnings on held currencies; per driver type"
+  then: "owner decides whether the radar may influence the currency choice; otherwise it stays information only"
+
+# Regime map (deterministic starting point, not the verdict): risk appetite x the dollar.
+# calm = VIX below its 12-month median; strong dollar = US dollar vs euro above its 200-day average (ECB reference rates).
+regimes:
+  calm_dollar_weak:
+    label_en: Calm markets, weak dollar
+    label_nl: Rustige markten, zwakke dollar
+    favoured: [AUD, NZD, NOK, MXN, SEK]
+  calm_dollar_strong:
+    label_en: Calm markets, strong dollar
+    label_nl: Rustige markten, sterke dollar
+    favoured: [USD, MXN, CAD, GBP]
+  stress_dollar_weak:
+    label_en: Stress, weak dollar
+    label_nl: Onrust, zwakke dollar
+    favoured: [CHF, JPY]
+  stress_dollar_strong:
+    label_en: Stress, strong dollar
+    label_nl: Onrust, sterke dollar
+    favoured: [USD, CHF, JPY]
+
+market_data:
+  yahoo:
+    - {id: VIX, symbol: "^VIX", label: "VIX (expected US equity volatility; high = stress)", kind: level}
+    - {id: SPX, symbol: "^GSPC", label: "S&P 500 (USD)", kind: price}
+    - {id: US10Y, symbol: "^TNX", label: "US 10-year Treasury yield (%)", kind: level}
+    - {id: BRENT, symbol: "BZ=F", label: "Brent crude oil (USD)", kind: price}
+    - {id: COPPER, symbol: "HG=F", label: "Copper (USD)", kind: price}
+    - {id: GOLD, symbol: "GC=F", label: "Gold (USD)", kind: price}
+    - {id: IRON, symbol: "TIO=F", label: "Iron ore (USD)", kind: price}
+    - {id: DAIRY, symbol: "DC=F", label: "Class III milk futures (USD), a rough gauge for New Zealand dairy", kind: price}
+
+# Public news, numbered N01.. by code; a thesis must cite them. One query per central bank: a currency is a pair.
+feeds:
+  - {name: ECB press, url: "https://www.ecb.europa.eu/rss/press.html"}
+  - {name: Federal Reserve, url: "https://www.federalreserve.gov/feeds/press_monetary.xml"}
+  - {name: News - ECB and euro, query: "ECB euro interest rates Lagarde"}
+  - {name: News - Fed and dollar, query: "Federal Reserve dollar rates outlook"}
+  - {name: News - Bank of England, query: "Bank of England pound rates"}
+  - {name: News - Bank of Japan, query: "Bank of Japan yen intervention"}
+  - {name: News - Swiss National Bank, query: "Swiss National Bank franc"}
+  - {name: News - Australia, query: "RBA Australian dollar"}
+  - {name: News - New Zealand, query: "RBNZ New Zealand dollar"}
+  - {name: News - Canada, query: "Bank of Canada Canadian dollar"}
+  - {name: News - Sweden and Norway, query: "Riksbank Norges Bank krona krone"}
+  - {name: News - Mexico, query: "Banxico Mexican peso"}
+  - {name: News - oil, query: "oil prices OPEC supply"}
+  - {name: News - China and metals, query: "China economy iron ore copper demand"}
+  - {name: News - risk sentiment, query: "market selloff safe haven risk appetite"}
+  - {name: News - trade and politics, query: "tariffs trade policy currency"}
+  - {name: News - currency markets, query: "currency markets forex outlook"}

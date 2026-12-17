@@ -1,0 +1,5 @@
+date,event,id,instrument,direction,horizon,probability,detail
+2026-12-16,new,T001,JPY,up,1m,0.545,Intervention risk and market stress favour the Japanese yen
+2026-12-16,new,T002,NOK,down,1m,0.54,Weaker oil and market stress threaten the Norwegian krone
+2026-12-16,rejected,T003,CAD,down,1m,0.5,"red team: The inflation drop to 2.4% (N43) is already public, and CAD has already fallen to a near two-year low against the US dollar (N59). Against the euro the reaction was mild: CAD still gained 0.19% last w"
+2026-12-16,active,T001,JPY,up,1m,0.545,
