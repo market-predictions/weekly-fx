@@ -10,6 +10,8 @@ import re
 from datetime import date
 from pathlib import Path
 
+from v2 import thesis as TH
+
 ROOT = Path(__file__).resolve().parent
 FONTS = ROOT / "assets" / "fonts"
 BLUE, ORANGE = "#2a78d6", "#eb6834"
@@ -264,6 +266,7 @@ def page_scan(f, c, lang):
 <p class="note">{t("priced_note", lang)}</p>
 <h2>{t("outlook", lang)}</h2>
 <p>{e(c.get("outlook", ""))}</p>
+{TH.section_html(f.get("theses"), lang, show_direction=True)}
 </section>'''
 
 
@@ -382,6 +385,12 @@ def layout_problems(html_text: str, pdf_pages: int) -> list[str]:
 def layout_warnings(pdf_pages: int) -> list[str]:
     """Soft problems: the report is still correct, so it is sent, with a warning to the owner."""
     return [f"page count {pdf_pages} above 4"] if pdf_pages > 4 else []
+
+
+def render_cards(f: dict, out_dir: Path) -> dict:
+    """The Kansenradar reasoning as a separate English PDF (attachment). {} when there is nothing to show."""
+    return TH.render_cards(f.get("theses"), CSS.replace("var(--footer)", '"Weekly FX Review · opportunity radar · information only"'), out_dir,
+                           f"kansenradar_en_{f['report_date'].replace('-', '')}", "Weekly FX Review")
 
 
 def render(f: dict, c: dict, out_dir: Path) -> dict:

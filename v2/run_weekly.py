@@ -78,11 +78,67 @@ def cross_check(m: E.Market, pol: dict, uni: dict, d: str) -> tuple[dict, list[s
     return status, blockers
 
 
-def report(m: E.Market, pol: dict, uni: dict, state: Path, step: dict, out: Path, extra: dict | None = None) -> tuple[dict, dict, dict]:
-    """facts → commentary → PDFs → checks. Raises if a check fails."""
+def radar_context(m: E.Market, pol: dict, uni: dict, facts: dict, d: str) -> dict:
+    """What the Kansenradar (v2/thesis.py) needs from this report: the currencies, how to measure them, the regime.
+    A currency's return = its deposit (exchange rate + its policy rate) in euro; the yardstick EUR = a euro deposit at the ECB rate."""
+    import bisect
+    sc = E.scan(m, uni["currencies"], pol, d)
+    held = {p["id"] for p in facts["positions"]}
+    names = {c["id"]: c for c in uni["currencies"]}
+    priced = {r["id"]: r for r in facts.get("rates", [])}
+
+    def eur(a: str, b: str) -> float | None:
+        r = m.rate("EUR", a)
+        return None if r is None else r / 100 * E.days_between(a, b) / pol["execution"]["day_count"]
+
+    def excess(c: str, x: str) -> float | None:
+        ds, vs = m.excess_index(c)
+        i = bisect.bisect_right(ds, x) - 1
+        return vs[i] if i >= 0 and E.days_between(ds[i], x) <= 5 else None
+
+    def ret(c: str, a: str, b: str) -> float | None:
+        e = eur(a, b)
+        if c == "EUR" or e is None:
+            return e
+        xa, xb = excess(c, a), excess(c, b)
+        return (xb / xa) * (1 + e) - 1 if xa and xb else None
+
+    inst = []
+    for r in sc["ranked"]:
+        p = priced.get(r["id"]) or {}
+        inst.append({"id": r["id"], "name": names[r["id"]]["name_en"], "central_bank": names[r["id"]]["bank"], "ref": "EUR", "held": r["id"] in held,
+                     "rank": r["rank"], "policy_rate_pct": r["rate_pct"], "carry_vs_euro_pts": r["carry_pts"],
+                     "priced_change_pts": None if p.get("exp_stale") else p.get("exp_priced_pts"),
+                     "return_3m_pct": r["r63"], "return_12m_pct": r["r252"], "trend_up": bool(r["trend_up"]), "vs_200d_pct": r["trend_gap_pct"]})
+    data = [{"what": f"Policy rate {r['bank']} ({r['id']}, %)", "value": r["rate_pct"], "value_3m_ago": r["rate_3m_ago_pct"], "value_1y_ago": r["rate_1y_ago_pct"],
+             "last_change": r["changed_on"], "money_market_priced_change_pts": None if r.get("exp_stale") else r.get("exp_priced_pts"),
+             "vs_euro_week_pct": r["spot_week_pct"], "vs_euro_12m_pct": r["spot_12m_pct"]} for r in facts.get("rates", [])]
+
+    def regime(series: dict) -> tuple[str, dict]:
+        from v2.thesis import summarize
+        vix = summarize(series.get("VIX") or {}, d, "level") or {}
+        calm = vix.get("latest") is not None and vix.get("median_12m") is not None and vix["latest"] < vix["median_12m"]
+        usd = m.fx_vals.get("USD", [])[: bisect.bisect_right(m.fx_dates.get("USD", []), d)][-200:]
+        strong = len(usd) >= 150 and usd[-1] < sum(usd) / len(usd)  # fewer dollars per euro than on average = strong dollar
+        return (f"{'calm' if calm else 'stress'}_dollar_{'strong' if strong else 'weak'}",
+                {"vix": vix.get("latest"), "vix_median_12m": vix.get("median_12m"), "vix_known": bool(vix), "dollar_known": len(usd) >= 150})
+
+    return {"instruments": inst, "ret": ret, "benchmark": lambda a, b: ret("EUR", a, b), "cash_ret": lambda a, b: ret("EUR", a, b),
+            "data": data, "regime": regime}
+
+
+def report(m: E.Market, pol: dict, uni: dict, state: Path, step: dict, out: Path, extra: dict | None = None, radar: bool = False) -> tuple[dict, dict, dict]:
+    """facts → (Kansenradar) → commentary → PDFs → checks. Raises if a check fails."""
     out.mkdir(parents=True, exist_ok=True)
     facts = build(m, pol, uni, state, step)
     facts.update(extra or {})
+    if radar:
+        try:  # Kansenradar (information only): a failure here never blocks the report
+            from v2 import thesis as TH
+            facts["theses"] = TH.run(facts["report_date"], radar_context(m, pol, uni, facts, facts["report_date"]), state, out_dir=out)
+        except Exception as exc:
+            facts["theses"] = {"available": False, "error": f"{type(exc).__name__}: {str(exc)[:200]}"}
+        print("THESES " + json.dumps({k: facts["theses"].get(k) for k in ("source", "new_this_week", "problems", "error")}, ensure_ascii=False), flush=True)
     (out / "facts.json").write_text(json.dumps(facts, indent=1, ensure_ascii=False))
     commentary = N.narrate(facts)
     (out / "commentary.json").write_text(json.dumps(commentary, indent=1, ensure_ascii=False))
@@ -127,8 +183,14 @@ def main() -> None:
     step = B.step(m, pol, uni["currencies"], STATE, d, "weekly_run")
     print(f"STATE_SAVED nav={step['row']['nav_eur']} trades={len(step['decision'].trades)} deferred={len(step['decision'].deferred)}", flush=True)
     out = ROOT / "evidence" / f"report_{d.replace('-', '')}"
-    facts, commentary, rendered = report(m, pol, uni, STATE, step, out, {"price_checks": status})
-    delivery = mailer.deliver(facts, commentary, {k: Path(v["pdf"]) for k, v in rendered.items()}, dry_run=dry, warnings=[f"{k.upper()}: {w}" for k, v in rendered.items() for w in v.get("warnings", [])])
+    facts, commentary, rendered = report(m, pol, uni, STATE, step, out, {"price_checks": status}, radar=True)
+    try:  # the radar reasoning as a separate attachment; never blocks the weekly report
+        cards = R.render_cards(facts, out)
+    except Exception as exc:
+        cards = {}
+        print(f"THESIS_CARDS_FAILED {type(exc).__name__}: {exc}", flush=True)
+    delivery = mailer.deliver(facts, commentary, {k: Path(v["pdf"]) for k, v in rendered.items()}, dry_run=dry, warnings=[f"{k.upper()}: {w}" for k, v in rendered.items() for w in v.get("warnings", [])],
+                              extras=cards)
     (out / "delivery.json").write_text(json.dumps(delivery, indent=1))
     print(f"RUN_OK {d}")
 

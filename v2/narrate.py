@@ -182,7 +182,7 @@ def _call_claude(facts: dict, lang: str, feedback: str | None) -> dict:
 
 
 def _facts_for_model(facts: dict) -> dict:
-    return {k: v for k, v in facts.items() if k != "chart"}
+    return {k: v for k, v in facts.items() if k not in ("chart", "theses")}  # the radar has its own section and its own Claude step
 
 
 # ── Deterministic fallback ───────────────────────────────────────────────────
