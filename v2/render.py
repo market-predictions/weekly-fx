@@ -1,6 +1,6 @@
 """Render the weekly report (NL + EN) to HTML and PDF with WeasyPrint.
 
-Pages: 1 summary · 2 decisions, positions & method · 3 scan · 4 central banks & outlook. Every number
+Page 1 is the summary; decisions, positions, method, scan, central banks and outlook flow on from page 2 (no fixed page breaks, so a longer week adds lines, not empty pages). Every number
 comes from facts; every sentence of commentary comes from narrate (AI or fallback).
 """
 from __future__ import annotations
@@ -221,8 +221,8 @@ def page_positions(f, c, lang):
     pos.append(f'<tr class="muted"><td><b>{t("cash", lang)}</b></td><td></td><td></td><td class="num">{eur(pf["cash_eur"], lang)}</td><td class="num">{num(pf["cash_pct"], lang, 1)}%</td>'
                f'<td></td><td class="num">{num(pf["ecb_rate_pct"], lang)}%</td><td></td><td></td><td></td></tr>')
     watch = "".join(f"<li>{e(w)}</li>" for w in c.get("watch", []))
-    return f'''<section class="page">
-<h2 class="top">{t("decisions", lang)}</h2>
+    return f'''<section class="flow">
+<h2>{t("decisions", lang)}</h2>
 {dec}
 <h2>{t("positions", lang)}</h2>
 <table><thead><tr><th>{t("currency", lang)}</th><th class="num">{t("units", lang)}</th><th class="num">{t("rate", lang)}</th><th class="num">{"Value" if lang == "en" else "Waarde"}</th>
@@ -250,14 +250,14 @@ def page_scan(f, c, lang):
                   f'<td class="num {tone(r["spot_week_pct"])}">{num(r["spot_week_pct"], lang, sign=True) + "%" if r["spot_week_pct"] is not None else ""}</td>'
                   f'<td class="num {tone(r["spot_12m_pct"])}">{num(r["spot_12m_pct"], lang, 1, True) + "%" if r["spot_12m_pct"] is not None else ""}</td>'
                   f'<td class="num {tone(r.get("exp_priced_pts"))}">{"" if r.get("exp_priced_pts") is None or r.get("exp_stale") else num(r["exp_priced_pts"], lang, 2, True)}</td></tr>')
-    return f'''<section class="page">
-<h2 class="top">{t("scan", lang)}</h2>
+    return f'''<section class="flow">
+<h2>{t("scan", lang)}</h2>
 <p class="note">{t("scan_intro", lang)}</p>
 <table class="scan"><thead><tr><th class="num">#</th><th>{t("currency", lang)}</th><th class="num">{t("score", lang)}</th><th class="num">{t("carry", lang)}</th>
 <th class="num">{t("m3", lang)}</th><th class="num">{t("m6", lang)}</th><th class="num">{t("m12", lang)}</th><th>{t("trend", lang)}</th></tr></thead><tbody>{"".join(rows)}</tbody></table>
 </section>
-<section class="page">
-<h2 class="top">{t("rates", lang)}</h2>
+<section class="flow">
+<h2>{t("rates", lang)}</h2>
 <p>{e(c["markets"])}</p>
 <table><thead><tr><th>{t("bank", lang)}</th><th class="num">{t("now", lang)}</th><th class="num">{t("m3ago", lang)}</th><th class="num">{t("y1ago", lang)}</th>
 <th class="num">{t("changed", lang)}</th><th class="num">{t("vs_eur", lang)}</th><th class="num">{t("vs_eur12", lang)}</th><th class="num">{t("priced", lang)}</th></tr></thead><tbody>{"".join(rt)}</tbody></table>
@@ -313,6 +313,7 @@ CSS = f"""
   @bottom-right {{ content: counter(page) " / " counter(pages); font: 7.5pt Inter; color: #8a8882; }} }}
 html {{ font-family: Inter, sans-serif; font-size: 9pt; color: #1d1d1b; line-height: 1.45; }}
 .page {{ page-break-after: always; }} .page:last-child {{ page-break-after: auto; }}
+h2, h3 {{ page-break-after: avoid; }} tr, li {{ page-break-inside: avoid; }}
 .mast {{ display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #1d1d1b; padding-bottom: 6pt; margin-bottom: 14pt; }}
 .brand {{ font: 600 17pt InterDisplay, Inter; letter-spacing: -0.2pt; white-space: nowrap; }}
 .subbrand {{ font-size: 8.5pt; color: #6b6a66; }}
@@ -365,11 +366,10 @@ def render_html(f: dict, c: dict, lang: str) -> str:
 
 
 def layout_problems(html_text: str, pdf_pages: int) -> list[str]:
+    """Hard problems only (they block delivery). Length is not one: see layout_warnings."""
     probs = []
     text = re.sub(r"<style>.*?</style>", "", html_text, flags=re.S)
     text = re.sub(r"<[^>]+>", " ", text)
-    if pdf_pages > 4:
-        probs.append(f"page count {pdf_pages} above 4")
     for bad in ("/tmp", "/home/", r"\bNone\b", r"\bnan\b", r"\bnull\b"):
         if re.search(bad, text):
             probs.append(f"forbidden text: {bad}")
@@ -377,6 +377,11 @@ def layout_problems(html_text: str, pdf_pages: int) -> list[str]:
     if ids:
         probs.append(f"internal identifiers in text: {sorted(set(ids))[:5]}")
     return probs
+
+
+def layout_warnings(pdf_pages: int) -> list[str]:
+    """Soft problems: the report is still correct, so it is sent, with a warning to the owner."""
+    return [f"page count {pdf_pages} above 4"] if pdf_pages > 4 else []
 
 
 def render(f: dict, c: dict, out_dir: Path) -> dict:
@@ -389,5 +394,5 @@ def render(f: dict, c: dict, out_dir: Path) -> dict:
         (out_dir / f"{stem}.html").write_text(h, encoding="utf-8")
         doc = HTML(string=h, base_url=str(ROOT)).render()
         doc.write_pdf(out_dir / f"{stem}.pdf")
-        result[lang] = {"pdf": str(out_dir / f"{stem}.pdf"), "pages": len(doc.pages), "problems": layout_problems(h, len(doc.pages))}
+        result[lang] = {"pdf": str(out_dir / f"{stem}.pdf"), "pages": len(doc.pages), "problems": layout_problems(h, len(doc.pages)), "warnings": layout_warnings(len(doc.pages))}
     return result
