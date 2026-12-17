@@ -1,0 +1,299 @@
+{
+ "analyst": {
+  "worldview": [
+   {
+    "type": "monetary",
+    "title_en": "Fed tightening keeps the dollar ahead of a near-finished ECB",
+    "title_nl": "Renteverhogingen in de VS houden de dollar sterker dan de euro",
+    "now": "The Fed raised its policy rate to 4.125% on 2026-12-10 (D02, N02, N19, N53). The dollar is heading for an eighth weekly gain against the euro (N04) and topped 162 yen (N21). USD rose 1.64% against the euro in a week and 10.01% over twelve months (D02). The ECB sits at 2.5% (D01). Commentary frames Lagarde's tenure as ending with one last hike (N20, N52, N03), and De Cos has been approved as her successor (N36, N18).",
+    "priced": "Money markets price a further 0.28 points from the Fed and 0.26 points from the ECB (D02, D01). The rate gap is not expected to widen much more. The dollar's run has already priced a lot of Fed hawkishness.",
+    "breaks_if": "The equity selloff (D13) and the fall in the US 10-year yield from 5.12 to 4.895 (D14) push the Fed to signal a pause. The ECB under a new president could also sound more hawkish than priced.",
+    "evidence": [
+     "D01",
+     "D02",
+     "D14",
+     "N02",
+     "N04",
+     "N19",
+     "N20",
+     "N21",
+     "N36",
+     "N52",
+     "N53"
+    ]
+   },
+   {
+    "type": "commodities",
+    "title_en": "Falling oil and metals weigh on commodity currencies",
+    "title_nl": "Dalende olie- en metaalprijzen drukken grondstofvaluta's",
+    "now": "Brent is at 86.18, down 6.8% in a month and 17.8% in three months (D15). OPEC output rose by 447,000 bpd in November (N46), and a supply surplus is in view (N62). Copper fell 12.9% in a month (D16). Iron ore hit a four-year low on the Simandou ramp-up (N63, D18), and UBS warns of weak fundamentals (N47). ING calls activity currencies vulnerable (N11, N44).",
+    "priced": "NOK is still up 10.6% against the euro over twelve months (D10), so it has not fully given back the oil boom. AUD has already slid to a 13-month low against the dollar (N25).",
+    "breaks_if": "A Middle East supply disruption lifts oil again (N13), or China stimulus revives metals demand (N31).",
+    "evidence": [
+     "D15",
+     "D16",
+     "D18",
+     "D10",
+     "N11",
+     "N13",
+     "N25",
+     "N46",
+     "N47",
+     "N62",
+     "N63"
+    ]
+   },
+   {
+    "type": "risk_sentiment",
+    "title_en": "Equity stress favours safe havens over carry currencies",
+    "title_nl": "Onrust op de beurs bevoordeelt veilige havens boven hoogrentende valuta",
+    "now": "The VIX is 23.77 against a twelve-month median of 17.48 (D12). The S&P 500 is down 6.0% in a month and 5.4% below its 200-day average (D13). Wall Street is spooked by the equity selloff (N32), and crash warnings are circulating (N64). The regime is stress with a strong dollar.",
+    "priced": "The carry trade still pays: MXN, AUD and NOK offer the widest rate gaps over the euro. Safe havens such as CHF and JPY have negative carry, so markets have not fully paid for protection.",
+    "breaks_if": "The VIX falls back toward its median and equities recover, which would revive carry currencies.",
+    "evidence": [
+     "D12",
+     "D13",
+     "N32",
+     "N64",
+     "N15"
+    ]
+   },
+   {
+    "type": "currency",
+    "title_en": "The yen nears the level that triggered intervention before",
+    "title_nl": "De yen nadert het niveau waarop eerder werd ingegrepen",
+    "now": "The yen is sliding toward the low that triggered intervention (N06), with the dollar above 162 yen (N21). The US Treasury bought yen in July (N39), and Tokyo's intervention comments already sparked a rebound (N23). The BoJ is at 1.25% with a further 0.28 points priced (D04).",
+    "priced": "The market prices further BoJ tightening. Joint US action is seen as less likely now that the Fed is tightening (N55).",
+    "breaks_if": "Tokyo stays verbal only, while the Fed's hawkishness keeps pulling the dollar higher against the yen.",
+    "evidence": [
+     "D04",
+     "N06",
+     "N21",
+     "N23",
+     "N39",
+     "N55"
+    ]
+   },
+   {
+    "type": "economy",
+    "title_en": "Softer data trims hike bets in Canada and Britain",
+    "title_nl": "Zwakkere cijfers verkleinen renteverhogingskansen in Canada en Groot-Brittannië",
+    "now": "Canadian inflation fell sharply to 2.4% in November (N43). The Canadian dollar fell to nearly a 2-year low (N59), and hike expectations are lower (N27). In Britain, soft data dampens BoE hike bets (N54), and sterling dips ahead of the BoE (N05, N38). New Zealand growth missed forecasts (N42).",
+    "priced": "Money markets still price 0.19 points of Bank of Canada tightening (D07) and 0.22 points for the RBNZ (D08). The BoE path is not available in the data (D03).",
+    "breaks_if": "The next inflation prints rebound, as UK inflation pressure suggests (N22), or the central banks confirm hikes regardless.",
+    "evidence": [
+     "D03",
+     "D07",
+     "D08",
+     "N05",
+     "N22",
+     "N27",
+     "N38",
+     "N42",
+     "N43",
+     "N54",
+     "N59"
+    ]
+   }
+  ],
+  "scores": {
+   "USD": 0.53,
+   "NOK": 0.42,
+   "AUD": 0.4,
+   "GBP": 0.47,
+   "MXN": 0.47,
+   "CAD": 0.42,
+   "JPY": 0.54,
+   "NZD": 0.43,
+   "SEK": 0.42,
+   "CHF": 0.52
+  },
+  "theses": [
+   {
+    "title": "Oil surplus and risk aversion threaten the held Norwegian krone",
+    "title_nl": "Olie-overschot en beursonrust bedreigen de Noorse kroon in portefeuille",
+    "instrument": "NOK",
+    "direction": "down",
+    "horizon": "1m",
+    "probability": 0.58,
+    "driver_type": "commodities",
+    "trigger": "Brent fell 6.8% in a month (D15), OPEC output rose (N46), a supply surplus is in view (N62), and ING calls activity currencies vulnerable (N11).",
+    "evidence": [
+     "D15",
+     "D10",
+     "D12",
+     "N11",
+     "N46",
+     "N62",
+     "N28"
+    ],
+    "chain": [
+     {
+      "step": "Rising OPEC supply and a surplus outlook push oil lower.",
+      "mechanism": "Norway's export revenue and terms of trade weaken with the oil price.",
+      "precedent": "The krone fell sharply against the euro during oil slumps such as 2014 and 2020."
+     },
+     {
+      "step": "Equity stress lifts the VIX well above its median.",
+      "mechanism": "The krone is a small, illiquid currency that is sold when risk appetite fades.",
+      "precedent": "NOK typically underperforms the euro in risk-off episodes."
+     },
+     {
+      "step": "Norges Bank does not add support, with almost nothing priced.",
+      "mechanism": "There is no hawkish surprise to offset the commodity drag, so the carry of 2.0 points must absorb the currency losses.",
+      "precedent": "Carry has often been too small to offset commodity-driven drops in the krone."
+     }
+    ],
+    "priced_in": "NOK already lost 1.23% against the euro last week (D10) and is near flat over three months, but it is still up 10.6% over twelve months. Much of the oil-driven gain has not unwound. Money markets price essentially no change from Norges Bank (D10).",
+    "falsified_if": [
+     "Brent rebounds above its 200-day average on Middle East supply disruption.",
+     "The VIX falls back toward its twelve-month median and equities recover.",
+     "Norges Bank signals another hike."
+    ],
+    "counter": "Oil has already bounced from four-month lows (N13). The krone's carry of 2.0 points over the euro cushions small losses."
+   },
+   {
+    "title": "Cooling Canadian inflation leaves the loonie exposed",
+    "title_nl": "Afkoelende inflatie maakt de Canadese dollar kwetsbaar",
+    "instrument": "CAD",
+    "direction": "down",
+    "horizon": "1m",
+    "probability": 0.58,
+    "driver_type": "economy",
+    "trigger": "Canadian inflation fell sharply to 2.4% in November (N43), lowering Bank of Canada hike expectations (N27).",
+    "evidence": [
+     "D07",
+     "D15",
+     "N27",
+     "N43",
+     "N59",
+     "N33"
+    ],
+    "chain": [
+     {
+      "step": "Inflation surprises lower.",
+      "mechanism": "The case for the further Bank of Canada tightening still priced in money markets weakens.",
+      "precedent": "The Bank of Canada has repeatedly turned more cautious than priced when inflation cooled."
+     },
+     {
+      "step": "Priced hikes are taken out.",
+      "mechanism": "The expected rate path falls relative to the ECB, which still has a hike priced.",
+      "precedent": "CAD weakened when markets removed BoC tightening in past cycles."
+     },
+     {
+      "step": "Falling oil and US trade-policy uncertainty add pressure.",
+      "mechanism": "Weaker terms of trade and tariff risk reduce capital inflows into CAD.",
+      "precedent": "CAD underperformed during oil slumps and earlier tariff disputes."
+     }
+    ],
+    "priced_in": "CAD is near a 2-year low against the US dollar (N59). Against the euro, however, it is still up 3.82% over three months and 3.27% above its 200-day average. Money markets still price 0.19 points of BoC tightening (D07). The carry over the euro is zero, so there is no cushion.",
+    "falsified_if": [
+     "The next Canadian inflation print rebounds.",
+     "The Bank of Canada confirms a hike.",
+     "Oil rallies strongly on Middle East supply risk."
+    ],
+    "counter": "CAD tends to hold up better than other commodity currencies in risk-off because of its US link. A broad dollar rally could also lift it against the euro."
+   },
+   {
+    "title": "Intervention risk and stress favour the Japanese yen",
+    "title_nl": "Kans op ingrijpen en beursonrust spreken voor de Japanse yen",
+    "instrument": "JPY",
+    "direction": "up",
+    "horizon": "1m",
+    "probability": 0.54,
+    "driver_type": "currency",
+    "trigger": "The yen nears the low that triggered intervention (N06), the dollar is above 162 yen (N21), and Tokyo intervention comments already sparked a rebound (N23).",
+    "evidence": [
+     "D04",
+     "D12",
+     "D13",
+     "N06",
+     "N21",
+     "N23",
+     "N39",
+     "N55"
+    ],
+    "chain": [
+     {
+      "step": "The yen approaches levels where Japan intervened before.",
+      "mechanism": "Finance ministry selling of dollars for yen produces sharp yen rallies.",
+      "precedent": "The US Treasury bought yen in July (N39), and Japan intervened in 2022 and 2024."
+     },
+     {
+      "step": "Equity stress raises demand for safe havens.",
+      "mechanism": "Carry trades funded in yen are unwound as the VIX rises.",
+      "precedent": "The yen gained sharply in the August 2024 carry unwind."
+     },
+     {
+      "step": "BoJ tightening is priced.",
+      "mechanism": "Rising Japanese rates narrow the negative carry of 1.25 points against the euro.",
+      "precedent": "BoJ hikes have supported the yen when combined with risk-off."
+     }
+    ],
+    "priced_in": "The yen already gained 1.13% against the euro last week and 4.01% over three months (D04). Money markets price 0.28 points of further BoJ tightening, so part of the support is known.",
+    "falsified_if": [
+     "The dollar keeps rising against the yen without any Japanese action.",
+     "The VIX falls back toward its median and carry trades resume.",
+     "The BoJ signals a pause."
+    ],
+    "counter": "Fed tightening dims the outlook for joint US-Japan intervention (N55). The negative carry against the euro is a steady drag."
+   }
+  ]
+ },
+ "reviews": {
+  "new:NOK": {
+   "key": "new:NOK",
+   "verdict": "keep",
+   "probability": 0.5,
+   "counter": "Much of the bad news looks already absorbed. Brent fell 17.8% over three months (D15), yet the krone still gained 0.23% against the euro in that period. It is also still 1.08% above its 200-day average, so the oil slump has not translated into krone weakness. The 1.23% drop last week (D10) may already reflect the oil and risk-off move. Oil is bouncing from four-month lows on Middle East supply worries (N13), and Brent at 86.18 is still up 46.3% over twelve months. Norges Bank at 4.5% is priced for no cut (-0.01), so the 2.0-point carry is secure, although over one month it is small. On the euro side, the money market prices a 0.26-point ECB hike (D01), and Lagarde is described as an «owl» (N03, N20). That supports the euro and is the strongest argument for the thesis. Carry-crash test: with the VIX at 23.77 against a median of 17.48 and the S&P 500 down 6.0% in a month, a deeper panic would likely hit the krone further. The thesis therefore keeps its edge in a true crash, but not in a slow grind. Overall this is close to a coin flip.",
+   "evidence": [
+    "D01",
+    "D10",
+    "D12",
+    "D13",
+    "D15",
+    "N03",
+    "N13",
+    "N20",
+    "N62"
+   ],
+   "title_en": "Weaker oil and market stress threaten the Norwegian krone",
+   "title_nl": "Zwakkere olie en beursonrust bedreigen de Noorse kroon"
+  },
+  "new:CAD": {
+   "key": "new:CAD",
+   "verdict": "drop",
+   "probability": 0.42,
+   "counter": "The inflation drop to 2.4% (N43) is already public, and CAD has already fallen to a near two-year low against the US dollar (N59). Against the euro the reaction was mild: CAD still gained 0.19% last week (D07). The trend favours CAD: it is up 3.82% over three months and 3.27% above its 200-day average. The rate gap is not shifting against CAD. The money market still prices 0.19 points of Bank of Canada tightening versus 0.26 for the ECB (D01), so both sides price a similar small hike. In a stress, strong-dollar regime (USD up 1.64% against the euro last week, D02), CAD tends to follow the dollar partly against the euro. That is a cushion in a carry crash rather than a risk. Zero carry makes this a pure exchange-rate bet with momentum against it.",
+   "evidence": [
+    "D01",
+    "D02",
+    "D07",
+    "D12",
+    "N27",
+    "N43",
+    "N59"
+   ],
+   "title_en": "Cooling inflation makes the Canadian dollar vulnerable",
+   "title_nl": "Afkoelende inflatie maakt de Canadese dollar kwetsbaar"
+  },
+  "new:JPY": {
+   "key": "new:JPY",
+   "verdict": "keep",
+   "probability": 0.55,
+   "counter": "The yen's weakness is against the dollar: it is above 162 per dollar (N21). Intervention would mainly target that rate, and Fed tightening dims the outlook for joint action (N55). A rebound against the dollar need not lift the yen against the euro if the euro also gains against the dollar. The yen already rose 4.01% against the euro over three months and 1.13% last week (D04), so part of the safe-haven move is priced. The BoJ's 0.28 points of priced tightening is matched by 0.26 for the ECB (D01), so there is no rate-path edge. If equities stabilise, carry trades could resume and erase the recent gains. The negative carry of 1.25 points is small over one month. The panic test favours the thesis: the VIX is at 23.77 against a median of 17.48, and the S&P 500 is 5.4% below its 200-day average. In a carry unwind the yen usually beats the euro, which keeps a modest edge.",
+   "evidence": [
+    "D01",
+    "D04",
+    "D12",
+    "D13",
+    "N21",
+    "N23",
+    "N55"
+   ],
+   "title_en": "Intervention risk and market stress favour the Japanese yen",
+   "title_nl": "Kans op ingrijpen en beursonrust spreken voor de Japanse yen"
+  }
+ },
+ "rejected": []
+}
