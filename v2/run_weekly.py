@@ -90,7 +90,7 @@ def report(m: E.Market, pol: dict, uni: dict, state: Path, step: dict, out: Path
     problems = [p for r in rendered.values() for p in r["problems"]]
     problems += B.replay(state, float(pol["starting_capital_eur"]))
     checks = {"report_date": facts["report_date"], "commentary_source": commentary["source"], "commentary_problems": commentary["problems"],
-              "render": {k: {"pages": v["pages"], "problems": v["problems"]} for k, v in rendered.items()}, **(extra or {})}
+              "render": {k: {"pages": v["pages"], "problems": v["problems"], "warnings": v.get("warnings", [])} for k, v in rendered.items()}, **(extra or {})}
     (out / "checks.json").write_text(json.dumps(checks, indent=1, ensure_ascii=False))
     if problems:
         raise SystemExit("RUN_BLOCKED: report checks failed: " + "; ".join(problems[:10]))
@@ -128,7 +128,7 @@ def main() -> None:
     print(f"STATE_SAVED nav={step['row']['nav_eur']} trades={len(step['decision'].trades)} deferred={len(step['decision'].deferred)}", flush=True)
     out = ROOT / "evidence" / f"report_{d.replace('-', '')}"
     facts, commentary, rendered = report(m, pol, uni, STATE, step, out, {"price_checks": status})
-    delivery = mailer.deliver(facts, commentary, {k: Path(v["pdf"]) for k, v in rendered.items()}, dry_run=dry)
+    delivery = mailer.deliver(facts, commentary, {k: Path(v["pdf"]) for k, v in rendered.items()}, dry_run=dry, warnings=[f"{k.upper()}: {w}" for k, v in rendered.items() for w in v.get("warnings", [])])
     (out / "delivery.json").write_text(json.dumps(delivery, indent=1))
     print(f"RUN_OK {d}")
 

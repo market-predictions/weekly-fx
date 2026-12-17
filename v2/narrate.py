@@ -41,14 +41,14 @@ Never write field names or codes with underscores (such as risk_on or risk_off);
 
 Return a JSON object with exactly these keys, in the requested language:
 - "headline": one sentence, at most 14 words.
-- "what_happened": 2-3 sentences: result this week and since the start, against the benchmark (euros earning the ECB rate).
-- "why": 2-3 sentences: which currencies contributed most since the start ("contribution_eur"), and the role of interest.
-- "what_we_do": 2-3 sentences: what the rules decided this week and why.
-- "trades": a list with one object {"id": <currency code>, "text": <one sentence>} per trade, then one per deferred change.
-- "markets": 3-4 sentences on the rates table: policy rates, recent changes, and currency moves against the euro.
-- "outlook": 3-4 sentences looking ahead: what the money market prices for the central banks of the held currencies
+- "what_happened": 2-3 sentences, at most 45 words: result this week and since the start, against the benchmark (euros earning the ECB rate).
+- "why": 2-3 sentences, at most 45 words: which currencies contributed most since the start ("contribution_eur"), and the role of interest.
+- "what_we_do": 2-3 sentences, at most 50 words: what the rules decided this week and why.
+- "trades": a list with one object {"id": <currency code>, "text": <one sentence, at most 35 words>} per trade, then one per deferred change.
+- "markets": 2-3 sentences, at most 60 words, on the rates table: policy rates, recent changes, and currency moves against the euro.
+- "outlook": 3-4 sentences, at most 90 words, looking ahead: what the money market prices for the central banks of the held currencies
   and the euro, and which central banks are priced to move most; then what would make the rules act.
-- "watch": a list of 2-3 short sentences on what the rules are watching next.
+- "watch": a list of 2-3 short sentences (at most 20 words each) on what the rules are watching next.
 """
 
 
@@ -107,6 +107,23 @@ def unknown_numbers(text: str, lang: str, allowed: set[float]) -> list[str]:
         if a not in allowed:
             bad.append(tok)
     return bad
+
+
+# Length budget: the report is tested at exactly these lengths (acceptance.worst_week), so longer text could break the page limit.
+LIMITS = {"headline": 16, "what_happened": 45, "why": 45, "what_we_do": 50, "markets": 60, "outlook": 90, "watch_items": 3, "watch_item": 20, "trade": 35}
+
+
+def length_problems(sections: dict) -> list[str]:
+    problems = []
+    for k in ("headline", "what_happened", "why", "what_we_do", "markets", "outlook"):
+        if len(str(sections.get(k, "")).split()) > LIMITS[k]:
+            problems.append(f"{k} longer than {LIMITS[k]} words")
+    watch = sections.get("watch", [])
+    if len(watch) > LIMITS["watch_items"] or any(len(str(w).split()) > LIMITS["watch_item"] for w in watch):
+        problems.append(f"watch: at most {LIMITS['watch_items']} items of {LIMITS['watch_item']} words")
+    if any(isinstance(t, dict) and len(str(t.get("text", "")).split()) > LIMITS["trade"] for t in sections.get("trades", [])):
+        problems.append(f"trade text longer than {LIMITS['trade']} words")
+    return problems
 
 
 def check(sections: dict, lang: str, facts: dict) -> list[str]:
@@ -300,7 +317,7 @@ def narrate(facts: dict) -> dict:
             for attempt in (1, 2):
                 try:
                     cand = _call_claude(model_facts, lang, feedback)
-                    problems = check(cand, lang, facts)
+                    problems = check(cand, lang, facts) + length_problems(cand)
                     if not problems:
                         sections = cand
                         out["source"][lang] = f"ai:claude-{os.environ.get('V2_CLAUDE_MODEL', 'sonnet')}:attempt{attempt}"

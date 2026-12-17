@@ -85,6 +85,38 @@ def report_ok() -> None:
         res = R.render(facts, commentary, Path(tmp))
     for lang, r in res.items():
         check(r["pages"] <= 4 and not r["problems"], f"report {lang.upper()} ≤ 4 pages, no layout problems ({r['pages']} pages{'; ' + '; '.join(r['problems']) if r['problems'] else ''})")
+    over = [p for lang in ("nl", "en") for p in N.length_problems(commentary[lang])]
+    check(not over, f"commentary within the length budget the page test assumes{' — ' + '; '.join(over) if over else ''}")
+    wf, wc = worst_week(facts, commentary)
+    with tempfile.TemporaryDirectory() as tmp:
+        res = R.render(wf, wc, Path(tmp))
+    for lang, r in res.items():
+        check(r["pages"] <= 5 and not r["problems"], f"busiest plausible week, report {lang.upper()} ≤ 5 pages ({r['pages']} pages{'; ' + '; '.join(r['problems']) if r['problems'] else ''})")
+
+
+def worst_week(facts: dict, commentary: dict) -> tuple[dict, dict]:
+    """The busiest week the rules allow, on top of the current state.
+
+    Prevents: a report that only fits in a quiet week (the plain render sees only the current week).
+    Sizes: 6 trades (3 currency slots sold and bought), 3 deferred changes, and commentary at the
+    longest length narrate accepts (narrate.LIMITS).
+    """
+    import copy
+    f, c = copy.deepcopy(facts), copy.deepcopy(commentary)
+    ids = [p["id"] for p in f["positions"]] or ["USD"]
+    from v2.narrate import LIMITS
+    filler = ("De portefeuille steeg deze week licht dankzij de rente op de vreemde valuta, terwijl de euro "
+              "tegenover de dollar iets terrein verloor en de centrale banken afwachtend bleven.").split()
+    words = lambda n: " ".join((filler * 5)[:n])
+    f["trades"] = [dict((f["trades"] or [{}])[0], id=ids[k % len(ids)]) for k in range(6)] if f["trades"] else f["trades"]
+    for lang in ("en", "nl"):
+        s = c[lang]
+        s["headline"] = words(LIMITS["headline"])
+        for k in ("what_happened", "why", "what_we_do", "markets", "outlook"):
+            s[k] = words(LIMITS[k])
+        s["watch"] = [words(LIMITS["watch_item"])] * LIMITS["watch_items"]
+        s["trades"] = [{"id": ids[k % len(ids)], "text": words(LIMITS["trade"])} for k in range(6)]
+    return f, c
 
 
 def no_addresses_in_repo() -> None:
