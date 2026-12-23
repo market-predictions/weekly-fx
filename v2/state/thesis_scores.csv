@@ -1,0 +1,11 @@
+date,id,ref,probability,return_12m_pct,trend_up,model
+2026-12-23,AUD,EUR,0.54,8.92,1,opus
+2026-12-23,CAD,EUR,0.48,4.97,1,opus
+2026-12-23,CHF,EUR,0.44,-1.67,0,opus
+2026-12-23,GBP,EUR,0.46,5.75,1,opus
+2026-12-23,JPY,EUR,0.5,4.93,1,opus
+2026-12-23,MXN,EUR,0.56,3.04,0,opus
+2026-12-23,NOK,EUR,0.54,13.53,1,opus
+2026-12-23,NZD,EUR,0.51,2.31,1,opus
+2026-12-23,SEK,EUR,0.51,-4.01,0,opus
+2026-12-23,USD,EUR,0.53,11.74,1,opus

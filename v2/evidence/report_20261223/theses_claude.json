@@ -1,0 +1,225 @@
+{
+ "analyst": {
+  "worldview": [
+   {
+    "type": "monetary",
+    "title_en": "The ECB is tightening, which raises the bar for every currency",
+    "title_nl": "De ECB verhoogt de rente en legt de lat hoger",
+    "now": "The ECB raised rates in December and left the door open to a further hike as inflation rises (N16, N44). The data feed still shows 2.5% (D01), while the news reports a key rate of 2.75% (N44), so the carry advantage of other currencies may be slightly smaller than listed.",
+    "priced": "The money market shows 0.26 points of further ECB change (D01). This may largely reflect the hike already announced, so it is not clear that another move is fully priced. The Fed also has 0.28 points priced (D02).",
+    "breaks_if": "ECB speakers play down another hike, or euro area inflation cools clearly.",
+    "evidence": [
+     "N16",
+     "N44",
+     "N02",
+     "N29",
+     "N30",
+     "D01",
+     "D02"
+    ]
+   },
+   {
+    "type": "monetary",
+    "title_en": "Central banks are surprising in different directions",
+    "title_nl": "Centrale banken verrassen in verschillende richtingen",
+    "now": "The Bank of England unexpectedly held (N04, N46), soft Canadian inflation trimmed hike bets (N09), while Mexican inflation hit a two-year high (N10), the RBA warned on sticky inflation (N21) and the RBNZ called the weak currency a problem (N08).",
+    "priced": "Markets price almost no change in Mexico (D11) and Australia (D06), but still price tightening in New Zealand (D08) and Canada (D07). The room for a hawkish surprise is therefore largest where nothing is priced.",
+    "breaks_if": "Banxico or the RBA signals that it will look through inflation and cut rates.",
+    "evidence": [
+     "N04",
+     "N46",
+     "N09",
+     "N10",
+     "N21",
+     "N08",
+     "D06",
+     "D07",
+     "D08",
+     "D11"
+    ]
+   },
+   {
+    "type": "risk_sentiment",
+    "title_en": "Stress has faded, which supports high-yielding currencies",
+    "title_nl": "De stress is weggeëbd, gunstig voor valuta's met hoge rente",
+    "now": "The VIX fell to 15.68 from 26.62 a month ago (D12) and US shares posted their best four-day rally since April 2025 (N54). The Norwegian krone and Australian dollar rose 1.99% and 1.74% against the euro this week (D10, D06).",
+    "priced": "Much of the relief is already visible in these weekly gains. The S&P 500 is only level with its long-term average (D13), so confidence is not exuberant.",
+    "breaks_if": "The VIX climbs back above its yearly median of 17.49 and shares fall again.",
+    "evidence": [
+     "D12",
+     "D13",
+     "N54",
+     "N40",
+     "D10",
+     "D06"
+    ]
+   },
+   {
+    "type": "commodities",
+    "title_en": "Oil has short-term support but metals remain weak",
+    "title_nl": "Olie krijgt even steun, maar metalen blijven zwak",
+    "now": "Middle East attacks lifted oil and the Canadian dollar (N53, N37), but oversupply worries and a weaker OPEC persist (N25). Copper is down 18.1% and iron ore 8.4% over three months (D16, D18).",
+    "priced": "Brent at 88.4 is 17.1% lower than three months ago (D15), so a good part of the earlier war premium has gone. The krone has nevertheless held its gains.",
+    "breaks_if": "Supply is actually disrupted, or Chinese demand lifts metals decisively.",
+    "evidence": [
+     "N53",
+     "N37",
+     "N25",
+     "D15",
+     "D16",
+     "D18"
+    ]
+   },
+   {
+    "type": "currency",
+    "title_en": "Japan combines rate hikes with a standing intervention threat",
+    "title_nl": "Japan combineert renteverhogingen met dreigende interventie",
+    "now": "The Bank of Japan raised its rate to 1.5% (D04) and traders keep weighing the risk of yen intervention (N05, N33).",
+    "priced": "Another 0.28 points of tightening is priced (D04) and the yen has returned 3.72% over three months, so part of the support is already in the price. The negative carry against the euro remains a drag.",
+    "breaks_if": "Tokyo tolerates renewed yen weakness, or the Bank of Japan signals a long pause.",
+    "evidence": [
+     "D04",
+     "N05",
+     "N19",
+     "N33"
+    ]
+   }
+  ],
+  "scores": {
+   "NOK": 0.54,
+   "USD": 0.53,
+   "AUD": 0.54,
+   "GBP": 0.46,
+   "MXN": 0.56,
+   "CAD": 0.48,
+   "JPY": 0.5,
+   "NZD": 0.51,
+   "SEK": 0.51,
+   "CHF": 0.44
+  },
+  "theses": [
+   {
+    "title": "Mexican inflation shock could keep Banxico from cutting and lift the peso",
+    "title_nl": "Mexicaanse inflatieschok kan renteverlagingen blokkeren en de peso steunen",
+    "instrument": "MXN",
+    "direction": "up",
+    "horizon": "1m",
+    "probability": 0.56,
+    "driver_type": "monetary",
+    "trigger": "Mexican inflation rose to a two-year high, testing a central bank that cut rates as recently as November (N10, D11).",
+    "evidence": [
+     "N10",
+     "N52",
+     "N24",
+     "D11",
+     "D12"
+    ],
+    "chain": [
+     {
+      "step": "Inflation reaches a two-year high",
+      "mechanism": "Higher inflation makes further easing hard to defend and brings a discussion about tightening closer.",
+      "precedent": "In 2021 Banxico turned from easing to raising rates when inflation climbed."
+     },
+     {
+      "step": "Rate expectations move up",
+      "mechanism": "The money market prices no change, so even a firmer tone from Banxico would be a surprise.",
+      "precedent": "Emerging market currencies often gain when a central bank responds credibly to inflation."
+     },
+     {
+      "step": "The peso beats the euro deposit",
+      "mechanism": "A carry advantage of 3.75 points becomes more attractive when volatility is low and rate cuts are off the table.",
+      "precedent": "In calm markets such as 2023, high Mexican rates drew money into the peso."
+     }
+    ],
+    "priced_in": "The peso has returned -4.82% over three months and fell 0.66% this week, so bad news is partly in the price. The rate gap itself is known; the possible surprise is a firmer Banxico, as the market prices no change.",
+    "falsified_if": [
+     "Banxico calls the inflation rise temporary and hints at new cuts",
+     "The VIX rises above its yearly median of 17.49",
+     "New US tariff measures target Mexico directly"
+    ],
+    "counter": "Inflation can also hurt the peso if Banxico is seen as too lax. The currency is in a downtrend, analysts see Banxico's outlook as a source of pressure (N38), and US trade barriers are being rebuilt (N13)."
+   },
+   {
+    "title": "Bank of England's surprise hold leaves the pound vulnerable against the euro",
+    "title_nl": "Onverwachte rentepauze maakt het Britse pond kwetsbaar tegenover de euro",
+    "instrument": "GBP",
+    "direction": "down",
+    "horizon": "1m",
+    "probability": 0.54,
+    "driver_type": "monetary",
+    "trigger": "The Bank of England unexpectedly held rates on the same day that the ECB raised them and opened the door to more (N04, N16).",
+    "evidence": [
+     "N04",
+     "N16",
+     "N18",
+     "N46",
+     "D01",
+     "D03"
+    ],
+    "chain": [
+     {
+      "step": "The Bank of England holds while the ECB hikes",
+      "mechanism": "The expected rate gap between the pound and the euro narrows.",
+      "precedent": "In November 2021 the pound fell after the Bank of England unexpectedly held rates."
+     },
+     {
+      "step": "Investors lower their path for UK rates",
+      "mechanism": "A surprise pause raises doubt about further hikes, while a further ECB hike stays possible.",
+      "precedent": "Currencies often keep adjusting for some weeks after a central bank changes its signal."
+     },
+     {
+      "step": "The pound lags the euro deposit",
+      "mechanism": "A smaller expected rate advantage gives less reason to hold on to earlier gains.",
+      "precedent": "In 2017 the pound weakened when the Bank of England signalled a slower path than expected."
+     }
+    ],
+    "priced_in": "The pound fell on the decision, yet it is still up 0.26% against the euro over the week and has returned 3.19% over three months. That suggests limited lasting repricing, but no money market pricing for the UK is available to confirm it.",
+    "falsified_if": [
+     "Bank of England officials signal that a hike is only delayed",
+     "UK inflation or wage data come in clearly above expectations",
+     "ECB officials rule out another hike in the near term"
+    ],
+    "counter": "The pound still earns 1.5 points more than the euro, calm markets favour it, and its resilience after the decision may mean the bad news has already been absorbed."
+   }
+  ]
+ },
+ "reviews": {
+  "new:MXN": {
+   "key": "new:MXN",
+   "verdict": "drop",
+   "probability": 0.5,
+   "counter": "The peso did not respond to its own good news: Banxico's decision was reported as supportive (N52), yet the currency still lost 0.66% against the euro this week, has returned -4.82% over three months and sits 3.55% below its 200-day average. High inflation with a policy rate cut to 6.25 from 7.0 a year ago means a shrinking real yield, which can weaken a currency rather than support it. The money market prices no change, but that also means no hike is expected, and analysts read Banxico's outlook as pressure on the peso (N38). The carry advantage of 3.75 points is an annual figure, so over one month it offers only a thin cushion against a normal exchange-rate move. Crash risk is real: the VIX was 26.62 only a month ago, and the peso typically falls hard when markets panic, while US trade barriers are being rebuilt (N13). On the euro side, the ECB has just hiked and left the door open to more (N16). In favour of the thesis: volatility is now low at 15.68, the carry is the highest of the group, and much bad news is already in the price. That makes it close to a coin flip, not a clear edge.",
+   "evidence": [
+    "N10",
+    "N13",
+    "N16",
+    "N38",
+    "N52",
+    "D11",
+    "D12"
+   ],
+   "title_en": "Mexican inflation shock may block rate cuts and support the peso",
+   "title_nl": "Hoge Mexicaanse inflatie kan renteverlagingen blokkeren en de peso steunen"
+  },
+  "new:GBP": {
+   "key": "new:GBP",
+   "verdict": "keep",
+   "probability": 0.48,
+   "counter": "The surprise is already public and the pound has absorbed it: it fell on the decision (N04, N18) but is still up 0.26% against the euro over the week, which suggests buyers returned. The trend is against the thesis, with a return of 3.19% over three months and a level 2.66% above the 200-day average. A short view also pays the carry: the pound earns 1.5 points more than the euro at the listed ECB rate, and still more than the euro after the ECB's latest increase. A hold at 4.0 is not a cut; it may only delay a hike, and the Bank of England raised rates as recently as November (D03). On the euro side, a further ECB hike is already partly priced at 0.26 points, although that figure may still include the December move, so the euro needs fresh hawkish news to gain. Calm markets with the VIX at 15.68 favour higher-yielding currencies such as the pound. What keeps the thesis alive is the genuine policy divergence, the missing UK market pricing that leaves room for a delayed adjustment, and the pound's tendency to weaken against the euro if markets panic.",
+   "evidence": [
+    "N04",
+    "N16",
+    "N18",
+    "N46",
+    "D01",
+    "D03",
+    "D12"
+   ],
+   "title_en": "Surprise rate pause leaves the British pound vulnerable against the euro",
+   "title_nl": "Onverwachte rentepauze maakt het Britse pond kwetsbaar tegenover de euro"
+  }
+ },
+ "rejected": [
+  "news feeds skipped: News - China and metals: HTTPError"
+ ]
+}
