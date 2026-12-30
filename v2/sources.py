@@ -3,6 +3,8 @@ they return what they got plus an error string, so callers decide.
 
 - ECB euro reference rates (official, units of currency per 1 EUR, ~16:00 CET)
 - BIS central-bank policy rates (dataset WS_CBPOL, daily)
+- ECB deposit facility rate from the ECB Data Portal (the euro rate, current to the day;
+  the BIS series can lag an ECB decision by days)
 - Yahoo Finance FX closes, only as an independent cross-check of the ECB rate
 """
 from __future__ import annotations
@@ -91,6 +93,20 @@ def bis_policy_rates(areas: list[str], start: date) -> tuple[dict[str, dict[str,
         return got, ("; ".join(errors + ["bulk: missing " + ",".join(missing)]) if missing else None)
     except Exception as exc:
         return {a: {} for a in want}, "; ".join(errors + [f"bulk {type(exc).__name__}: {exc}"])
+
+
+def ecb_deposit_rate(start: date) -> tuple[dict[str, float], str | None]:
+    """{date: ECB deposit facility rate %} from the ECB Data Portal (series FM.D.U2.EUR.4F.KR.DFR.LEV)."""
+    try:
+        r = _get("https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV",
+                 params={"startPeriod": start.isoformat(), "format": "csvdata"})
+        if r.status_code != 200:
+            return {}, f"ECB deposit rate http_{r.status_code}"
+        out = {row["TIME_PERIOD"][:10]: float(row["OBS_VALUE"]) for row in csv.DictReader(io.StringIO(r.text))
+               if row.get("OBS_VALUE") not in (None, "", "NaN") and row.get("TIME_PERIOD")}
+        return out, (None if out else "ECB deposit rate: no observations")
+    except Exception as exc:
+        return {}, f"ECB deposit rate {type(exc).__name__}"
 
 
 def yahoo_fx(ccy: str, start: date, end: date) -> tuple[dict[str, float], str | None]:

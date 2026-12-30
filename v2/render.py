@@ -43,6 +43,7 @@ T = {
     "buy": {"en": "Buy", "nl": "Koop"}, "sell": {"en": "Sell", "nl": "Verkoop"}, "planned": {"en": "Planned", "nl": "Gepland"},
     "no_trades": {"en": "No trades this week: every holding is within its rules.", "nl": "Geen transacties deze week: alle posities vallen binnen de regels."},
     "positions": {"en": "Positions after this week's trades", "nl": "Posities na de transacties van deze week"},
+    "positions_now": {"en": "Positions this week", "nl": "Posities deze week"},  # weeks without trades (review 2026-12-30)
     "units": {"en": "Units", "nl": "Eenheden"}, "rate": {"en": "Per €1", "nl": "Per €1"},
     "weight": {"en": "Weight", "nl": "Gewicht"}, "w1": {"en": "1 wk", "nl": "1 wk"},
     "m3": {"en": "3 mo", "nl": "3 mnd"}, "m6": {"en": "6 mo", "nl": "6 mnd"}, "m12": {"en": "12 mo", "nl": "12 mnd"},
@@ -226,7 +227,7 @@ def page_positions(f, c, lang):
     return f'''<section class="flow">
 <h2>{t("decisions", lang)}</h2>
 {dec}
-<h2>{t("positions", lang)}</h2>
+<h2>{t("positions" if f["trades"] else "positions_now", lang)}</h2>
 <table><thead><tr><th>{t("currency", lang)}</th><th class="num">{t("units", lang)}</th><th class="num">{t("rate", lang)}</th><th class="num">{"Value" if lang == "en" else "Waarde"}</th>
 <th class="num">{t("weight", lang)}</th><th class="num">{t("w1", lang)}</th><th class="num">{t("policy", lang)}</th><th class="num">{t("carry", lang)}</th><th>{t("trend", lang)}</th><th class="num">{t("rank", lang)}</th></tr></thead>
 <tbody>{"".join(pos)}</tbody></table>

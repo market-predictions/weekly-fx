@@ -119,6 +119,14 @@ def fetch(start: date, state: Path, keep_from: date | None = None) -> list[str]:
         rates[c] = merged
         if not series:
             problems.append(f"BIS: no policy rate for {c}")
+    # The euro rate comes from the ECB itself: BIS can lag an ECB decision by days, which left the
+    # December 2026 hike out of the FX report while the ETF reports showed it (review 2026-12-30).
+    # On a failure the BIS value stays, so the run never stops on this.
+    dfr, err = S.ecb_deposit_rate(start - timedelta(days=400))
+    if err:
+        problems.append(err)
+    if dfr:
+        rates[base["id"]] = {**rates.get(base["id"], {}), **dfr}
     if keep_from:
         k = keep_from.isoformat()
         fx = {c: {d: v for d, v in s.items() if d >= k} for c, s in fx.items()}
