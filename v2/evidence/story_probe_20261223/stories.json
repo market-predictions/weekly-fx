@@ -1,0 +1,76 @@
+{
+ "2026-12-23": {
+  "available": true,
+  "quiet": [],
+  "stories": [
+   {
+    "key": "T002",
+    "status": "warning",
+    "rejected": true,
+    "instrument": "GBP",
+    "held": true,
+    "probability": 0.51,
+    "horizon": "1m",
+    "direction": "down",
+    "nl": {
+     "title": "Waarschuwing: rentepauze kan het pond raken",
+     "text": "De Bank of England hield onverwacht de rente vast [N04], terwijl de ECB verhoogde [N16]. Het pond daalde [N18]. Als beleggers minder Britse verhogingen verwachten, kan het achterblijven bij de euro. Het renteverschil met de euro kan in paniek snel door koersverlies verdampen. De portefeuille houdt ponden. Dit idee doorstond de tegencontrole niet; het is informatie, de regels beslissen. Kans: 0,51 op één maand.",
+     "counter": "Het pond staat over de week nog 0,26% hoger en de trend wijst omhoog.",
+     "wrong_if": "De Bank of England noemt verhoging slechts uitgesteld, of de ECB sluit verdere verhoging uit."
+    },
+    "en": {
+     "title": "Warning: rate pause could hurt the pound",
+     "text": "The Bank of England unexpectedly held rates [N04], while the ECB raised them [N16]. The pound fell [N18]. If investors expect fewer UK hikes, it could lag the euro. In a panic, currency losses can quickly wipe out the rate gap with the euro. The portfolio holds pounds. This idea failed the red team; it is information, and the rules decide. Probability: 0.51 over one month.",
+     "counter": "The pound is still up 0.26% over the week and its trend points up.",
+     "wrong_if": "The Bank of England calls a hike merely delayed, or the ECB rules out another."
+    }
+   },
+   {
+    "key": "driver:monetary",
+    "status": "driver",
+    "rejected": false,
+    "instrument": null,
+    "held": false,
+    "probability": null,
+    "horizon": null,
+    "direction": null,
+    "nl": {
+     "title": "Centrale banken verrassen in verschillende richtingen",
+     "text": "De Britse centrale bank pauzeerde onverwacht en zachte Canadese inflatie temperde renteverwachtingen. De Mexicaanse inflatie piekte op een tweejaarshoogte, Australië waarschuwde voor hardnekkige inflatie en Nieuw-Zeeland noemde zijn zwakke munt een probleem. Voor Mexico en Australië is bijna niets ingeprijsd. Daar zouden renteverhogende verrassingen de peso en Australische dollar het meest kunnen steunen, al moeten ze opboksen tegen een verkrappende ECB.",
+     "counter": "In een paniek kunnen deze munten hard vallen, ongeacht wat hun centrale banken doen.",
+     "wrong_if": "De Mexicaanse of Australische centrale bank kijkt door de inflatie heen en verlaagt de rente."
+    },
+    "en": {
+     "title": "Central banks surprise in different directions",
+     "text": "The Bank of England paused unexpectedly and soft Canadian inflation cooled rate expectations. Mexican inflation hit a two-year high, Australia warned of sticky inflation and New Zealand called its weak currency a problem. Almost nothing is priced for Mexico and Australia. Hawkish surprises there could help the peso and Australian dollar most, though they must compete with a tightening ECB.",
+     "counter": "In a panic these currencies can fall hard, whatever their central banks do.",
+     "wrong_if": "Mexico's or Australia's central bank looks through inflation and cuts rates."
+    }
+   },
+   {
+    "key": "driver:monetary",
+    "status": "driver",
+    "rejected": false,
+    "instrument": null,
+    "held": false,
+    "probability": null,
+    "horizon": null,
+    "direction": null,
+    "nl": {
+     "title": "Centrale banken verrassen in verschillende richtingen",
+     "text": "De Britse centrale bank pauzeerde onverwacht en zachte Canadese inflatie temperde renteverwachtingen. De Mexicaanse inflatie piekte op een tweejaarshoogte, Australië waarschuwde voor hardnekkige inflatie en Nieuw-Zeeland noemde zijn zwakke munt een probleem. Voor Mexico en Australië is bijna niets ingeprijsd. Daar zouden renteverhogende verrassingen de peso en Australische dollar het meest kunnen steunen, al moeten ze opboksen tegen een verkrappende ECB.",
+     "counter": "In een paniek kunnen deze munten hard vallen, ongeacht wat hun centrale banken doen.",
+     "wrong_if": "De Mexicaanse of Australische centrale bank kijkt door de inflatie heen en verlaagt de rente."
+    },
+    "en": {
+     "title": "Central banks surprise in different directions",
+     "text": "The Bank of England paused unexpectedly and soft Canadian inflation cooled rate expectations. Mexican inflation hit a two-year high, Australia warned of sticky inflation and New Zealand called its weak currency a problem. Almost nothing is priced for Mexico and Australia. Hawkish surprises there could help the peso and Australian dollar most, though they must compete with a tightening ECB.",
+     "counter": "In a panic these currencies can fall hard, whatever their central banks do.",
+     "wrong_if": "Mexico's or Australia's central bank looks through inflation and cuts rates."
+    }
+   }
+  ],
+  "problems": [],
+  "source": "ai:claude-sonnet:attempt2"
+ }
+}

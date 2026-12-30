@@ -1,0 +1,48 @@
+{
+ "stories": {
+  "T002": {
+   "opened": "2026-12-23",
+   "kind": "thesis",
+   "last_told": "2026-12-23",
+   "last_status": "warning",
+   "last_text_en": "The Bank of England unexpectedly held rates [N04], while the ECB raised them [N16]. The pound fell [N18]. If investors expect fewer UK hikes, it could lag the euro. In a panic, currency losses can quickly wipe out the rate gap with the euro. The portfolio holds pounds. This idea failed the red team; it is information, and the rules decide. Probability: 0.51 over one month.",
+   "last_text_nl": "De Bank of England hield onverwacht de rente vast [N04], terwijl de ECB verhoogde [N16]. Het pond daalde [N18]. Als beleggers minder Britse verhogingen verwachten, kan het achterblijven bij de euro. Het renteverschil met de euro kan in paniek snel door koersverlies verdampen. De portefeuille houdt ponden. Dit idee doorstond de tegencontrole niet; het is informatie, de regels beslissen. Kans: 0,51 op één maand.",
+   "timeline": [
+    {
+     "date": "2026-12-23",
+     "status": "warning"
+    }
+   ],
+   "card": {
+    "id": "T002",
+    "instrument": "GBP",
+    "name": "British pound",
+    "direction": "down",
+    "horizon": "1m",
+    "probability": 0.51,
+    "title_en": "Surprise rate pause leaves the British pound vulnerable against the euro",
+    "title_nl": "Onverwachte rentepauze maakt het Britse pond kwetsbaar tegenover de euro",
+    "created": "2026-12-23"
+   }
+  },
+  "driver:monetary": {
+   "opened": "2026-12-23",
+   "kind": "driver",
+   "last_told": "2026-12-23",
+   "last_status": "driver",
+   "last_text_en": "The Bank of England paused unexpectedly and soft Canadian inflation cooled rate expectations. Mexican inflation hit a two-year high, Australia warned of sticky inflation and New Zealand called its weak currency a problem. Almost nothing is priced for Mexico and Australia. Hawkish surprises there could help the peso and Australian dollar most, though they must compete with a tightening ECB.",
+   "last_text_nl": "De Britse centrale bank pauzeerde onverwacht en zachte Canadese inflatie temperde renteverwachtingen. De Mexicaanse inflatie piekte op een tweejaarshoogte, Australië waarschuwde voor hardnekkige inflatie en Nieuw-Zeeland noemde zijn zwakke munt een probleem. Voor Mexico en Australië is bijna niets ingeprijsd. Daar zouden renteverhogende verrassingen de peso en Australische dollar het meest kunnen steunen, al moeten ze opboksen tegen een verkrappende ECB.",
+   "timeline": [
+    {
+     "date": "2026-12-23",
+     "status": "driver"
+    },
+    {
+     "date": "2026-12-23",
+     "status": "driver"
+    }
+   ],
+   "title_en": "Central banks are surprising in different directions"
+  }
+ }
+}
