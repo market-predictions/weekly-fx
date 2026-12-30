@@ -10,6 +10,7 @@ import re
 from datetime import date
 from pathlib import Path
 
+from v2 import stories as S
 from v2 import thesis as TH
 
 ROOT = Path(__file__).resolve().parent
@@ -216,7 +217,7 @@ def page_positions(f, c, lang):
            if rows else f'<p class="note">{t("no_trades", lang)}</p>')
     pos = []
     for p in f["positions"]:
-        pos.append(f'<tr><td><b>{e(p["id"])}</b><div class="sub">{e(p["name_" + lang])}</div></td><td class="num">{num(p["units"], lang, 0)}</td>'
+        pos.append(f'<tr><td><b>{e(p["id"])}</b> <span class="sub-inline">{e(p["name_" + lang])}</span></td><td class="num">{num(p["units"], lang, 0)}</td>'
                    f'<td class="num">{num(p["per_eur"], lang, fx_nd(p["per_eur"]))}</td><td class="num">{eur(p["value_eur"], lang)}</td><td class="num">{num(p["weight_pct"], lang, 1)}%</td>'
                    f'<td class="num {tone(p["spot_week_pct"])}">{num(p["spot_week_pct"], lang, sign=True)}%</td><td class="num">{num(p["rate_pct"], lang)}%</td>'
                    f'<td class="num {tone(p["carry_pts"])}">{num(p["carry_pts"], lang, sign=True)}</td><td>{t(p["trend"], lang) if p["trend"] else "–"}</td><td class="num">{p["rank"] or "–"}</td></tr>')
@@ -232,7 +233,7 @@ def page_positions(f, c, lang):
 <th class="num">{t("weight", lang)}</th><th class="num">{t("w1", lang)}</th><th class="num">{t("policy", lang)}</th><th class="num">{t("carry", lang)}</th><th>{t("trend", lang)}</th><th class="num">{t("rank", lang)}</th></tr></thead>
 <tbody>{"".join(pos)}</tbody></table>
 <h2>{t("watch", lang)}</h2><ul class="watch">{watch}</ul>
-{page_method(f, lang)}'''
+</section>'''
 
 
 def page_scan(f, c, lang):
@@ -240,14 +241,14 @@ def page_scan(f, c, lang):
     for r in f["scan"]:
         pill = f' <span class="pill">{t("held", lang)}</span>' if r["held"] else ""
         bar = f'<span class="bar"><span style="width:{max(2, r["score"])}%"></span></span>'
-        rows.append(f'<tr><td class="num">{r["rank"]}</td><td><b>{e(r["id"])}</b>{pill}<div class="sub">{e(r["name_" + lang])}</div></td><td class="num">{r["score"]} {bar}</td>'
+        rows.append(f'<tr><td class="num">{r["rank"]}</td><td><b>{e(r["id"])}</b> <span class="sub-inline">{e(r["name_" + lang])}</span>{pill}</td><td class="num">{r["score"]} {bar}</td>'
                     f'<td class="num {tone(r["carry_pts"])}">{num(r["carry_pts"], lang, sign=True)}</td>'
                     f'<td class="num {tone(r["return_3m_pct"])}">{num(r["return_3m_pct"], lang, 1, True)}%</td><td class="num {tone(r["return_6m_pct"])}">{num(r["return_6m_pct"], lang, 1, True)}%</td>'
                     f'<td class="num {tone(r["return_12m_pct"])}">{num(r["return_12m_pct"], lang, 1, True)}%</td><td>{t(r["trend"], lang)}</td></tr>')
     rt = []
     for r in f["rates"]:
         stale = f' <span class="pill">{t("not_current", lang)}</span>' if r["stale"] else ""
-        rt.append(f'<tr><td><b>{e(r["id"])}</b> <span class="sub-inline">{e(r["bank"])}</span>{stale}</td><td class="num"><b>{num(r["rate_pct"], lang)}%</b></td>'
+        rt.append(f'<tr><td style="white-space:nowrap"><b>{e(r["id"])}</b> <span class="sub-inline">{e(r["bank"])}</span>{stale}</td><td class="num"><b>{num(r["rate_pct"], lang)}%</b></td>'
                   f'<td class="num">{num(r["rate_3m_ago_pct"], lang)}%</td><td class="num">{num(r["rate_1y_ago_pct"], lang)}%</td>'
                   f'<td class="num sub-inline">{long_date(r["changed_on"], lang) if r["changed_on"] else "–"}</td>'
                   f'<td class="num {tone(r["spot_week_pct"])}">{num(r["spot_week_pct"], lang, sign=True) + "%" if r["spot_week_pct"] is not None else ""}</td>'
@@ -268,6 +269,7 @@ def page_scan(f, c, lang):
 <h2>{t("outlook", lang)}</h2>
 <p>{e(c.get("outlook", ""))}</p>
 {TH.section_html(f.get("theses"), lang, show_direction=True)}
+{S.html(S.for_week(f), lang, e)}
 </section>'''
 
 
@@ -300,7 +302,8 @@ def page_method(f, lang):
         disc = ("This report describes a hypothetical model portfolio managed by fixed rules. No money is actually invested. It is general information, not personal investment advice. "
                 "Currency positions can fall quickly; you can lose some or all of your money. Past performance is no guarantee of future results.")
     items = "".join(f"<li>{e(x)}</li>" for x in how)
-    return f'''<h2>{t("method", lang)}</h2><ol class="how">{items}</ol>
+    how_block = f'<h2>{t("method", lang)}</h2><ol class="how">{items}</ol>' if S.show_method(f) else ""  # stories take its place (except the first report of a month)
+    return f'''{how_block}
 <h2>{t("data", lang)}</h2><p class="small">{e(data)}</p>
 <h2>{t("disclaimer", lang)}</h2><p class="small">{e(disc)}</p>
 </section>'''
@@ -364,8 +367,9 @@ ol.how li {{ margin-bottom: 2.5pt; font-size: 8.5pt; }}
 """
 
 def render_html(f: dict, c: dict, lang: str) -> str:
-    css = CSS.replace("var(--footer)", f'"{T["footer"][lang]}"')
-    body = page_summary(f, c, lang) + page_positions(f, c, lang) + page_scan(f, c, lang)
+    css = CSS.replace("var(--footer)", f'"{T["footer"][lang]}"') + S.CSS
+    # method, data and disclaimer at the end, after the scan and the radar (review 2026-12-30)
+    body = page_summary(f, c, lang) + page_positions(f, c, lang) + page_scan(f, c, lang) + '<section class="flow">' + page_method(f, lang)
     return f'<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><title>{t("title", lang)} {f["report_date"]}</title><style>{css}</style></head><body>{body}</body></html>'
 
 
