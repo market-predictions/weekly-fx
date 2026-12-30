@@ -1,0 +1,76 @@
+{
+ "2026-12-23": {
+  "available": true,
+  "quiet": [],
+  "stories": [
+   {
+    "key": "T002",
+    "status": "warning",
+    "rejected": true,
+    "instrument": "GBP",
+    "held": true,
+    "probability": 0.51,
+    "horizon": "1m",
+    "direction": "down",
+    "nl": {
+     "title": "Britse rentepauze kan het pond kwetsbaar maken",
+     "text": "De Bank of England hield de rente onverwacht vast [N04], terwijl de ECB verhoogde en meer openliet [N16]. Daardoor kan het verwachte renteverschil met de euro krimpen. Het pond (GBP) zou dan kunnen achterblijven. Raken markten in paniek, dan kan een koersval de extra rente snel wegvagen. Deze waarschuwing doorstond de kritische toets niet. Ze is informatie; de regels beslissen.",
+     "counter": "Ondanks de schok staat het pond over de week nog 0,26% hoger tegenover de euro.",
+     "wrong_if": "De Bank of England noemt verhoging slechts uitgesteld, of Britse inflatie valt duidelijk hoger uit."
+    },
+    "en": {
+     "title": "UK rate pause could leave pound exposed",
+     "text": "The Bank of England unexpectedly held rates [N04], while the ECB raised them and left room for more [N16]. The expected rate gap with the euro could therefore shrink. The pound (GBP) might then lag. If markets panic, a falling exchange rate could quickly wipe out the extra interest. This warning did not pass the red team. It is information; the rules decide.",
+     "counter": "Despite the surprise, the pound is still up 0.26% against the euro over the week.",
+     "wrong_if": "The Bank of England signals a hike is merely delayed, or UK inflation surprises clearly upward."
+    }
+   },
+   {
+    "key": "driver:monetary",
+    "status": "driver",
+    "rejected": false,
+    "instrument": null,
+    "held": false,
+    "probability": null,
+    "horizon": null,
+    "direction": null,
+    "nl": {
+     "title": "ECB legt de lat hoger voor valuta's",
+     "text": "De ECB verhoogde in december de rente en hield de deur open voor meer, omdat de inflatie oploopt [N16]. Volgens het nieuws is de rente nu 2,75% [N44]; de datareeks toont nog 2,5%. Het renteverschil met de euro kan dus kleiner zijn dan vermeld. De geldmarkt rekent op 0,26 punt ECB-verandering, mogelijk deels de al aangekondigde stap. Komt er meer, dan moeten andere valuta's meer bieden.",
+     "counter": "Ook voor de Amerikaanse centrale bank is 0,28 punt ingeprijsd; de ECB staat niet alleen.",
+     "wrong_if": "ECB-sprekers temperen de kans op verhoging, of de inflatie in de eurozone koelt duidelijk af."
+    },
+    "en": {
+     "title": "ECB raises the bar for other currencies",
+     "text": "The ECB raised rates in December and left the door open to more as inflation rises [N16]. News reports put the key rate at 2.75% [N44]; the data feed still shows 2.5%. The rate gap with the euro may therefore be smaller than listed. The money market prices 0.26 points of ECB change, possibly partly the announced step. If more follows, other currencies must offer more.",
+     "counter": "The US central bank also has 0.28 points priced, so the ECB is not alone.",
+     "wrong_if": "ECB speakers play down another hike, or euro area inflation cools clearly."
+    }
+   },
+   {
+    "key": "driver:risk_sentiment",
+    "status": "driver",
+    "rejected": false,
+    "instrument": null,
+    "held": false,
+    "probability": null,
+    "horizon": null,
+    "direction": null,
+    "nl": {
+     "title": "Minder beursangst helpt valuta's met hogere rente",
+     "text": "De onrust is weggeëbd. De VIX, een graadmeter voor beursangst, daalde in een maand van 26,62 naar 15,68. Amerikaanse aandelen beleefden hun beste vierdaagse rally sinds april 2025 [N54]. De Noorse kroon en Australische dollar wonnen deze week 1,99% en 1,74% op de euro. Aanhoudende rust kan zulke valuta's verder helpen. Bij nieuwe paniek kan koersverlies hun rentevoordeel snel wegvagen.",
+     "counter": "Veel van de opluchting is mogelijk al verwerkt in de sterke weekwinsten.",
+     "wrong_if": "De VIX stijgt weer boven zijn jaarmediaan van 17,49 en aandelen dalen opnieuw."
+    },
+    "en": {
+     "title": "Calmer markets favour higher-yielding currencies",
+     "text": "Stress has faded. The VIX, a gauge of market fear, fell from 26.62 to 15.68 in a month. US shares posted their best four-day rally since April 2025 [N54]. The Norwegian krone and Australian dollar gained 1.99% and 1.74% against the euro this week. Lasting calm could help such currencies further. In a new panic, exchange losses could quickly wipe out their interest advantage.",
+     "counter": "Much of the relief may already be reflected in the strong weekly gains.",
+     "wrong_if": "The VIX climbs back above its yearly median of 17.49 and shares fall again."
+    }
+   }
+  ],
+  "problems": [],
+  "source": "ai:claude-sonnet:attempt1"
+ }
+}

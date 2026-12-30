@@ -1,0 +1,59 @@
+{
+ "stories": {
+  "T002": {
+   "opened": "2026-12-23",
+   "kind": "thesis",
+   "last_told": "2026-12-23",
+   "last_status": "warning",
+   "last_text_en": "The Bank of England unexpectedly held rates [N04], while the ECB raised them and left room for more [N16]. The expected rate gap with the euro could therefore shrink. The pound (GBP) might then lag. If markets panic, a falling exchange rate could quickly wipe out the extra interest. This warning did not pass the red team. It is information; the rules decide.",
+   "last_text_nl": "De Bank of England hield de rente onverwacht vast [N04], terwijl de ECB verhoogde en meer openliet [N16]. Daardoor kan het verwachte renteverschil met de euro krimpen. Het pond (GBP) zou dan kunnen achterblijven. Raken markten in paniek, dan kan een koersval de extra rente snel wegvagen. Deze waarschuwing doorstond de kritische toets niet. Ze is informatie; de regels beslissen.",
+   "timeline": [
+    {
+     "date": "2026-12-23",
+     "status": "warning"
+    }
+   ],
+   "card": {
+    "id": "T002",
+    "instrument": "GBP",
+    "name": "British pound",
+    "direction": "down",
+    "horizon": "1m",
+    "probability": 0.51,
+    "title_en": "Surprise rate pause leaves the British pound vulnerable against the euro",
+    "title_nl": "Onverwachte rentepauze maakt het Britse pond kwetsbaar tegenover de euro",
+    "created": "2026-12-23"
+   }
+  },
+  "driver:monetary": {
+   "opened": "2026-12-23",
+   "kind": "driver",
+   "last_told": "2026-12-23",
+   "last_status": "driver",
+   "last_text_en": "The ECB raised rates in December and left the door open to more as inflation rises [N16]. News reports put the key rate at 2.75% [N44]; the data feed still shows 2.5%. The rate gap with the euro may therefore be smaller than listed. The money market prices 0.26 points of ECB change, possibly partly the announced step. If more follows, other currencies must offer more.",
+   "last_text_nl": "De ECB verhoogde in december de rente en hield de deur open voor meer, omdat de inflatie oploopt [N16]. Volgens het nieuws is de rente nu 2,75% [N44]; de datareeks toont nog 2,5%. Het renteverschil met de euro kan dus kleiner zijn dan vermeld. De geldmarkt rekent op 0,26 punt ECB-verandering, mogelijk deels de al aangekondigde stap. Komt er meer, dan moeten andere valuta's meer bieden.",
+   "timeline": [
+    {
+     "date": "2026-12-23",
+     "status": "driver"
+    }
+   ],
+   "title_en": "The ECB is tightening, which raises the bar for every currency"
+  },
+  "driver:risk_sentiment": {
+   "opened": "2026-12-23",
+   "kind": "driver",
+   "last_told": "2026-12-23",
+   "last_status": "driver",
+   "last_text_en": "Stress has faded. The VIX, a gauge of market fear, fell from 26.62 to 15.68 in a month. US shares posted their best four-day rally since April 2025 [N54]. The Norwegian krone and Australian dollar gained 1.99% and 1.74% against the euro this week. Lasting calm could help such currencies further. In a new panic, exchange losses could quickly wipe out their interest advantage.",
+   "last_text_nl": "De onrust is weggeëbd. De VIX, een graadmeter voor beursangst, daalde in een maand van 26,62 naar 15,68. Amerikaanse aandelen beleefden hun beste vierdaagse rally sinds april 2025 [N54]. De Noorse kroon en Australische dollar wonnen deze week 1,99% en 1,74% op de euro. Aanhoudende rust kan zulke valuta's verder helpen. Bij nieuwe paniek kan koersverlies hun rentevoordeel snel wegvagen.",
+   "timeline": [
+    {
+     "date": "2026-12-23",
+     "status": "driver"
+    }
+   ],
+   "title_en": "Stress has faded, which supports high-yielding currencies"
+  }
+ }
+}

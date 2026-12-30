@@ -115,3 +115,21 @@ feeds:
   - {name: News - risk sentiment, query: "market selloff safe haven risk appetite"}
   - {name: News - trade and politics, query: "tariffs trade policy currency"}
   - {name: News - currency markets, query: "currency markets forex outlook"}
+
+# Stories of the week (v2/stories.py, the same file in all four reports). Information only; written by Sonnet after the
+# probabilities above are fixed, never read back by the radar. Owner 2026-12-30: three stories, differentiated per report.
+stories:
+  max_stories: 3
+  reader: >-
+    The reader is a euro investor who wants to understand what currencies do to their money. The model holds deposits in
+    at most 3 foreign currencies next to euros; each deposit earns its own central bank's rate.
+  angle: >-
+    FX stories are about the price of money. Tell them through central banks (who moves sooner or further than the money
+    market prices), the rate gap with the euro and what a panic does to it (carry-crash risk: say it whenever a story leans on
+    a high rate), terms of trade (oil for the Norwegian krone, Canadian dollar and Mexican peso; metals and China for the
+    Australian and New Zealand dollars), safe havens (the yen and Swiss franc gain in panics) and politics. A currency only
+    moves against something: always say what the euro side and the ECB do. Horizons are short, one to three months. A
+    warning on a currency the portfolio holds comes first; say plainly that the rules, not the story, decide.
+  terms: >-
+    Name currencies in words (the pound, the krone, the peso; het pond, de kroon, de peso), codes only in brackets. Call the
+    carry "the rate gap with the euro" ("het renteverschil met de euro").
