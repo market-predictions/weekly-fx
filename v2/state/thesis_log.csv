@@ -1,3 +1,4 @@
 date,event,id,instrument,direction,horizon,probability,detail
 2026-12-23,rejected,T001,MXN,up,1m,0.53,"red team: The peso did not respond to its own good news: Banxico's decision was reported as supportive (N52), yet the currency still lost 0.66% against the euro this week, has returned -4.82% over three months "
 2026-12-23,rejected,T002,GBP,down,1m,0.51,"red team: The surprise is already public and the pound has absorbed it: it fell on the decision (N04, N18) but is still up 0.26% against the euro over the week, which suggests buyers returned. The trend is agai"
+2026-12-30,rejected,T003,JPY,up,1m,0.505,"red team: The yen is weak against the dollar, not against the euro: the yen deposit already returned 3.32% over three months and stands 4.79% above its 200-day average in euro terms, so much of the rebound this"

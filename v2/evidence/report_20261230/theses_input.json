@@ -1,0 +1,914 @@
+{
+ "date": "2026-12-30",
+ "regime": {
+  "key": "calm_dollar_strong",
+  "label_en": "Calm markets, strong dollar",
+  "label_nl": "Rustige markten, sterke dollar",
+  "favoured": [
+   "USD",
+   "MXN",
+   "CAD",
+   "GBP"
+  ],
+  "inputs": {
+   "vix": 16.82,
+   "vix_median_12m": 17.48,
+   "vix_known": true,
+   "dollar_known": true
+  }
+ },
+ "news": [
+  {
+   "title": "Isabel Schnabel: Interview with Frankfurter Allgemeine Zeitung",
+   "summary": "",
+   "source": "ECB press",
+   "date": "2026-12-24",
+   "link": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html",
+   "feed": "ECB press",
+   "nid": "N01"
+  },
+  {
+   "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+   "summary": "",
+   "source": "Federal Reserve",
+   "date": "2026-12-30",
+   "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+   "feed": "Federal Reserve",
+   "nid": "N02"
+  },
+  {
+   "title": "An opportunity to stocktake and strengthen the governance and policies of the European Central Bank - Bruegel",
+   "summary": "",
+   "source": "Bruegel",
+   "date": "2026-12-25",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNbE5KVlpSUEdyNXBrY0g2LXVFY1hMTTUwdllzTC13c0cyalB0cGJQRVNBNGJsMXVSclpObEdKU296ZjdXckoxNW9vOF81bVpGUTlxZkZwR2NmQmtYaE9MTnQ4QTBxVjZpN1dSSVgzMUFaaWhILW1PSjZrNkJ3SzFnZFA3UFc5cW90bkVac2lnakpCdFZyY2x0QzhjRi0wbjR4aTZPemZWMm1Od3BZb2t4MlEzQktJdzBTVC1B?oc=5",
+   "feed": "News - ECB and euro",
+   "nid": "N03"
+  },
+  {
+   "title": "Gold falls as dollar firms, traders eye Fed minutes - CNBC",
+   "summary": "Gold falls as dollar firms, traders eye Fed minutes    CNBC",
+   "source": "CNBC",
+   "date": "2026-12-29",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOREtQU3M2Y0pvSzBRekoyRk5KclBkOVdDejI2cjN5OFhCUkZvSml6ck5mSFpGTDQza2ViM2gtZUpEMXlpOXo5WUQ2MzBnOWlzbUNxTzJEdHA5b0dFYmE3NV8wU3lTa3JoOTlRZWlOS1dsZ3k5bVg5WXlGSXhlbTdFSU9R0gGHAUFVX3lxTE16TnYzV3luRVB2aWtyQ2hLMnF4UGEwWVZ5Rjd2MTZvelQ4eDFBVGR2Q0R6VE1YT3hLQm9",
+   "feed": "News - Fed and dollar",
+   "nid": "N04"
+  },
+  {
+   "title": "GBP/USD - CME Group",
+   "summary": "GBP/USD    CME Group",
+   "source": "CME Group",
+   "date": "2026-12-24",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE4xMkF3X3I5cXFHRG1MSlBtbWw0OE15eFZOakVCQnVvX19WMXlyTG0xZWFaVThOdk5Sbl9qY1dwM2RhcGxieWh0R2xFeFJXSlFacENORFg2VjJRNnNGRTVCSy13Zw?oc=5",
+   "feed": "News - Bank of England",
+   "nid": "N05"
+  },
+  {
+   "title": "BOJ Flagged Concerns Over Weak Yen During December Meeting - Bloomberg",
+   "summary": "BOJ Flagged Concerns Over Weak Yen During December Meeting    Bloomberg",
+   "source": "Bloomberg",
+   "date": "2026-12-28",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNVk0zZHRJcW5idENLcWxvR0NTMU1sRWx6NFpCRnBGZ1NkbW93eDVQYlRLejR4TENRVHlDampEVFdMam9zcDdPVGNYX1BrRzlRejFEWFVOemlDTEs5NEZCTDBwTWpWeGxnMEI3RndxUkRyaVNzcFRPSEwwdHMyMW92UGtaNXE5U0pLRkNuY2VKOW5EOC1icExlb2xoQlhzR3ZMSlJtQnFUS3hkQ043WEE?oc=5",
+   "feed": "News - Bank of Japan",
+   "nid": "N06"
+  },
+  {
+   "title": "Swiss Franc holds gains against US Dollar despite Fed-SNB rate gap - FXStreet",
+   "summary": "",
+   "source": "FXStreet",
+   "date": "2026-12-28",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQRjRxNm5vcnBOWkJoTXR0U0M4YUx3SUxmX1JUXzMxTFFDZU54YVZINjNkNTZHck5JRU9XWlVBOU15VVdSbnhObnk2YjdfWmxFZG9hMk9hcllxVUw1Y3Z6bVMyUC02MnI1X2prTkN5OTc0bm1sMU5tZmJPWlItU1RXempBeXhmM1ZLTFE4Q1A2bzZaeHhTLUhiaFRJTWpBeXBTVTI1QWd4OTFtNkFLaVE?oc=5",
+   "feed": "News - Swiss National Bank",
+   "nid": "N07"
+  },
+  {
+   "title": "Australian dollar to recover in 2027, but relief won't come from RBA: Mizuho Bank - CNBC",
+   "summary": "",
+   "source": "CNBC",
+   "date": "2026-12-29",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOQ0k5NG5Zajh1Z3JITkRyVnJZcTRHSW5LMTE4TV9Ib3UxRDdlRG5peDJSSmkzU0NXeFVqOTNNMWFJUkstUFRERkxnTE5zWWpfZ0c1azRjVmxkMmw3eXgxcDFsTE1lUW5FRHliZWR6cGdINm9uZUZRaTgtZHM1NWNtNGJhem81VzVQUjk1Vkl1dlF0Sm1wdHdOZUt1cmVRQUxPcTFKR3ZGaVVGSDQ?oc=5",
+   "feed": "News - Australia",
+   "nid": "N08"
+  },
+  {
+   "title": "NZD/USD Outlook: Double Trouble as RBNZ and Fed Loom - Forex.com",
+   "summary": "NZD/USD Outlook: Double Trouble as RBNZ and Fed Loom    Forex.com",
+   "source": "Forex.com",
+   "date": "2026-12-28",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTENPbkk2WVhaQ09BU3dMVlU1Qjd2NkE1WmpOaW1ldElnd1JBTWhQYlQzVTdLOEtJdkhYZ2ZUcnpYUEF6aklGSmJib2F4cDR4ZkNoYTctSkdFQ1F2SlBpTXVnY0J3Q1hVVjR6bVFTZUk0cnVSeTJ6MlVrSG5FYUpOa3BVNVJ5QzlrWERzYnVVX0h4cGFXUGhIaTZCRQ?oc=5",
+   "feed": "News - New Zealand",
+   "nid": "N09"
+  },
+  {
+   "title": "Bank of Canada says there's enough cash to go around as withdrawal demand jumps - Yahoo! Finance Canada",
+   "summary": "",
+   "source": "Yahoo! Finance Canada",
+   "date": "2026-12-24",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOTzRHaWl0MVVvNXQ4Vjk0TzZiWFVLeGxkUWRwQnVZdUNsaVBZc2NsZlNQVnlRTHVrS21hc2E5cnJ3S0o0dWhPSkJMMV9hWHdoUDVYTVN3dUxjcFRmbENyamZnSVV4d3RDNGdxMWZNQnlzQk5paldha0lXR3BnX1hjVThGaXRaZw?oc=5",
+   "feed": "News - Canada",
+   "nid": "N10"
+  },
+  {
+   "title": "Inflation Hits 4.68%, Banxico's 6.25% Rate: The Week in Finance - Mexico Business News",
+   "summary": "",
+   "source": "Mexico Business News",
+   "date": "2026-12-24",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMDNlWHhhZEg5Q1I1dnAwLWZBdGVtRmtiNklhaU5HdFdxc2Q5T242ZXp3MDFvN0JiX1JFOVprTzBWVm11M0RKTWZObkVrbDF5YlFGX2ZjWkdMcUFpaC1uMUtxdUJTNk9icjA0MFByT1U5YUtxUUI3UWRpQU0tX2UxaDJyN29leHFadGRBNmRfblQ0R1BD?oc=5",
+   "feed": "News - Mexico",
+   "nid": "N11"
+  },
+  {
+   "title": "Easing Supply Concerns Knock Crude Oil Prices Lower - Nasdaq",
+   "summary": "Easing Supply Concerns Knock Crude Oil Prices Lower    Nasdaq",
+   "source": "Nasdaq",
+   "date": "2026-12-28",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOQ0d0cGJOZnVLMFBJbTFRT2ZuZmlJbmp2NWFMbHFtb0Rac3FEMEV1cUFCV05KOXVfNWd1bEREZ05PMlB4Zl9BRzhvdWc2b1I3ZWl2dVZzX0JmdVBsQktYU242My1WRlFtX09yanVNMWJkRm54OTF1YmFxN2Z0amU0QXd4UVc1dTY0Szlj?oc=5",
+   "feed": "News - oil",
+   "nid": "N12"
+  },
+  {
+   "title": "Fortescue ends China talks, flags stockpile build as H1 sales trail shipments - Mining.com",
+   "summary": "",
+   "source": "Mining.com",
+   "date": "2026-12-24",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNaXFxNGt2VnJRU0s2dWs2Sk1lRW12WTFWSV9BYnRsX0JhLWhKdnZadFc0VjVEZ3dBdnU3QjdmOGo3Vlc0alcwU3YzaXpiYWVHVHBILS15cGNTNC1SM1EtX0tyTFQ0S1hOVndpOXFmb2s5bVFUMkdIX2N3ek1YcGhhUkkzeUdtR3F2S0lBZ2I4RzVSeDZPcVFkWElsUVdrOEV0WHVfM2NOSQ?oc=5",
+   "feed": "News - China and metals",
+   "nid": "N13"
+  },
+  {
+   "title": "Australian Stock Market Today: ASX Futures Rise On Cuba Strikes And Safe Haven Shift - Yahoo Finance",
+   "summary": "",
+   "source": "Yahoo Finance",
+   "date": "2026-12-28",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQTWEyd2VoWG5qWm43bWZRTVl2NGZxdWJaY0g4ZlhoQzFDaUVxc0IweHhfV0ZkbDFKZHEydXNpY2szVVM1RUl3VTJYY2xBRU1sa18ydy1QYWpXd1lkNmdUcjJRSkNET21SYUlFblRVcmlPbVJwQ0ViaUF0T3Azd0JFNG9ndGR1R1dDLWVHX1dHN2NqUXlGRE9fb21FTzVRaGs?oc=5",
+   "feed": "News - risk sentiment",
+   "nid": "N14"
+  },
+  {
+   "title": "Morning Call Sheet: Markets, interest rates and trade policy in 2027 - CNBC",
+   "summary": "",
+   "source": "CNBC",
+   "date": "2026-12-29",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQREFOcU0yUFhHd0N3VVo1X1ZObkhCclR2S3otLTlVN2xzbVZuanJxNE9aMWFFZkhfRVRJMzRYRkZLUUQ3Z09qZF8wdThLdHhaeEo2Q0h4R2RwVHB6bk1MYlhGMHNwWFpJdzh3dXJqSlR0QmJITlVoNVJTOTFtZ3JCODFfQTUxTXlQSkJ4bVZNNE5oMUJnQkdDSVphMjIwYzdiOTBBLUJHT3FoNHpUM2c?oc=5",
+   "feed": "News - trade and politics",
+   "nid": "N15"
+  },
+  {
+   "title": "GBP/USD, DAX Forecast: Two trades to watch - Forex.com",
+   "summary": "GBP/USD, DAX Forecast: Two trades to watch    Forex.com",
+   "source": "Forex.com",
+   "date": "2026-12-28",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNMWtXdm5LRUdWMEtkT2tzeUloa1dpZXpScnV6X3dwR0NOSk1qRGl2MXRCcUpKd0JmNW1hODdMU1hTM0RxakRJQlFoVEh6RnhuamktSndWa2NBcDY4dmdJNlhnazdxSG9xWTBfYTZxSUExb1hDdFZnRHNRZzBhQjJaOEs0SVdWdWdadkVRVHRVQXltNkMz?oc=5",
+   "feed": "News - currency markets",
+   "nid": "N16"
+  },
+  {
+   "title": "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
+   "summary": "",
+   "source": "ECB press",
+   "date": "2026-12-21",
+   "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
+   "feed": "ECB press",
+   "nid": "N17"
+  },
+  {
+   "title": "HIGHLIGHTS-Reuters interview with ECB policymaker Stournaras - Yahoo Finance",
+   "summary": "",
+   "source": "Yahoo Finance",
+   "date": "2026-12-24",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQSVNfS0xwTWdSTjJaOWM1bEVxaTRGQ3R0MG8taloxdGtWVzZsUHJvU0k2bkN0eWY4M1JGY2QzbHVRc2NNVU5ndktzR0x6QjU5cE1Wdk83d2hPVFh1cjZKZWxGMEVFMTlpM0VldnpzMFNLbjhXbEVEX1FkbW5VWVhhelNydUtwM1RhOGFIM2dQeFdMUW9BUXdDZEdwcW13OVpDdmVmM3ZONmtKUENKZFE?oc=5",
+   "feed": "News - ECB and euro",
+   "nid": "N18"
+  },
+  {
+   "title": "Gold price forecast 2027: Could gold rebound more than 25%? - Chase Bank",
+   "summary": "",
+   "source": "Chase Bank",
+   "date": "2026-12-29",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOdlZqMmNLQl9hUzJEN3c3U2FlV25WSElVaXlzQTQyN1VTRndiaGs2dk5BYVpadF80SDBReHd3WlVZVUl5UnBGQVE4S2sybTFmbnJjVTNwYks4YmRpMlhsRHlBOHpBVmNPcDN0TUNUaUdfSmxHTmlVU2FhWGhzY1o5U1lxV1YwWldJNnZ6YWVnTjRabUk4MVNHRlkxVGl3dw?oc=5",
+   "feed": "News - Fed and dollar",
+   "nid": "N19"
+  },
+  {
+   "title": "gbpusd braces for boe rate decision 2672452016 - Forex.com",
+   "summary": "gbpusd braces for boe rate decision 2672452016    Forex.com",
+   "source": "Forex.com",
+   "date": "2026-12-28",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZ29RNmZISThRNThyMmJjZ0NLTFNOTmpOZlZ5YXN5bHNDMXlZdFQzSEpwRVgyMDM5VndUQ2lKd0NaQ1dDdHpoaUhOdHFmNk9iSTVkUWdBWjNsZVFEXzFQWGVSY213WDRvbGt2S0lRM1RBUzE1VGZGQ0s3YWlfdDlDaGp3ODk3S1FIWDBwRXI0b2YxRzVaX0Q0eA?oc=5",
+   "feed": "News - Bank of England",
+   "nid": "N20"
+  },
+  {
+   "title": "Dollar climbs on chip curbs, Cuba strikes - Reuters",
+   "summary": "Dollar climbs on chip curbs, Cuba strikes    Reuters",
+   "source": "Reuters",
+   "date": "2026-12-28",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPa3FoMk1ZNWRtR3lsVUs4eXZ5YzhrTmFfc3poR3NvaEViWlh2R3RGdE9LTjk1cVI3aGhtYzFyd1pWTmZpeTF6QlUwN2d3dW5LU1poZ1VoT0QzMmpRVWR4Mnk0T3F0OTdWMEZWVk5WRlJuQ0hzdUlxWG5tWHhKdUo5SW01Wklzd1pYTlNLcU1VVVhBZkVqd2kwVEduSmRib1JFMTVMVDd2bw?oc=5",
+   "feed": "News - Bank of Japan",
+   "nid": "N21"
+  },
+  {
+   "title": "Swiss Franc Technical Outlook: USD/CHF Breakout Rally Confronts Major Resistance - www.stonex.com",
+   "summary": "",
+   "source": "www.stonex.com",
+   "date": "2026-12-30",
+   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQUnJySTBWeDNNeWQ3VF8xWThjNFFvQ3RzUXA1M0t0Y2RyTlozZ3BfQkk2VFM2dENaSEgzN2haR05pVEo2QWhWSUdabHZDRUE5TVRkaXNfaTNaS2VaMWxfVGNjdlBlcVd4NFFZTjROb09xM0QtaUE0Q2ItVDVPSEUzSmt0NDlaMjFxbE1oRU50VUNxZ2JnVDNENXZSSTZMdWZlQUpKdWVSZkgtcnFDODdqMVA5Z3hfYVZjTXN0bXBZc21",
+   "feed": "News - Swiss National Bank",
+   "nid": "N22"
+  },
+  {
+   "title": "Australian Dollar recovery stalls as doubts over further RBA rate hikes linger - FXStreet",
+   "summary": "",
+   "source": "FXStreet",
+   "date": "2026-12-30",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPVElBbkJFV3Q2Q0ROdW1CRGxFQ0VZcXg1MUE2Ri00RFBvSmJDa1RpU0NaTmRJVFVTS0V0NXhzYWo3OVhtS3NvRkVOX3h4cnJCQWhuemVuVkNYR251T1pYNkgxZXpGcXVYV1FsMl8yRHVQRkEzQmUwQl92Yk1sUlZWOFRaM3VQMzdESGJyZ1FxS1VLNWZOOHFLZ1ltWHFYaUtxMWJIWmJQbVJ5YVBuMmhKUXBsOUtuRDV6WnRaM3NB?oc",
+   "feed": "News - Australia",
+   "nid": "N23"
+  },
+  {
+   "title": "New Zealand Dollar slides on oil shock, Fed caution - FXStreet",
+   "summary": "New Zealand Dollar slides on oil shock, Fed caution    FXStreet",
+   "source": "FXStreet",
+   "date": "2026-12-29",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQUDV3dUJIMEVfZjhlaUtSdFZkWHl1VWxsZUVmcENEWkl2UnpWUVBSRHpDQUFMTWRxTzdvMFBhenFXRUdwZWhHWWdKS1dTTkFGcTFiUUVNYmJTMEFYYkx0dXY1eEpJbHE2TGRTM2lkbzg1cm1zcWxJVjlGX3pOcWFrSXhmVUNhckFBejNjRDNFR2tCS1p0cl8wLQ?oc=5",
+   "feed": "News - New Zealand",
+   "nid": "N24"
+  },
+  {
+   "title": "USD/CAD Forecast: Canadian Dollar Loses Ground Following Inflation Data - Forex.com",
+   "summary": "",
+   "source": "Forex.com",
+   "date": "2026-12-30",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNR3RIMV9BWlZBZ3ktTlhpT0NHbFg2Skx0OFdtVG1RUnBMVXFDT3ZkWlljR0R2RmxMRWljUklnU0MzUVZmckt6dVJwWG93VmpSUHZ5N041YXF4dlFuR2lGWGJxbThVRzBiMGV2UTZwOVh1S3VOdW1kZHpRNWMwR1RKZlhDeHBhT0NpRTRDaWZKeW1iaFhLbzV6NjRSTnl2am1kMGlmd3E5SnY0QzIzVkJfdzk5TnlmZEVX?oc=5",
+   "feed": "News - Canada",
+   "nid": "N25"
+  },
+  {
+   "title": "Peso gains in Christmas week as inflation jumps to 4.68% - Mexico News Daily",
+   "summary": "Peso gains in Christmas week as inflation jumps to 4.68%    Mexico News Daily",
+   "source": "Mexico News Daily",
+   "date": "2026-12-28",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZ3QyRWlEZC1yeFdzUklNR0dSVXF6S0dRSm5XNlBZbHBZTnR0QjF0dExlbmhxcWN2NGhmcUdCcUtkRHpyeU92WjlkWFpJLV9sb2g5R2JEeHVEVHpSV2NlUzRZSUJJMkVWQjVTY1ZHOGdJelp5Q3lwSlNYZW5PWmk5TmZfUEI3TUFkUUJtRUdibTBGMjFUZk14MQ?oc=5",
+   "feed": "News - Mexico",
+   "nid": "N26"
+  },
+  {
+   "title": "Battle for Mideast Oil Market Share Has Already Begun: Bousso - EnergyNow.com",
+   "summary": "",
+   "source": "EnergyNow.com",
+   "date": "2026-12-28",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNYzNlbW5PS2dkSmRGejhodlNsSU0ydk5jRmdWTkVtXzN3RWF1emdEcXVjdXFIRTExdVpnYi1YbWhGQTdCTzhnLVRBU0RXSm5WMkkyWEFoZ2U3U3NKeTFEei1zVlpoY05oWmV4NW16WkYtR0tJYkltYU5hWV9NV1lNWG96bEtDbHZUSkxVbERtcDg1anlCNHc?oc=5",
+   "feed": "News - oil",
+   "nid": "N27"
+  },
+  {
+   "title": "These 3 Mining Stocks Pay Dividends and One Is Selling Copper for Nearly 40% More Than a Year Ago - 24/7 Wall St.",
+   "summary": "",
+   "source": "24/7 Wall St.",
+   "date": "2026-12-29",
+   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQS0dKX0h4eDFSYk82aXZMd0lnOWF2VEN1WW9yVVEwUERNYmRsNk5BaDdpS0xkcXYzdnZQcjdmN0dIVEFBRHlqYVR1NGRRc0JtWGNOVXcyenVJcGhnOVZ6X1hQMGlVc3N1ZWpUZ1RCZGE3RjJncmt0ZU9oOGhWMWxiVU9sMm1Zei1hWGFwRkxqWlJHd1BRQ2M1b09XLUZQNEZnN01uOE5wckxYcnZXLTFWRFl4NWlSYnkxeW11VWhCSVp",
+   "feed": "News - China and metals",
+   "nid": "N28"
+  },
+  {
+   "title": "audjpy risk appetite is fading fast 2252102015 - Forex.com",
+   "summary": "audjpy risk appetite is fading fast 2252102015    Forex.com",
+   "source": "Forex.com",
+   "date": "2026-12-26",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQOHFfcmJzUHNCUVZJazNBSWUzcktiTnprT2dzRG1TcUoxazVpVERYRGJwZElWZUNrWlpEdVViOVQtMjJOaC1tb0E3bDhLRWdzQXBGYXdNZkpvaXZLbmN0QVFUaDZmc3BVTVNPMzRnbUhJU3hjLUI4aEloWWpNeEllMFFncVk1UkJSUHRyVldIcUlWbzd0?oc=5",
+   "feed": "News - risk sentiment",
+   "nid": "N29"
+  },
+  {
+   "title": "It’s Time for Lawmakers to Reclaim Their Power Over Tariffs - Bloomberg",
+   "summary": "",
+   "source": "Bloomberg",
+   "date": "2026-12-28",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNN1Fua0VmRHVLQXlHX09rNDJaZG5uOGtqSi1FU0ZjTHU5RHRxN0JwQ0x4dk1NWXRYa2xxWGJxSVhoczBvbC00MU1md3hMZHQ1dGZNMktiUDB2MjN0TlNVNkJKTzhkLWpYSGhfMm5WVjVkN1JEWFMzeG5DOFNyMUZDamI4VXVzRDh2NGU3RXdoMVJnVlF6WVZaRDVuem9UUWd2ZGJHa3YwMnJRcXBjSjVKZ1NDRVlLUGNFOGdiLW1UMU9",
+   "feed": "News - trade and politics",
+   "nid": "N30"
+  },
+  {
+   "title": "Forex Market — Live Currency Charts, News, Ideas - TradingView",
+   "summary": "Forex Market — Live Currency Charts, News, Ideas    TradingView",
+   "source": "TradingView",
+   "date": "2026-12-28",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9oVFMtTUJ6TUhoLXh4RjdnMHpwUFVJYWhDY2ZEZWRBRWtjZGRyb0o2bU1wbHJCZGRfV1gzS0dBb0xNZkhGaGpsYUJxRS1ra1Q2ZW9JcTRVczFwczQ?oc=5",
+   "feed": "News - currency markets",
+   "nid": "N31"
+  },
+  {
+   "title": "Eurosystem position paper outlines concrete proposals related to upcoming reform of EU prudential framework",
+   "summary": "",
+   "source": "ECB press",
+   "date": "2026-12-21",
+   "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
+   "feed": "ECB press",
+   "nid": "N32"
+  },
+  {
+   "title": "Three ECB hikes later: Where in Europe do mortgages cost the most now? - Euronews.com",
+   "summary": "",
+   "source": "Euronews.com",
+   "date": "2026-12-29",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQdTBVNmFma0JVckZGVXRXRWVHejlMYU9oTXF4bG12cG1NWFl6U3djbUUwTWU4MEpXYWRWcksxTnJGZ3FjZkVEdGU2cnJUVWZWOVZldXozYTBqakpsT1dhNlhzbGhXRjRGS3k5QUN5R19NdzRpRG5TekNSTXFqM2trdUxvYS1CYl9PSWVGV1ZWWGFNQnAwSGRuNkt2YndIcGVZaXluNnFZMA?oc=5",
+   "feed": "News - ECB and euro",
+   "nid": "N33"
+  },
+  {
+   "title": "Dollar heads for best year since 2022 on Fed rate outlook, yuan gains - Yahoo Finance",
+   "summary": "",
+   "source": "Yahoo Finance",
+   "date": "2026-12-24",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPQlY0Sm53T2N6aDJnMzBFU0Z4aDlCSEJLVllweDRrNGdDVVFCdnlGNUM4ZTBHV3BIYlRKcE5WNE9CeEZRVWlzSG5HMXU1UnJZSW5pU2llUEt4emYydFZHUkh2bVB6MmpHNWQ2TldaX3A3c2MxWFNxQlNOZk9SM1lESW5LY2lEcnBpdm5mYTJTVjByZ1RISGE5bEFYcVk?oc=5",
+   "feed": "News - Fed and dollar",
+   "nid": "N34"
+  },
+  {
+   "title": "British Pound climbs above 1.2800 but Fed rate hike bets limit upside - FXStreet",
+   "summary": "",
+   "source": "FXStreet",
+   "date": "2026-12-24",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPNE91WGRBTTY5ZDl1b3docDBwbm03UDcxZTk1QUQxRXZYeHRpZlJCR2RsUWc5ZjJ3aHp5X0lQVmpEUktqdDBrQW1Ydnlya2lyNkhNNGNZYnRWUGpycFd3b2UtbjNUa1VtU1UwQjNKbWtMWWl1Y3JQSy1lRkx5M05objRhbXhzNi1FN1Vqek15UkZJa2FqYTJ6cFN3cVk3Qkx3ZXA3U2ltQXh0MFdYbkRrTQ?oc=5",
+   "feed": "News - Bank of England",
+   "nid": "N35"
+  },
+  {
+   "title": "Yen nears 163 per dollar as markets weigh intervention risk - Nation Thailand",
+   "summary": "",
+   "source": "Nation Thailand",
+   "date": "2026-12-28",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5FNVpnYTMxTlNMcHJrM3lhaGUzc1VzVEZUR29WMU44dHNDV0dhaFoxRWZfZzBVUl9RbnUxTFFBeVFKbkZvSXlnNkhmTHR5Z2lYN2R0MW00bDY3WXZpNDZmT2FHRHk0RmM?oc=5",
+   "feed": "News - Bank of Japan",
+   "nid": "N36"
+  },
+  {
+   "title": "Swiss National Bank Explores Unforgeable Quantum Currency - ForkLog",
+   "summary": "Swiss National Bank Explores Unforgeable Quantum Currency    ForkLog",
+   "source": "ForkLog",
+   "date": "2026-12-29",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPM2NzTllZRExfRU1PMVpIcU9wclctVktYRU5QT0I3dG1GcFowZmhnQ2JpZ1lOVkpOaTlPN0JELTRLZXJaZzRIcnJPaV80S01jRnV2RXhPUjVSeldYT3l2YU4zanl1RjhhNmM2Q2N6ekt6ZE8zUUpCaWpxOEdUQzJLMlhUd3J0NDdO?oc=5",
+   "feed": "News - Swiss National Bank",
+   "nid": "N37"
+  },
+  {
+   "title": "AUD/USD 2027 Outlook: RBA Cuts First, Fed Doubts Later - Forex.com",
+   "summary": "AUD/USD 2027 Outlook: RBA Cuts First, Fed Doubts Later    Forex.com",
+   "source": "Forex.com",
+   "date": "2026-12-26",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQNnpYZVE2RUNpT1BxeUoyT3I3YTdXUkRpZXRGSGNXcUVsWC1yYThCV19DVW5CSkhXX25UQVZiUG9OX1JDNldBcXlDNlhWb1llN09HNnRpdzFjdDF4TjRpcl9RdGZlOXU0SFhNVHdWbi11TFFfZk5yMWNPZVNsYlU4TlQ1SzBITzZ4NzdXR1VCbGw5VlV0WnJ1Z3pHSk8tSXQ3?oc=5",
+   "feed": "News - Australia",
+   "nid": "N38"
+  },
+  {
+   "title": "RBNZ Hike Triggers New Zealand Dollar Short Squeeze - Forex.com",
+   "summary": "RBNZ Hike Triggers New Zealand Dollar Short Squeeze    Forex.com",
+   "source": "Forex.com",
+   "date": "2026-12-29",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOdUpVQU44WVF4TllUSDNOT0NySGRiVWpnaHpQSXF0UC1ZSFRMYXhoakliSzB6YUlmNTJESFZtdTV2dTNjUjRsV24xLWNwcjlnQTE0Y3FuUXlMZGJHZFpaOE15XzluM0NsNDRURFVUQnhlTWY4YkdhazhNeTlpYV9KUTItcFd3RVgxOVY5dG56VnNlMzdQanpVbkVjbGVMb3c?oc=5",
+   "feed": "News - New Zealand",
+   "nid": "N39"
+  },
+  {
+   "title": "Canadians rushed to take out so much cash after cyber warnings that some ATMs and branches ran out - Fortune",
+   "summary": "",
+   "source": "Fortune",
+   "date": "2026-12-26",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPY01BTmg3aUdwVmNwclFWRnFQUjVSN1R6Rlc0ZXBUeTFnMTFxYkZYTTU0bkhlLXZuNTNaai1KSldlVXZsQlZpcVZKSDFDYndFZ0F4WlVzSGwyOVBIMHhCd2pwUGk1RDY1SGtkTjZjWHN4bTlpeTNTZTJmNjk1azQyVGJ6SmJCclFZdFJLVlVHV2RaMWNPalVObG15WXdJQQ?oc=5",
+   "feed": "News - Canada",
+   "nid": "N40"
+  },
+  {
+   "title": "Mexican Peso Loses Ground on Christmas Eve; Dollar Trades Near 20 Pesos - BigGo Finance",
+   "summary": "",
+   "source": "BigGo Finance",
+   "date": "2026-12-24",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBQbFNhb0Q2ZUJzbGZMN0NZLWRmeTl0eFhJLUpxbkZRaFZCcGtGRUtPYVJoWkRoMHZvbVVlb1RvanVBVXdTaWtqbHppOFhwdjNsV25JYkhMNG5BTWVTdXZPaDZwVW1FWDUzdXo2RjUydWQ4Zk0zSFE?oc=5",
+   "feed": "News - Mexico",
+   "nid": "N41"
+  },
+  {
+   "title": "Crude Oil Prices Decline on Dollar Strength and Ample Supplies - TradingView",
+   "summary": "",
+   "source": "TradingView",
+   "date": "2026-12-29",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNTWpBamlvdDVLVHkzY0pQN0RnNllKVjd0U3lKZV9KYzlsdkt4a2dGeXFSQTgydkRvZXlaQ1lmWDN3RHlMcG9KaWtkdVdkbmExUmJSQzZ3SWt2MkROVnhSem1kN3VvS1VsNF96bEZ5LTR0THk0ckwwQmpyOTdkaGNBdzdjdHg0VHRaYzJ4TnJjQ0JVdFRwVDhqNkVSM2xINlh2V0Nrd1ZpTXVQWHJGbkVTcERFX0ttRHQ1TjlMRHhn?oc",
+   "feed": "News - oil",
+   "nid": "N42"
+  },
+  {
+   "title": "Ranked: Cuba Has the World’s Fifth-Largest Cobalt Reserves - Elements by Visual Capitalist",
+   "summary": "Ranked: Cuba Has the World’s Fifth-Largest Cobalt Reserves    Elements by Visual Capitalist",
+   "source": "Elements by Visual Capitalist",
+   "date": "2026-12-30",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOaV9QZnNNVDVyZEZfelhjRHQ4VG9LdGhWT1M4bVNQY0oyYWNjY0VkZGg4SXBsSlF1YzExeXkyTklGZUZocVBwUXVRMG4wbWdjOXk5ckh2MTBYR2pFU29JMHZteUdRZk9rUzhNOEpndk04UU15VDA3NzNJNDBrbktIc2duMFJVWHI3SFZmdUVzMm9CS0F5bjVEZFpwcw?oc=5",
+   "feed": "News - China and metals",
+   "nid": "N43"
+  },
+  {
+   "title": "Dollar Extends Gain as US Strike on Cuba Triggers Haven Demand - Bloomberg",
+   "summary": "",
+   "source": "Bloomberg",
+   "date": "2026-12-28",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOQ0pOVmFya2ZjWW14VlN1VUNrZWR0alRGcmZLNWR5SXN6bkJyNEZ1SmVwM002cFpYX1h5akw4S0drSzVlRU93U2NCMnk4SlpHRFpZZGVFZUttWkdqbWtERzE1bGxsSzNXV0U3Mm9SWXpaQWhkOGNLX19qSnJpLXBjN2t3R1c3Z01icGVJbFdNdENEcm0zYW0zdFVnbjFKd2dsSlVxRVY3bW5SSkJGamU4a1lubw?oc=5",
+   "feed": "News - risk sentiment",
+   "nid": "N44"
+  },
+  {
+   "title": "U.S. Soybean Market Share Loss Started Long Before the Trade War - www.stonex.com",
+   "summary": "",
+   "source": "www.stonex.com",
+   "date": "2026-12-29",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQMmQ2Q0tRY2ttMXBXc2F3aU94bmpJTWFvSjlUd3ZxaFR3cG5oUDBadzNJbFhobl9xVFJ6c1c2TlhieWg3OG8wVXJ6TlZTQUFJUHRWVmNQNDhoa0NHX3lLY21wLXJzbDA3VThXcFZ0RmtpNEFNY0xocUwtN2U3bVY3V1J5THNWcEctb3ZheVZzRDZlYmJXQjMzUmhPd2hyQVd6dDNKaw?oc=5",
+   "feed": "News - trade and politics",
+   "nid": "N45"
+  },
+  {
+   "title": "Q1 2027 Forex Outlook: US Dollar Resilience, but for How Long? - Investing.com",
+   "summary": "",
+   "source": "Investing.com",
+   "date": "2026-12-25",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPbXhyVzZKQ2ZkQWhGZ1RvUnZUSUpfd2hySnBZR0ZIMjhjdjRTMENOU2lTUDZZd3J0RTg4OEVKX3VnREV4a045anpnZW1MMm5YTV9qalVRcTN1SWxFeXY3X2JZODVPcUx5WV9aNFNSVFpLR3RqMDBDcTdpdENiRUthTmJ3ZWtCeGhmSGZWWWY4OUMzMnhBNjhHa3FQMU1jYUgwWHYxMk5Wcw?oc=5",
+   "feed": "News - currency markets",
+   "nid": "N46"
+  },
+  {
+   "title": "Philip R. Lane: The December 2026 monetary policy decision",
+   "summary": "",
+   "source": "ECB press",
+   "date": "2026-12-21",
+   "link": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf",
+   "feed": "ECB press",
+   "nid": "N47"
+  },
+  {
+   "title": "EUR/USD forecast: ECB set to keep door open to further hikes in 2027 - Forex.com",
+   "summary": "",
+   "source": "Forex.com",
+   "date": "2026-12-30",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQZHFmWVhIU2ZvTnRDMnh3eFpKWnpiUHhGNXdYdGM3eEIzRGRZQ2dERDFqcHZkcHBIXzZ4TC00MHF5T21ydFd4NkszZWhFd3RaTlFiSmFWRHo4Y1VKWEExdm90STFlWTBhRldGVUYxd2ZJRWZNbEdTTUxsQ3JSMC1UTURaZVB2WnQydEVoUTlJOFdLSW90aDN3SHdmMmRtRjVaUHVmb094N2FpcFR1Rzl5aS1TQV8?oc=5",
+   "feed": "News - ECB and euro",
+   "nid": "N48"
+  },
+  {
+   "title": "AUD/USD Outlook: Bears Face a Potential Fed Curveball - Forex.com",
+   "summary": "AUD/USD Outlook: Bears Face a Potential Fed Curveball    Forex.com",
+   "source": "Forex.com",
+   "date": "2026-12-29",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxORXQtaHkwYWZjUnBMc2FrUGpQRVJBcXhxNTcwWlVNNVFpYmRtSzF3UjRkRFlsSnltQWRpNWZnVGJhaUt1aG1BaFFpUDRyZG15aUo0aERVSDFDRHNyS3JNeW9EVzdNMTBFRkVmWno0UDhTNTlxU1E5NFpadGJtTnNHazY3QkZ6ZFBmLTZoaS1Tb1dXWk1NaHFadUlJOVBVREJ5?oc=5",
+   "feed": "News - Fed and dollar",
+   "nid": "N49"
+  },
+  {
+   "title": "Sterling Rises as Cuba Strike Fears Ease, Dollar Retreats - Global Banking & Finance Review",
+   "summary": "Sterling Rises as Cuba Strike Fears Ease, Dollar Retreats    Global Banking & Finance Review",
+   "source": "Global Banking & Finance Review",
+   "date": "2026-12-29",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNdWk0eUVXWVlNaDNWYVVWY1ljbUZoN0FhZEREbG85RXRGd0QxWEhtVHJKS01uTGlhZWdYbWNUdkY2cU1KdzhSOXlMLV9Dcnc0Z2l4amVGNlJ4WFJYNUI3aVBYM29Jb3ljTjYyUmlta0RXeUx6RGRucjN4ZzhDRWZRWldIRm80Nm1yZC1TQUZPSk1uWVZYN3Rn?oc=5",
+   "feed": "News - Bank of England",
+   "nid": "N50"
+  },
+  {
+   "title": "Japanese Yen bulls seem hesitant as BoJ uncertainty counters intervention risk - FXStreet",
+   "summary": "",
+   "source": "FXStreet",
+   "date": "2026-12-29",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOQjF0LTVrOEJNLXM5Vk0xRC1KRjY5SXltMk9Pd2NhcmRITU9jVE9vTTFhaWMtWC1rRkNUM2pOMDVEa0Y5MGE5Q0lZRmZPRUpRMndYdmdPNTBuOW82X0NIWXJ1QmhCcnNGLUYzV1lhakd2enh4cVlVb3BzbXRZRGRfVTB0S2o4ZGQ1eUpBSE5mbDBhUTJqYzlkcDlnUFJ5RU5uVHQ0eFNwREtyVElJOFhMZFZtLWpOdkVQblRXeFNn?oc",
+   "feed": "News - Bank of Japan",
+   "nid": "N51"
+  },
+  {
+   "title": "Swiss Franc struggles amid interest rate differential - FXStreet",
+   "summary": "Swiss Franc struggles amid interest rate differential    FXStreet",
+   "source": "FXStreet",
+   "date": "2026-12-29",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPTXMtUGJPRlZRbnZnUUhYSFhfZWw3RXY2MG5IaC1zbnRlem9jblk3SVNsanpNZFo0VTVsU01FcGJReDc1N2w2T01KTV9rV0hIQ3FYbHlGbHhyVUlyTURXVmRuNWpwWmN6R1R0emdUU0VueTVUN1ZDcWVWbzFVZl9JcERWOVQzMkJPOWlQYVVVb2FBeVZHbzM5NVhKckg?oc=5",
+   "feed": "News - Swiss National Bank",
+   "nid": "N52"
+  },
+  {
+   "title": "Dollar to rebound even as RBA breaks with its global peers - AFR",
+   "summary": "Dollar to rebound even as RBA breaks with its global peers    AFR",
+   "source": "AFR",
+   "date": "2026-12-30",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNdGVwR3lLWWFYRGxTeWFnbE9OTzRVMjJuTVBMNG5aT0pUYlNkT2h2TjRZUmoyQTNrTDlVdGd2bjFoandaOVJ0YWRQTHBmUjdHbkNzMjZYNnc2M3M4dGZ2NXBUdWRHOVAwcEdPSlM1cnJjaU9PTlJiUnRWb1Z4UGJGT2FhcW1LMzd5a0k4MWpxdVFUREl1Xy0xbXJlVEk0ZzhfNmxJNlVBdVlpWU5EQVVfdHNYQ0t0Zw?oc=5",
+   "feed": "News - Australia",
+   "nid": "N53"
+  },
+  {
+   "title": "New Zealand Dollar to 'Sweeten' in Early 2027, says HSBC - Pound Sterling Live",
+   "summary": "New Zealand Dollar to 'Sweeten' in Early 2027, says HSBC    Pound Sterling Live",
+   "source": "Pound Sterling Live",
+   "date": "2026-12-30",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQQTlEcVlVWDFubVlNTmY1ZlI5SjFjbzBTdmZRRkVoUWsxN2FGSTU1RTBtRFBjOGhhdEtOWW94N3BLVHl3anVrSnB5dnUydjQ4eGtUTkd2aGZDQjhUWEZPeHNLSDFBX2w1N2YxUHdiUHZnUmM1eDM1SVlHTFhGVW4wNkdLd3dLSHhBRXFKNVR5RW9lU01vN2tlZ1RncFhrdw?oc=5",
+   "feed": "News - New Zealand",
+   "nid": "N54"
+  },
+  {
+   "title": "Canadians Are Holding More Cash Than Any December Since Y2K After Cyber Attack Warnings - Bloomberg",
+   "summary": "",
+   "source": "Bloomberg",
+   "date": "2026-12-30",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQeTdXSTU1N0pRM1NWbVZJQ2JvTTRFX0Y4QXJqVjdJLW4tS0xoOHpKVXJfM0JJS3Y3VFo1SWJoRDVOU3ZTdFZpaFd6UVlZbE1wcFQyYkRfTDF5TTRCcmh6RV9fbEN6VWcwYnRQbjhKSDFrZGFGNVhjRVBvMy02dDR4czdXUDM3MmZ1c0I4NWlMMFRHM0VuT0hMcHBta0NmVXdMTUl6S0JLN295OHlEV29j?oc=5",
+   "feed": "News - Canada",
+   "nid": "N55"
+  },
+  {
+   "title": "Mexican Peso Trades at 19.85 Per Dollar on Christmas - Peradaban.id",
+   "summary": "Mexican Peso Trades at 19.85 Per Dollar on Christmas    Peradaban.id",
+   "source": "Peradaban.id",
+   "date": "2026-12-26",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1LUWIwVERMMjJ4azB4ODUyTGVRYWt2UTJLZnZaakJhSUt2V0RqYzZuNldieDc2NDZYVUJ3QlJYNTRDOGcwWGE0aGM0OGV2WDd3R3lBOUY1N3J5d1JqNUhqeVVsS3N1Z3lEYzd5blhSSjhYNWM?oc=5",
+   "feed": "News - Mexico",
+   "nid": "N56"
+  },
+  {
+   "title": "Oil Price Forecast: Brent Gains 48% in 2026, but Could Fall to $77 Next Year - CryptoRank",
+   "summary": "",
+   "source": "CryptoRank",
+   "date": "2026-12-25",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxONHMxdzYzT3B0ekJrRnlnSnYyQ2VjSC0yTEpXd3EzYVZUWk80c0JUZS1SQmxqb1JLMXQ2b1FyeDhKcEFfVDN5a0FRRnZwQUp5SjBzaEd2N09DVng4cnYtc2hlNHZod0FKRWNubzUwZ0l3WnIwZ1B0NHppX3JORGttVnBKYXhib2tzbV94Y2pYMnRjbkE4c1dGdy16anNOZzZLSTB1ckxvdmgwZ1hRRW8w?oc=5",
+   "feed": "News - oil",
+   "nid": "N57"
+  },
+  {
+   "title": "Morgan Stanley Sticks With Bullish Gold Call, Sees $4,000 as Strong Floor - BigGo Finance",
+   "summary": "",
+   "source": "BigGo Finance",
+   "date": "2026-12-25",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5oc0V3d1FzLWZkNndadzhySjNxTkNsOTRzWjNZOWJHVE5YMXFlbURIUVdnaVlNRV9YTEtETVRkNEZKNXB2ZmZvNlZxdU5LRGo4aVdESjVnOWs5TmJJeFk1dUtKeXlPa1ByaXpxeTI1ZENERGN5blE?oc=5",
+   "feed": "News - China and metals",
+   "nid": "N58"
+  },
+  {
+   "title": "The S&P 500 Death Crossed as Wall Street's AI Hangover Deepens - The Dark Side Of The Boom",
+   "summary": "",
+   "source": "The Dark Side Of The Boom",
+   "date": "2026-12-29",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQOVE5cVZVQzRfSVdhdmlSTm5fQTdIZDVHUEZwSzJTeFFSR2RKMmRPNXB2eURud3ZRdnZmQnpfQ3NMWUlJWmpGOU1FTDBNRC02cU5ER0JKQi1OcERhWEVGbDdBQUlxOV9TdjUxdkFlNnF2RXAtcmIzZVdxRi1PU1ZyQ2RB?oc=5",
+   "feed": "News - risk sentiment",
+   "nid": "N59"
+  },
+  {
+   "title": "Will China Hit US With New Tariffs After Trade Probe Verdict? - Yahoo Finance",
+   "summary": "",
+   "source": "Yahoo Finance",
+   "date": "2026-12-27",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOQVJlUHhyS3pSZnVLaThqck1IT0ZnQ21DNl9QNkRIb2Nic3ZZRlA0WGFxSHgyWGl2QlNRbUZCalNCZDl2aGVsQmFHQzhYUTRrNllJcnFkR1ZNbGRJb1dGM055dVgwaGk3UGgzNXYxR2dPZk1zMHNSNUZySVhyQkpzdEdocGtLT0Q0THQwLUp2LVJsdllnTnc?oc=5",
+   "feed": "News - trade and politics",
+   "nid": "N60"
+  },
+  {
+   "title": "AUD/USD Outlook: Two Fed Hikes the Pass Mark to Deter Dollar Downside - Forex.com",
+   "summary": "",
+   "source": "Forex.com",
+   "date": "2026-12-28",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPN29Rb3V4cDgxY0ZYZXNkdDdUZkVXaVNaNWJteFJUd3pwcDUxajVTMUJvQ2RicDFtLURtc2tVX3BUcmw2a2hyOTdmSzc1enJfMTI2TUVKZzJzY2QwN0hRZ2dlRnl4ajZJTkVlSHBfejhiMGticzdGV0xvTENlTkVzODZxaFZNRU10eFh3RjNhVnNncWRCREw1Y0NibXMzWE5QMWhVczVJMjctQll4SlBiaDhR?oc=5",
+   "feed": "News - currency markets",
+   "nid": "N61"
+  }
+ ],
+ "data": [
+  {
+   "what": "Policy rate ECB (EUR, %)",
+   "value": 2.5,
+   "value_3m_ago": 2.5,
+   "value_1y_ago": 2.0,
+   "last_change": "2026-09-16",
+   "money_market_priced_change_pts": 0.26,
+   "vs_euro_week_pct": null,
+   "vs_euro_12m_pct": null,
+   "did": "D01"
+  },
+  {
+   "what": "Policy rate Federal Reserve (USD, %)",
+   "value": 4.125,
+   "value_3m_ago": 3.875,
+   "value_1y_ago": 3.625,
+   "last_change": "2026-12-10",
+   "money_market_priced_change_pts": 0.28,
+   "vs_euro_week_pct": 0.76,
+   "vs_euro_12m_pct": 10.95,
+   "did": "D02"
+  },
+  {
+   "what": "Policy rate Bank of England (GBP, %)",
+   "value": 4.0,
+   "value_3m_ago": 3.75,
+   "value_1y_ago": 3.75,
+   "last_change": "2026-11-05",
+   "money_market_priced_change_pts": null,
+   "vs_euro_week_pct": 0.27,
+   "vs_euro_12m_pct": 4.4,
+   "did": "D03"
+  },
+  {
+   "what": "Policy rate Bank of Japan (JPY, %)",
+   "value": 1.5,
+   "value_3m_ago": 1.25,
+   "value_1y_ago": 0.75,
+   "last_change": "2026-12-21",
+   "money_market_priced_change_pts": 0.28,
+   "vs_euro_week_pct": 0.29,
+   "vs_euro_12m_pct": 6.53,
+   "did": "D04"
+  },
+  {
+   "what": "Policy rate Swiss National Bank (CHF, %)",
+   "value": 0.0,
+   "value_3m_ago": 0.0,
+   "value_1y_ago": 0.0,
+   "last_change": "2025-06-20",
+   "money_market_priced_change_pts": -0.0,
+   "vs_euro_week_pct": 0.42,
+   "vs_euro_12m_pct": 0.9,
+   "did": "D05"
+  },
+  {
+   "what": "Policy rate Reserve Bank of Australia (AUD, %)",
+   "value": 4.85,
+   "value_3m_ago": 4.6,
+   "value_1y_ago": 3.6,
+   "last_change": "2026-11-04",
+   "money_market_priced_change_pts": 0.01,
+   "vs_euro_week_pct": 0.41,
+   "vs_euro_12m_pct": 7.17,
+   "did": "D06"
+  },
+  {
+   "what": "Policy rate Bank of Canada (CAD, %)",
+   "value": 2.75,
+   "value_3m_ago": 2.25,
+   "value_1y_ago": 2.25,
+   "last_change": "2026-12-10",
+   "money_market_priced_change_pts": 0.19,
+   "vs_euro_week_pct": 0.35,
+   "vs_euro_12m_pct": 5.23,
+   "did": "D07"
+  },
+  {
+   "what": "Policy rate Reserve Bank of New Zealand (NZD, %)",
+   "value": 3.0,
+   "value_3m_ago": 2.75,
+   "value_1y_ago": 2.25,
+   "last_change": "2026-12-10",
+   "money_market_priced_change_pts": 0.22,
+   "vs_euro_week_pct": 0.31,
+   "vs_euro_12m_pct": 2.37,
+   "did": "D08"
+  },
+  {
+   "what": "Policy rate Riksbank (SEK, %)",
+   "value": 2.0,
+   "value_3m_ago": 1.75,
+   "value_1y_ago": 1.75,
+   "last_change": "2026-11-11",
+   "money_market_priced_change_pts": -0.01,
+   "vs_euro_week_pct": -0.08,
+   "vs_euro_12m_pct": -3.69,
+   "did": "D09"
+  },
+  {
+   "what": "Policy rate Norges Bank (NOK, %)",
+   "value": 4.5,
+   "value_3m_ago": 4.5,
+   "value_1y_ago": 4.0,
+   "last_change": "2026-09-25",
+   "money_market_priced_change_pts": -0.01,
+   "vs_euro_week_pct": 0.02,
+   "vs_euro_12m_pct": 11.33,
+   "did": "D10"
+  },
+  {
+   "what": "Policy rate Banco de México (MXN, %)",
+   "value": 6.25,
+   "value_3m_ago": 6.5,
+   "value_1y_ago": 7.0,
+   "last_change": "2026-11-06",
+   "money_market_priced_change_pts": -0.0,
+   "vs_euro_week_pct": 1.35,
+   "vs_euro_12m_pct": 0.01,
+   "did": "D11"
+  },
+  {
+   "what": "VIX (expected US equity volatility; high = stress)",
+   "latest": 16.82,
+   "1m_ago": 21.96,
+   "3m_ago": 16.34,
+   "12m_ago": 14.33,
+   "median_12m": 17.48,
+   "did": "D12"
+  },
+  {
+   "what": "S&P 500 (USD)",
+   "latest": 7331.44,
+   "change_1m_pct": -0.2,
+   "change_3m_pct": -4.2,
+   "change_12m_pct": 6.3,
+   "vs_200d_avg_pct": -1.0,
+   "did": "D13"
+  },
+  {
+   "what": "US 10-year Treasury yield (%)",
+   "latest": 5.056,
+   "1m_ago": 4.92,
+   "3m_ago": 5.29,
+   "12m_ago": 4.13,
+   "median_12m": 4.56,
+   "did": "D14"
+  },
+  {
+   "what": "Brent crude oil (USD)",
+   "latest": 85.44,
+   "change_1m_pct": -10.7,
+   "change_3m_pct": -16.5,
+   "change_12m_pct": 38.0,
+   "vs_200d_avg_pct": -11.1,
+   "did": "D15"
+  },
+  {
+   "what": "Copper (USD)",
+   "latest": 5.51,
+   "change_1m_pct": 0.9,
+   "change_3m_pct": -15.0,
+   "change_12m_pct": -3.8,
+   "vs_200d_avg_pct": -10.7,
+   "did": "D16"
+  },
+  {
+   "what": "Gold (USD)",
+   "latest": 3537.0,
+   "change_1m_pct": -3.5,
+   "change_3m_pct": -15.8,
+   "change_12m_pct": -19.4,
+   "vs_200d_avg_pct": -16.9,
+   "did": "D17"
+  },
+  {
+   "what": "Iron ore (USD)",
+   "latest": 88.5,
+   "change_1m_pct": -2.4,
+   "change_3m_pct": -3.9,
+   "change_12m_pct": -17.4,
+   "vs_200d_avg_pct": -10.2,
+   "did": "D18"
+  },
+  {
+   "what": "Class III milk futures (USD), a rough gauge for New Zealand dairy",
+   "latest": 15.93,
+   "change_1m_pct": -10.6,
+   "change_3m_pct": 5.3,
+   "change_12m_pct": 0.3,
+   "vs_200d_avg_pct": -3.0,
+   "did": "D19"
+  }
+ ],
+ "instruments": [
+  {
+   "id": "USD",
+   "name": "US dollar",
+   "central_bank": "Federal Reserve",
+   "ref": "EUR",
+   "held": true,
+   "rank": 1,
+   "policy_rate_pct": 4.125,
+   "carry_vs_euro_pts": 1.62,
+   "priced_change_pts": 0.28,
+   "return_3m_pct": 6.99,
+   "return_12m_pct": 12.11,
+   "vs_200d_pct": 7.97
+  },
+  {
+   "id": "NOK",
+   "name": "Norwegian krone",
+   "central_bank": "Norges Bank",
+   "ref": "EUR",
+   "held": true,
+   "rank": 2,
+   "policy_rate_pct": 4.5,
+   "carry_vs_euro_pts": 2.0,
+   "priced_change_pts": -0.01,
+   "return_3m_pct": 2.88,
+   "return_12m_pct": 12.62,
+   "vs_200d_pct": 2.93
+  },
+  {
+   "id": "AUD",
+   "name": "Australian dollar",
+   "central_bank": "Reserve Bank of Australia",
+   "ref": "EUR",
+   "held": false,
+   "rank": 3,
+   "policy_rate_pct": 4.85,
+   "carry_vs_euro_pts": 2.35,
+   "priced_change_pts": 0.01,
+   "return_3m_pct": -0.15,
+   "return_12m_pct": 8.63,
+   "vs_200d_pct": 0.58
+  },
+  {
+   "id": "MXN",
+   "name": "Mexican peso",
+   "central_bank": "Banco de México",
+   "ref": "EUR",
+   "held": false,
+   "rank": 4,
+   "policy_rate_pct": 6.25,
+   "carry_vs_euro_pts": 3.75,
+   "priced_change_pts": -0.0,
+   "return_3m_pct": -1.88,
+   "return_12m_pct": 3.93,
+   "vs_200d_pct": -2.17
+  },
+  {
+   "id": "GBP",
+   "name": "British pound",
+   "central_bank": "Bank of England",
+   "ref": "EUR",
+   "held": true,
+   "rank": 5,
+   "policy_rate_pct": 4.0,
+   "carry_vs_euro_pts": 1.5,
+   "priced_change_pts": null,
+   "return_3m_pct": 2.66,
+   "return_12m_pct": 5.43,
+   "vs_200d_pct": 2.87
+  },
+  {
+   "id": "CAD",
+   "name": "Canadian dollar",
+   "central_bank": "Bank of Canada",
+   "ref": "EUR",
+   "held": false,
+   "rank": 6,
+   "policy_rate_pct": 2.75,
+   "carry_vs_euro_pts": 0.25,
+   "priced_change_pts": 0.19,
+   "return_3m_pct": 5.17,
+   "return_12m_pct": 5.5,
+   "vs_200d_pct": 4.24
+  },
+  {
+   "id": "JPY",
+   "name": "Japanese yen",
+   "central_bank": "Bank of Japan",
+   "ref": "EUR",
+   "held": false,
+   "rank": 7,
+   "policy_rate_pct": 1.5,
+   "carry_vs_euro_pts": -1.0,
+   "priced_change_pts": 0.28,
+   "return_3m_pct": 3.32,
+   "return_12m_pct": 5.04,
+   "vs_200d_pct": 4.79
+  },
+  {
+   "id": "NZD",
+   "name": "New Zealand dollar",
+   "central_bank": "Reserve Bank of New Zealand",
+   "ref": "EUR",
+   "held": false,
+   "rank": 8,
+   "policy_rate_pct": 3.0,
+   "carry_vs_euro_pts": 0.5,
+   "priced_change_pts": 0.22,
+   "return_3m_pct": 1.65,
+   "return_12m_pct": 2.39,
+   "vs_200d_pct": 0.46
+  },
+  {
+   "id": "SEK",
+   "name": "Swedish krona",
+   "central_bank": "Riksbank",
+   "ref": "EUR",
+   "held": false,
+   "rank": 9,
+   "policy_rate_pct": 2.0,
+   "carry_vs_euro_pts": -0.5,
+   "priced_change_pts": -0.01,
+   "return_3m_pct": 0.72,
+   "return_12m_pct": -4.56,
+   "vs_200d_pct": -1.89
+  },
+  {
+   "id": "CHF",
+   "name": "Swiss franc",
+   "central_bank": "Swiss National Bank",
+   "ref": "EUR",
+   "held": false,
+   "rank": 10,
+   "policy_rate_pct": 0.0,
+   "carry_vs_euro_pts": -2.5,
+   "priced_change_pts": -0.0,
+   "return_3m_pct": 1.84,
+   "return_12m_pct": -1.33,
+   "vs_200d_pct": -0.4
+  }
+ ],
+ "held": [
+  "USD",
+  "NOK",
+  "GBP"
+ ],
+ "open_theses": []
+}

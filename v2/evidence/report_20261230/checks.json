@@ -1,0 +1,35 @@
+{
+ "report_date": "2026-12-30",
+ "commentary_source": {
+  "en": "ai:claude-sonnet:attempt1",
+  "nl": "ai:claude-sonnet:attempt1"
+ },
+ "commentary_problems": {
+  "en": [],
+  "nl": []
+ },
+ "render": {
+  "nl": {
+   "pages": 4,
+   "problems": [],
+   "warnings": []
+  },
+  "en": {
+   "pages": 4,
+   "problems": [],
+   "warnings": []
+  }
+ },
+ "price_checks": {
+  "USD": "verified",
+  "GBP": "verified",
+  "JPY": "verified",
+  "CHF": "verified",
+  "AUD": "verified",
+  "CAD": "verified",
+  "NZD": "verified",
+  "SEK": "verified",
+  "NOK": "verified",
+  "MXN": "verified"
+ }
+}

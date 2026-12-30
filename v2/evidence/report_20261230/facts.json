@@ -1,0 +1,1118 @@
+{
+ "report_date": "2026-12-30",
+ "track_record_start": "2026-01-07",
+ "first_live_week": "2026-12-16",
+ "portfolio": {
+  "value_eur": 111492.05,
+  "cash_eur": 1101.48,
+  "cash_pct": 1.0,
+  "foreign_pct": 99.0,
+  "n_positions": 3,
+  "week_return_pct": 0.43,
+  "since_start_return_pct": 11.53,
+  "benchmark_week_return_pct": 0.05,
+  "benchmark_since_start_return_pct": 2.19,
+  "difference_vs_benchmark_pts": 9.34,
+  "interest_week_eur": 89.69,
+  "interest_since_start_eur": 5082.93,
+  "costs_since_start_eur": 152.44,
+  "ecb_rate_pct": 2.5
+ },
+ "positions": [
+  {
+   "id": "GBP",
+   "name_nl": "Britse pond",
+   "name_en": "British pound",
+   "units": 29070.27,
+   "per_eur": 0.83448,
+   "value_eur": 34836.39,
+   "weight_pct": 31.2,
+   "rate_pct": 4.0,
+   "carry_pts": 1.5,
+   "spot_week_pct": 0.27,
+   "rank": 5,
+   "score": 56,
+   "trend": "up"
+  },
+  {
+   "id": "NOK",
+   "name_nl": "Noorse kroon",
+   "name_en": "Norwegian krone",
+   "units": 404396.55,
+   "per_eur": 10.6225,
+   "value_eur": 38069.81,
+   "weight_pct": 34.1,
+   "rate_pct": 4.5,
+   "carry_pts": 2.0,
+   "spot_week_pct": 0.02,
+   "rank": 2,
+   "score": 80,
+   "trend": "up"
+  },
+  {
+   "id": "USD",
+   "name_nl": "Amerikaanse dollar",
+   "name_en": "US dollar",
+   "units": 39722.19,
+   "per_eur": 1.0597,
+   "value_eur": 37484.37,
+   "weight_pct": 33.6,
+   "rate_pct": 4.125,
+   "carry_pts": 1.62,
+   "spot_week_pct": 0.76,
+   "rank": 1,
+   "score": 81,
+   "trend": "up"
+  }
+ ],
+ "trades": [],
+ "deferred": [],
+ "scan": [
+  {
+   "rank": 1,
+   "id": "USD",
+   "name_nl": "Amerikaanse dollar",
+   "name_en": "US dollar",
+   "score": 81,
+   "carry_pts": 1.62,
+   "return_3m_pct": 6.99,
+   "return_6m_pct": 8.45,
+   "return_12m_pct": 12.11,
+   "trend": "up",
+   "held": true
+  },
+  {
+   "rank": 2,
+   "id": "NOK",
+   "name_nl": "Noorse kroon",
+   "name_en": "Norwegian krone",
+   "score": 80,
+   "carry_pts": 2.0,
+   "return_3m_pct": 2.88,
+   "return_6m_pct": 6.78,
+   "return_12m_pct": 12.62,
+   "trend": "up",
+   "held": true
+  },
+  {
+   "rank": 3,
+   "id": "AUD",
+   "name_nl": "Australische dollar",
+   "name_en": "Australian dollar",
+   "score": 67,
+   "carry_pts": 2.35,
+   "return_3m_pct": -0.15,
+   "return_6m_pct": 1.62,
+   "return_12m_pct": 8.63,
+   "trend": "up",
+   "held": false
+  },
+  {
+   "rank": 4,
+   "id": "MXN",
+   "name_nl": "Mexicaanse peso",
+   "name_en": "Mexican peso",
+   "score": 56,
+   "carry_pts": 3.75,
+   "return_3m_pct": -1.88,
+   "return_6m_pct": -3.63,
+   "return_12m_pct": 3.93,
+   "trend": "down",
+   "held": false
+  },
+  {
+   "rank": 5,
+   "id": "GBP",
+   "name_nl": "Britse pond",
+   "name_en": "British pound",
+   "score": 56,
+   "carry_pts": 1.5,
+   "return_3m_pct": 2.66,
+   "return_6m_pct": 3.22,
+   "return_12m_pct": 5.43,
+   "trend": "up",
+   "held": true
+  },
+  {
+   "rank": 6,
+   "id": "CAD",
+   "name_nl": "Canadese dollar",
+   "name_en": "Canadian dollar",
+   "score": 54,
+   "carry_pts": 0.25,
+   "return_3m_pct": 5.17,
+   "return_6m_pct": 6.08,
+   "return_12m_pct": 5.5,
+   "trend": "up",
+   "held": false
+  },
+  {
+   "rank": 7,
+   "id": "JPY",
+   "name_nl": "Japanse yen",
+   "name_en": "Japanese yen",
+   "score": 41,
+   "carry_pts": -1.0,
+   "return_3m_pct": 3.32,
+   "return_6m_pct": 6.95,
+   "return_12m_pct": 5.04,
+   "trend": "up",
+   "held": false
+  },
+  {
+   "rank": 8,
+   "id": "NZD",
+   "name_nl": "Nieuw-Zeelandse dollar",
+   "name_en": "New Zealand dollar",
+   "score": 37,
+   "carry_pts": 0.5,
+   "return_3m_pct": 1.65,
+   "return_6m_pct": 1.51,
+   "return_12m_pct": 2.39,
+   "trend": "up",
+   "held": false
+  },
+  {
+   "rank": 9,
+   "id": "SEK",
+   "name_nl": "Zweedse kroon",
+   "name_en": "Swedish krona",
+   "score": 17,
+   "carry_pts": -0.5,
+   "return_3m_pct": 0.72,
+   "return_6m_pct": -2.21,
+   "return_12m_pct": -4.56,
+   "trend": "down",
+   "held": false
+  },
+  {
+   "rank": 10,
+   "id": "CHF",
+   "name_nl": "Zwitserse frank",
+   "name_en": "Swiss franc",
+   "score": 13,
+   "carry_pts": -2.5,
+   "return_3m_pct": 1.84,
+   "return_6m_pct": -1.25,
+   "return_12m_pct": -1.33,
+   "trend": "down",
+   "held": false
+  }
+ ],
+ "rates": [
+  {
+   "id": "EUR",
+   "bank": "ECB",
+   "rate_pct": 2.5,
+   "rate_3m_ago_pct": 2.5,
+   "rate_1y_ago_pct": 2.0,
+   "changed_on": "2026-09-16",
+   "spot_week_pct": null,
+   "spot_12m_pct": null,
+   "exp_3m_pct": 2.79,
+   "exp_month": "2026-11",
+   "exp_priced_pts": 0.26,
+   "exp_stale": false,
+   "stale": false
+  },
+  {
+   "id": "USD",
+   "bank": "Federal Reserve",
+   "rate_pct": 4.125,
+   "rate_3m_ago_pct": 3.875,
+   "rate_1y_ago_pct": 3.625,
+   "changed_on": "2026-12-10",
+   "spot_week_pct": 0.76,
+   "spot_12m_pct": 10.95,
+   "exp_3m_pct": 4.19,
+   "exp_month": "2026-11",
+   "exp_priced_pts": 0.28,
+   "exp_stale": false,
+   "stale": false
+  },
+  {
+   "id": "GBP",
+   "bank": "Bank of England",
+   "rate_pct": 4.0,
+   "rate_3m_ago_pct": 3.75,
+   "rate_1y_ago_pct": 3.75,
+   "changed_on": "2026-11-05",
+   "spot_week_pct": 0.27,
+   "spot_12m_pct": 4.4,
+   "exp_3m_pct": 3.62,
+   "exp_month": "2026-02",
+   "exp_priced_pts": -0.03,
+   "exp_stale": true,
+   "stale": false
+  },
+  {
+   "id": "JPY",
+   "bank": "Bank of Japan",
+   "rate_pct": 1.5,
+   "rate_3m_ago_pct": 1.25,
+   "rate_1y_ago_pct": 0.75,
+   "changed_on": "2026-12-21",
+   "spot_week_pct": 0.29,
+   "spot_12m_pct": 6.53,
+   "exp_3m_pct": 1.85,
+   "exp_month": "2026-11",
+   "exp_priced_pts": 0.28,
+   "exp_stale": false,
+   "stale": false
+  },
+  {
+   "id": "CHF",
+   "bank": "Swiss National Bank",
+   "rate_pct": 0.0,
+   "rate_3m_ago_pct": 0.0,
+   "rate_1y_ago_pct": 0.0,
+   "changed_on": "2025-06-20",
+   "spot_week_pct": 0.42,
+   "spot_12m_pct": 0.9,
+   "exp_3m_pct": -0.04,
+   "exp_month": "2026-11",
+   "exp_priced_pts": -0.0,
+   "exp_stale": false,
+   "stale": false
+  },
+  {
+   "id": "AUD",
+   "bank": "Reserve Bank of Australia",
+   "rate_pct": 4.85,
+   "rate_3m_ago_pct": 4.6,
+   "rate_1y_ago_pct": 3.6,
+   "changed_on": "2026-11-04",
+   "spot_week_pct": 0.41,
+   "spot_12m_pct": 7.17,
+   "exp_3m_pct": 4.93,
+   "exp_month": "2026-11",
+   "exp_priced_pts": 0.01,
+   "exp_stale": false,
+   "stale": false
+  },
+  {
+   "id": "CAD",
+   "bank": "Bank of Canada",
+   "rate_pct": 2.75,
+   "rate_3m_ago_pct": 2.25,
+   "rate_1y_ago_pct": 2.25,
+   "changed_on": "2026-12-10",
+   "spot_week_pct": 0.35,
+   "spot_12m_pct": 5.23,
+   "exp_3m_pct": 2.63,
+   "exp_month": "2026-11",
+   "exp_priced_pts": 0.19,
+   "exp_stale": false,
+   "stale": false
+  },
+  {
+   "id": "NZD",
+   "bank": "Reserve Bank of New Zealand",
+   "rate_pct": 3.0,
+   "rate_3m_ago_pct": 2.75,
+   "rate_1y_ago_pct": 2.25,
+   "changed_on": "2026-12-10",
+   "spot_week_pct": 0.31,
+   "spot_12m_pct": 2.37,
+   "exp_3m_pct": 3.19,
+   "exp_month": "2026-11",
+   "exp_priced_pts": 0.22,
+   "exp_stale": false,
+   "stale": false
+  },
+  {
+   "id": "SEK",
+   "bank": "Riksbank",
+   "rate_pct": 2.0,
+   "rate_3m_ago_pct": 1.75,
+   "rate_1y_ago_pct": 1.75,
+   "changed_on": "2026-11-11",
+   "spot_week_pct": -0.08,
+   "spot_12m_pct": -3.69,
+   "exp_3m_pct": 2.15,
+   "exp_month": "2026-11",
+   "exp_priced_pts": -0.01,
+   "exp_stale": false,
+   "stale": false
+  },
+  {
+   "id": "NOK",
+   "bank": "Norges Bank",
+   "rate_pct": 4.5,
+   "rate_3m_ago_pct": 4.5,
+   "rate_1y_ago_pct": 4.0,
+   "changed_on": "2026-09-25",
+   "spot_week_pct": 0.02,
+   "spot_12m_pct": 11.33,
+   "exp_3m_pct": 4.67,
+   "exp_month": "2026-11",
+   "exp_priced_pts": -0.01,
+   "exp_stale": false,
+   "stale": false
+  },
+  {
+   "id": "MXN",
+   "bank": "Banco de México",
+   "rate_pct": 6.25,
+   "rate_3m_ago_pct": 6.5,
+   "rate_1y_ago_pct": 7.0,
+   "changed_on": "2026-11-06",
+   "spot_week_pct": 1.35,
+   "spot_12m_pct": 0.01,
+   "exp_3m_pct": 6.63,
+   "exp_month": "2026-11",
+   "exp_priced_pts": -0.0,
+   "exp_stale": false,
+   "stale": false
+  }
+ ],
+ "outlook": [
+  {
+   "id": "GBP",
+   "held": true,
+   "rank": 5,
+   "keep_while_rank_at_most": 6,
+   "trend_gap_pct": 2.87,
+   "trend": "up"
+  },
+  {
+   "id": "NOK",
+   "held": true,
+   "rank": 2,
+   "keep_while_rank_at_most": 6,
+   "trend_gap_pct": 2.93,
+   "trend": "up"
+  },
+  {
+   "id": "USD",
+   "held": true,
+   "rank": 1,
+   "keep_while_rank_at_most": 6,
+   "trend_gap_pct": 7.97,
+   "trend": "up"
+  },
+  {
+   "id": "AUD",
+   "held": false,
+   "rank": 3,
+   "score": 67,
+   "trend": "up",
+   "trend_gap_pct": 0.58,
+   "score_needed_to_replace": 76
+  }
+ ],
+ "contribution_eur": [
+  {
+   "id": "NOK",
+   "eur": 5053.31
+  },
+  {
+   "id": "USD",
+   "eur": 2372.98
+  },
+  {
+   "id": "MXN",
+   "eur": 2156.91
+  },
+  {
+   "id": "AUD",
+   "eur": 1418.8
+  },
+  {
+   "id": "GBP",
+   "eur": 454.71
+  },
+  {
+   "id": "EUR",
+   "eur": 35.34
+  }
+ ],
+ "chart": [
+  {
+   "date": "2026-01-07",
+   "portfolio_index": 100.0,
+   "benchmark_index": 100.0
+  },
+  {
+   "date": "2026-01-14",
+   "portfolio_index": 100.55,
+   "benchmark_index": 100.04
+  },
+  {
+   "date": "2026-01-21",
+   "portfolio_index": 101.01,
+   "benchmark_index": 100.08
+  },
+  {
+   "date": "2026-01-28",
+   "portfolio_index": 101.62,
+   "benchmark_index": 100.12
+  },
+  {
+   "date": "2026-02-04",
+   "portfolio_index": 102.58,
+   "benchmark_index": 100.15
+  },
+  {
+   "date": "2026-02-11",
+   "portfolio_index": 103.09,
+   "benchmark_index": 100.19
+  },
+  {
+   "date": "2026-02-18",
+   "portfolio_index": 103.61,
+   "benchmark_index": 100.23
+  },
+  {
+   "date": "2026-02-25",
+   "portfolio_index": 103.87,
+   "benchmark_index": 100.27
+  },
+  {
+   "date": "2026-03-04",
+   "portfolio_index": 103.98,
+   "benchmark_index": 100.31
+  },
+  {
+   "date": "2026-03-11",
+   "portfolio_index": 104.94,
+   "benchmark_index": 100.35
+  },
+  {
+   "date": "2026-03-18",
+   "portfolio_index": 105.36,
+   "benchmark_index": 100.38
+  },
+  {
+   "date": "2026-03-25",
+   "portfolio_index": 103.59,
+   "benchmark_index": 100.42
+  },
+  {
+   "date": "2026-04-01",
+   "portfolio_index": 103.64,
+   "benchmark_index": 100.46
+  },
+  {
+   "date": "2026-04-08",
+   "portfolio_index": 104.69,
+   "benchmark_index": 100.5
+  },
+  {
+   "date": "2026-04-15",
+   "portfolio_index": 105.04,
+   "benchmark_index": 100.54
+  },
+  {
+   "date": "2026-04-22",
+   "portfolio_index": 106.13,
+   "benchmark_index": 100.58
+  },
+  {
+   "date": "2026-04-29",
+   "portfolio_index": 106.45,
+   "benchmark_index": 100.62
+  },
+  {
+   "date": "2026-05-06",
+   "portfolio_index": 106.76,
+   "benchmark_index": 100.65
+  },
+  {
+   "date": "2026-05-13",
+   "portfolio_index": 107.78,
+   "benchmark_index": 100.69
+  },
+  {
+   "date": "2026-05-20",
+   "portfolio_index": 107.62,
+   "benchmark_index": 100.73
+  },
+  {
+   "date": "2026-05-27",
+   "portfolio_index": 107.49,
+   "benchmark_index": 100.77
+  },
+  {
+   "date": "2026-06-03",
+   "portfolio_index": 107.95,
+   "benchmark_index": 100.81
+  },
+  {
+   "date": "2026-06-10",
+   "portfolio_index": 106.83,
+   "benchmark_index": 100.85
+  },
+  {
+   "date": "2026-06-17",
+   "portfolio_index": 107.26,
+   "benchmark_index": 100.89
+  },
+  {
+   "date": "2026-06-24",
+   "portfolio_index": 106.79,
+   "benchmark_index": 100.93
+  },
+  {
+   "date": "2026-07-01",
+   "portfolio_index": 106.27,
+   "benchmark_index": 100.97
+  },
+  {
+   "date": "2026-07-08",
+   "portfolio_index": 106.87,
+   "benchmark_index": 101.02
+  },
+  {
+   "date": "2026-07-15",
+   "portfolio_index": 107.68,
+   "benchmark_index": 101.06
+  },
+  {
+   "date": "2026-07-22",
+   "portfolio_index": 108.33,
+   "benchmark_index": 101.1
+  },
+  {
+   "date": "2026-07-29",
+   "portfolio_index": 108.07,
+   "benchmark_index": 101.15
+  },
+  {
+   "date": "2026-08-05",
+   "portfolio_index": 108.24,
+   "benchmark_index": 101.19
+  },
+  {
+   "date": "2026-08-12",
+   "portfolio_index": 108.98,
+   "benchmark_index": 101.23
+  },
+  {
+   "date": "2026-08-19",
+   "portfolio_index": 108.87,
+   "benchmark_index": 101.28
+  },
+  {
+   "date": "2026-08-26",
+   "portfolio_index": 109.44,
+   "benchmark_index": 101.32
+  },
+  {
+   "date": "2026-09-02",
+   "portfolio_index": 110.02,
+   "benchmark_index": 101.37
+  },
+  {
+   "date": "2026-09-09",
+   "portfolio_index": 110.65,
+   "benchmark_index": 101.41
+  },
+  {
+   "date": "2026-09-16",
+   "portfolio_index": 110.19,
+   "benchmark_index": 101.45
+  },
+  {
+   "date": "2026-09-23",
+   "portfolio_index": 110.09,
+   "benchmark_index": 101.5
+  },
+  {
+   "date": "2026-09-30",
+   "portfolio_index": 108.31,
+   "benchmark_index": 101.55
+  },
+  {
+   "date": "2026-10-07",
+   "portfolio_index": 110.17,
+   "benchmark_index": 101.6
+  },
+  {
+   "date": "2026-10-14",
+   "portfolio_index": 110.31,
+   "benchmark_index": 101.65
+  },
+  {
+   "date": "2026-10-21",
+   "portfolio_index": 110.37,
+   "benchmark_index": 101.7
+  },
+  {
+   "date": "2026-10-28",
+   "portfolio_index": 111.71,
+   "benchmark_index": 101.75
+  },
+  {
+   "date": "2026-11-04",
+   "portfolio_index": 110.67,
+   "benchmark_index": 101.79
+  },
+  {
+   "date": "2026-11-11",
+   "portfolio_index": 110.05,
+   "benchmark_index": 101.84
+  },
+  {
+   "date": "2026-11-18",
+   "portfolio_index": 110.54,
+   "benchmark_index": 101.89
+  },
+  {
+   "date": "2026-11-25",
+   "portfolio_index": 109.39,
+   "benchmark_index": 101.94
+  },
+  {
+   "date": "2026-12-02",
+   "portfolio_index": 110.62,
+   "benchmark_index": 101.99
+  },
+  {
+   "date": "2026-12-09",
+   "portfolio_index": 110.3,
+   "benchmark_index": 102.04
+  },
+  {
+   "date": "2026-12-16",
+   "portfolio_index": 110.04,
+   "benchmark_index": 102.09
+  },
+  {
+   "date": "2026-12-23",
+   "portfolio_index": 111.05,
+   "benchmark_index": 102.14
+  },
+  {
+   "date": "2026-12-30",
+   "portfolio_index": 111.53,
+   "benchmark_index": 102.19
+  }
+ ],
+ "rules": {
+  "trend_sma_days": 200,
+  "slots": 3,
+  "weight_each_pct": 33,
+  "hold_rank": 6,
+  "margin_pts": 20,
+  "max_changes_per_week": 2,
+  "band_pts": 3,
+  "cost_bps": 5,
+  "n_currencies": 10,
+  "max_foreign_pct": 99
+ },
+ "price_checks": {
+  "USD": "verified",
+  "GBP": "verified",
+  "JPY": "verified",
+  "CHF": "verified",
+  "AUD": "verified",
+  "CAD": "verified",
+  "NZD": "verified",
+  "SEK": "verified",
+  "NOK": "verified",
+  "MXN": "verified"
+ },
+ "theses": {
+  "available": true,
+  "source": "ai:claude-opus",
+  "problems": [
+   "world view 'The dollar is strong, but much good news': numbers not in the inputs",
+   "world view 'Markets look calm, but the foundation un': numbers not in the inputs",
+   "NOK: numbers not in the inputs: 200, 200"
+  ],
+  "regime": {
+   "key": "calm_dollar_strong",
+   "label_en": "Calm markets, strong dollar",
+   "label_nl": "Rustige markten, sterke dollar"
+  },
+  "view_date": "2026-12-30",
+  "worldview": [
+   {
+    "type": "monetary",
+    "now": "The Federal Reserve, Bank of Japan, Bank of Canada and Reserve Bank of New Zealand all raised rates in December (D02, D04, D07, D08). The ECB stands at 2.5% and is reported to be keeping the door open to further hikes in 2027 (D01, N48). The US 10-year yield is 5.056% (D14).",
+    "priced": "Money markets price a further 0.28 points for the Fed, 0.28 for the Bank of Japan, 0.26 for the ECB, 0.22 for New Zealand and 0.19 for Canada. They price almost nothing for Australia, Norway, Sweden, Switzerland and Mexico. The known rate gaps are therefore no edge; only deviations from these paths are.",
+    "breaks_if": "Weak growth or inflation data make the Fed or the ECB signal a pause, so that the priced hikes disappear.",
+    "evidence": [
+     "D01",
+     "D02",
+     "D04",
+     "D07",
+     "D08",
+     "D14",
+     "N48"
+    ],
+    "title_en": "Most central banks are tightening, and the ECB is among them",
+    "title_nl": "De meeste centrale banken verhogen de rente, ook de ECB"
+   },
+   {
+    "type": "commodities",
+    "now": "Brent fell 10.7% in one month and 16.5% in three months to 85.44 dollars (D15). Reports cite ample supplies, easing supply concerns and a battle for Middle East market share (N12, N27, N42).",
+    "priced": "Oil is still 38.0% higher than a year ago, and a lower price next year is already a published forecast (N57). The krone has kept its gains against the euro despite the recent fall in oil (D10).",
+    "breaks_if": "A new supply disruption or a producer agreement pushes Brent back up. One headline still speaks of an oil shock (N24).",
+    "evidence": [
+     "D15",
+     "N12",
+     "N27",
+     "N42",
+     "N57",
+     "D10",
+     "N24"
+    ],
+    "title_en": "Falling oil prices erode support for the oil currencies",
+    "title_nl": "Dalende olieprijzen ondergraven de steun voor olievaluta's"
+   },
+   {
+    "type": "currency",
+    "now": "The yen is near 163 per dollar while markets weigh intervention risk (N36). The Bank of Japan raised its rate to 1.5% in December (D04) and flagged concerns about the weak yen at that meeting (N06).",
+    "priced": "Money markets already price a further 0.28 points of tightening (D04). Yen buyers remain hesitant because of uncertainty about the Bank of Japan (N51).",
+    "breaks_if": "Tokyo tolerates further weakness against the dollar and the Bank of Japan signals a long pause.",
+    "evidence": [
+     "N36",
+     "N06",
+     "D04",
+     "N51"
+    ],
+    "title_en": "Japan is increasingly uneasy about the weak yen",
+    "title_nl": "Japan maakt zich steeds meer zorgen over de zwakke yen"
+   }
+  ],
+  "min_probability_pct": 52,
+  "score_horizon_weeks": 4,
+  "open": [
+   {
+    "id": "T003",
+    "instrument": "JPY",
+    "name": "Japanese yen",
+    "ref": "EUR",
+    "direction": "up",
+    "title_en": "Tokyo's concern about the weak yen leaves room for a recovery",
+    "title_nl": "Zorgen in Tokio over de zwakke yen bieden ruimte voor herstel",
+    "probability_pct": 50,
+    "horizon": "1m",
+    "stage": "rejected",
+    "created": "2026-12-30",
+    "note": null,
+    "review": "2027-01-27"
+   }
+  ],
+  "top": [
+   {
+    "id": "MXN",
+    "probability_pct": 54,
+    "ref": "EUR"
+   },
+   {
+    "id": "JPY",
+    "probability_pct": 54,
+    "ref": "EUR"
+   }
+  ],
+  "bottom": [
+   {
+    "id": "NOK",
+    "probability_pct": 44,
+    "ref": "EUR"
+   },
+   {
+    "id": "CHF",
+    "probability_pct": 47,
+    "ref": "EUR"
+   }
+  ],
+  "scores_all": [
+   {
+    "id": "MXN",
+    "name": "Mexican peso",
+    "ref": "EUR",
+    "probability_pct": 54,
+    "return_12m_pct": 3.93,
+    "held": false
+   },
+   {
+    "id": "JPY",
+    "name": "Japanese yen",
+    "ref": "EUR",
+    "probability_pct": 54,
+    "return_12m_pct": 5.04,
+    "held": false
+   },
+   {
+    "id": "USD",
+    "name": "US dollar",
+    "ref": "EUR",
+    "probability_pct": 53,
+    "return_12m_pct": 12.11,
+    "held": true
+   },
+   {
+    "id": "GBP",
+    "name": "British pound",
+    "ref": "EUR",
+    "probability_pct": 51,
+    "return_12m_pct": 5.43,
+    "held": true
+   },
+   {
+    "id": "AUD",
+    "name": "Australian dollar",
+    "ref": "EUR",
+    "probability_pct": 49,
+    "return_12m_pct": 8.63,
+    "held": false
+   },
+   {
+    "id": "CAD",
+    "name": "Canadian dollar",
+    "ref": "EUR",
+    "probability_pct": 48,
+    "return_12m_pct": 5.5,
+    "held": false
+   },
+   {
+    "id": "NZD",
+    "name": "New Zealand dollar",
+    "ref": "EUR",
+    "probability_pct": 48,
+    "return_12m_pct": 2.39,
+    "held": false
+   },
+   {
+    "id": "SEK",
+    "name": "Swedish krona",
+    "ref": "EUR",
+    "probability_pct": 48,
+    "return_12m_pct": -4.56,
+    "held": false
+   },
+   {
+    "id": "CHF",
+    "name": "Swiss franc",
+    "ref": "EUR",
+    "probability_pct": 47,
+    "return_12m_pct": -1.33,
+    "held": false
+   },
+   {
+    "id": "NOK",
+    "name": "Norwegian krone",
+    "ref": "EUR",
+    "probability_pct": 44,
+    "return_12m_pct": 12.62,
+    "held": true
+   }
+  ],
+  "new_this_week": 0,
+  "rejected_this_week": 1,
+  "score": {
+   "closed": 0,
+   "hits": 0,
+   "brier": null,
+   "brier_naive": null,
+   "rejected_closed": 0,
+   "rejected_hits": 0,
+   "start": "2026-12-23",
+   "verdict_after_weeks": 52
+  },
+  "cross_section": {
+   "weeks": 0,
+   "ic_claude": null,
+   "ic_momentum": null,
+   "claude_coef_pts": null,
+   "claude_coef_t": null,
+   "top_minus_bottom_pts": null
+  },
+  "shadow": {
+   "since": "2026-12-23",
+   "shadow_pct": 0.05,
+   "claude_top_pct": 0.7,
+   "momentum_top_pct": 0.49,
+   "benchmark_pct": 0.05,
+   "n_active": 0,
+   "top_n": 3
+  },
+  "cards": [
+   {
+    "id": "T003",
+    "status": "rejected",
+    "instrument": "JPY",
+    "name": "Japanese yen",
+    "ref": "EUR",
+    "direction": "up",
+    "horizon": "1m",
+    "probability": 0.505,
+    "probability_analyst": 0.54,
+    "probability_redteam": 0.47,
+    "title_en": "Tokyo's concern about the weak yen leaves room for a recovery",
+    "title_nl": "Zorgen in Tokio over de zwakke yen bieden ruimte voor herstel",
+    "driver_type": "currency",
+    "trigger": "The Bank of Japan flagged concerns about the weak yen at its December meeting (N06), while the yen nears 163 per dollar and markets weigh intervention (N36).",
+    "chain": [
+     {
+      "step": "The weak yen becomes a policy problem.",
+      "mechanism": "A weak currency raises import prices, which gives the Bank of Japan a reason to tighten sooner and the finance ministry a reason to act.",
+      "precedent": "In 2022 and 2024 Japan bought yen after rapid declines against the dollar."
+     },
+     {
+      "step": "The risk of holding bets against the yen increases.",
+      "mechanism": "Investors who borrow in yen face sudden losses if Tokyo intervenes or the next rate rise comes sooner, so some reduce their positions.",
+      "precedent": "In the summer of 2024 a rate rise and intervention were followed by a rapid unwinding of yen-funded positions."
+     },
+     {
+      "step": "The yen also rises against the euro.",
+      "mechanism": "Intervention is usually conducted against the dollar, but buying yen lifts it against other currencies too. Renewed share-market stress would add haven demand.",
+      "precedent": "The yen also strengthened against the euro during the 2024 unwinding."
+     }
+    ],
+    "priced_in": "A further 0.28 points of tightening is already priced, and the yen deposit returned 3.32% over three months. Intervention risk is openly discussed, but reports describe yen buyers as hesitant, so a forceful move does not appear fully priced.",
+    "falsified_if": [
+     "The yen weakens clearly beyond 163 per dollar without any action from Tokyo.",
+     "The Bank of Japan signals that it will wait a long time before the next rate rise.",
+     "The ECB signals faster tightening than money markets price."
+    ],
+    "counter_analyst": "The yen yields 1.0 point less than the euro, volatility is low and high US yields keep the dollar attractive. Without intervention or market stress, the yen could simply drift lower.",
+    "counter": "The yen is weak against the dollar, not against the euro: the yen deposit already returned 3.32% over three months and stands 4.79% above its 200-day average in euro terms, so much of the rebound this thesis wants has already happened. The Bank of Japan raised its rate to 1.5% only on 2026-12-21, which makes another step within one month unlikely, and a further 0.28 points is already priced. The euro side cancels that out: money markets price 0.26 points of ECB tightening and reports expect the ECB to keep the door open to more hikes, so the rate gap is barely expected to narrow. The holder also gives up 1.0 point of yearly interest compared with a euro deposit. Intervention risk is openly discussed near 163 per dollar, yet yen buyers are described as hesitant. Intervention would mainly hit the dollar, and part of the effect could show up as a stronger euro against the dollar rather than a stronger yen against the euro. With the VIX at 16.82, down from 21.96 a month ago, there is no panic forcing investors out of yen-funded positions. The US 10-year yield at 5.056% keeps those positions attractive. In the thesis's favour, a market panic would probably help the yen rather than hurt it, so the crash risk works for this position, and the monthly interest cost is small. That makes it close to a coin flip, slightly unfavourable without a trigger.",
+    "note": null,
+    "sources": [
+     {
+      "title": "BOJ Flagged Concerns Over Weak Yen During December Meeting - Bloomberg",
+      "summary": "BOJ Flagged Concerns Over Weak Yen During December Meeting    Bloomberg",
+      "source": "Bloomberg",
+      "date": "2026-12-28",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNVk0zZHRJcW5idENLcWxvR0NTMU1sRWx6NFpCRnBGZ1NkbW93eDVQYlRLejR4TENRVHlDampEVFdMam9zcDdPVGNYX1BrRzlRejFEWFVOemlDTEs5NEZCTDBwTWpWeGxnMEI3RndxUkRyaVNzcFRPSEwwdHMyMW92UGtaNXE5U0pLRkNuY2VKOW5EOC1icExlb2xoQlhzR3ZMSlJtQnFUS3hkQ043WEE?oc=5",
+      "feed": "News - Bank of Japan",
+      "nid": "N06"
+     },
+     {
+      "title": "Yen nears 163 per dollar as markets weigh intervention risk - Nation Thailand",
+      "summary": "",
+      "source": "Nation Thailand",
+      "date": "2026-12-28",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5FNVpnYTMxTlNMcHJrM3lhaGUzc1VzVEZUR29WMU44dHNDV0dhaFoxRWZfZzBVUl9RbnUxTFFBeVFKbkZvSXlnNkhmTHR5Z2lYN2R0MW00bDY3WXZpNDZmT2FHRHk0RmM?oc=5",
+      "feed": "News - Bank of Japan",
+      "nid": "N36"
+     },
+     {
+      "title": "Japanese Yen bulls seem hesitant as BoJ uncertainty counters intervention risk - FXStreet",
+      "summary": "",
+      "source": "FXStreet",
+      "date": "2026-12-29",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOQjF0LTVrOEJNLXM5Vk0xRC1KRjY5SXltMk9Pd2NhcmRITU9jVE9vTTFhaWMtWC1rRkNUM2pOMDVEa0Y5MGE5Q0lZRmZPRUpRMndYdmdPNTBuOW82X0NIWXJ1QmhCcnNGLUYzV1lhakd2enh4cVlVb3BzbXRZRGRfVTB0S2o4ZGQ1eUpBSE5mbDBhUTJqYzlkcDlnUFJ5RU5uVHQ0eFNwREtyVElJOFhMZFZtLWpOdkVQblRXeFNn?oc",
+      "feed": "News - Bank of Japan",
+      "nid": "N51"
+     },
+     {
+      "what": "Policy rate Bank of Japan (JPY, %)",
+      "value": 1.5,
+      "value_3m_ago": 1.25,
+      "value_1y_ago": 0.75,
+      "last_change": "2026-12-21",
+      "money_market_priced_change_pts": 0.28,
+      "vs_euro_week_pct": 0.29,
+      "vs_euro_12m_pct": 6.53,
+      "did": "D04"
+     },
+     {
+      "what": "S&P 500 (USD)",
+      "latest": 7331.44,
+      "change_1m_pct": -0.2,
+      "change_3m_pct": -4.2,
+      "change_12m_pct": 6.3,
+      "vs_200d_avg_pct": -1.0,
+      "did": "D13"
+     }
+    ],
+    "created": "2026-12-30",
+    "history": [
+     [
+      "2026-12-30",
+      0.505
+     ]
+    ]
+   }
+  ],
+  "view_sources": [
+   {
+    "title": "BOJ Flagged Concerns Over Weak Yen During December Meeting - Bloomberg",
+    "summary": "BOJ Flagged Concerns Over Weak Yen During December Meeting    Bloomberg",
+    "source": "Bloomberg",
+    "date": "2026-12-28",
+    "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNVk0zZHRJcW5idENLcWxvR0NTMU1sRWx6NFpCRnBGZ1NkbW93eDVQYlRLejR4TENRVHlDampEVFdMam9zcDdPVGNYX1BrRzlRejFEWFVOemlDTEs5NEZCTDBwTWpWeGxnMEI3RndxUkRyaVNzcFRPSEwwdHMyMW92UGtaNXE5U0pLRkNuY2VKOW5EOC1icExlb2xoQlhzR3ZMSlJtQnFUS3hkQ043WEE?oc=5",
+    "feed": "News - Bank of Japan",
+    "nid": "N06"
+   },
+   {
+    "title": "Easing Supply Concerns Knock Crude Oil Prices Lower - Nasdaq",
+    "summary": "Easing Supply Concerns Knock Crude Oil Prices Lower    Nasdaq",
+    "source": "Nasdaq",
+    "date": "2026-12-28",
+    "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOQ0d0cGJOZnVLMFBJbTFRT2ZuZmlJbmp2NWFMbHFtb0Rac3FEMEV1cUFCV05KOXVfNWd1bEREZ05PMlB4Zl9BRzhvdWc2b1I3ZWl2dVZzX0JmdVBsQktYU242My1WRlFtX09yanVNMWJkRm54OTF1YmFxN2Z0amU0QXd4UVc1dTY0Szlj?oc=5",
+    "feed": "News - oil",
+    "nid": "N12"
+   },
+   {
+    "title": "New Zealand Dollar slides on oil shock, Fed caution - FXStreet",
+    "summary": "New Zealand Dollar slides on oil shock, Fed caution    FXStreet",
+    "source": "FXStreet",
+    "date": "2026-12-29",
+    "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQUDV3dUJIMEVfZjhlaUtSdFZkWHl1VWxsZUVmcENEWkl2UnpWUVBSRHpDQUFMTWRxTzdvMFBhenFXRUdwZWhHWWdKS1dTTkFGcTFiUUVNYmJTMEFYYkx0dXY1eEpJbHE2TGRTM2lkbzg1cm1zcWxJVjlGX3pOcWFrSXhmVUNhckFBejNjRDNFR2tCS1p0cl8wLQ?oc=5",
+    "feed": "News - New Zealand",
+    "nid": "N24"
+   },
+   {
+    "title": "Battle for Mideast Oil Market Share Has Already Begun: Bousso - EnergyNow.com",
+    "summary": "",
+    "source": "EnergyNow.com",
+    "date": "2026-12-28",
+    "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNYzNlbW5PS2dkSmRGejhodlNsSU0ydk5jRmdWTkVtXzN3RWF1emdEcXVjdXFIRTExdVpnYi1YbWhGQTdCTzhnLVRBU0RXSm5WMkkyWEFoZ2U3U3NKeTFEei1zVlpoY05oWmV4NW16WkYtR0tJYkltYU5hWV9NV1lNWG96bEtDbHZUSkxVbERtcDg1anlCNHc?oc=5",
+    "feed": "News - oil",
+    "nid": "N27"
+   },
+   {
+    "title": "Yen nears 163 per dollar as markets weigh intervention risk - Nation Thailand",
+    "summary": "",
+    "source": "Nation Thailand",
+    "date": "2026-12-28",
+    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5FNVpnYTMxTlNMcHJrM3lhaGUzc1VzVEZUR29WMU44dHNDV0dhaFoxRWZfZzBVUl9RbnUxTFFBeVFKbkZvSXlnNkhmTHR5Z2lYN2R0MW00bDY3WXZpNDZmT2FHRHk0RmM?oc=5",
+    "feed": "News - Bank of Japan",
+    "nid": "N36"
+   },
+   {
+    "title": "Crude Oil Prices Decline on Dollar Strength and Ample Supplies - TradingView",
+    "summary": "",
+    "source": "TradingView",
+    "date": "2026-12-29",
+    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNTWpBamlvdDVLVHkzY0pQN0RnNllKVjd0U3lKZV9KYzlsdkt4a2dGeXFSQTgydkRvZXlaQ1lmWDN3RHlMcG9KaWtkdVdkbmExUmJSQzZ3SWt2MkROVnhSem1kN3VvS1VsNF96bEZ5LTR0THk0ckwwQmpyOTdkaGNBdzdjdHg0VHRaYzJ4TnJjQ0JVdFRwVDhqNkVSM2xINlh2V0Nrd1ZpTXVQWHJGbkVTcERFX0ttRHQ1TjlMRHhn?oc",
+    "feed": "News - oil",
+    "nid": "N42"
+   },
+   {
+    "title": "EUR/USD forecast: ECB set to keep door open to further hikes in 2027 - Forex.com",
+    "summary": "",
+    "source": "Forex.com",
+    "date": "2026-12-30",
+    "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQZHFmWVhIU2ZvTnRDMnh3eFpKWnpiUHhGNXdYdGM3eEIzRGRZQ2dERDFqcHZkcHBIXzZ4TC00MHF5T21ydFd4NkszZWhFd3RaTlFiSmFWRHo4Y1VKWEExdm90STFlWTBhRldGVUYxd2ZJRWZNbEdTTUxsQ3JSMC1UTURaZVB2WnQydEVoUTlJOFdLSW90aDN3SHdmMmRtRjVaUHVmb094N2FpcFR1Rzl5aS1TQV8?oc=5",
+    "feed": "News - ECB and euro",
+    "nid": "N48"
+   },
+   {
+    "title": "Japanese Yen bulls seem hesitant as BoJ uncertainty counters intervention risk - FXStreet",
+    "summary": "",
+    "source": "FXStreet",
+    "date": "2026-12-29",
+    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOQjF0LTVrOEJNLXM5Vk0xRC1KRjY5SXltMk9Pd2NhcmRITU9jVE9vTTFhaWMtWC1rRkNUM2pOMDVEa0Y5MGE5Q0lZRmZPRUpRMndYdmdPNTBuOW82X0NIWXJ1QmhCcnNGLUYzV1lhakd2enh4cVlVb3BzbXRZRGRfVTB0S2o4ZGQ1eUpBSE5mbDBhUTJqYzlkcDlnUFJ5RU5uVHQ0eFNwREtyVElJOFhMZFZtLWpOdkVQblRXeFNn?oc",
+    "feed": "News - Bank of Japan",
+    "nid": "N51"
+   },
+   {
+    "title": "Oil Price Forecast: Brent Gains 48% in 2026, but Could Fall to $77 Next Year - CryptoRank",
+    "summary": "",
+    "source": "CryptoRank",
+    "date": "2026-12-25",
+    "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxONHMxdzYzT3B0ekJrRnlnSnYyQ2VjSC0yTEpXd3EzYVZUWk80c0JUZS1SQmxqb1JLMXQ2b1FyeDhKcEFfVDN5a0FRRnZwQUp5SjBzaEd2N09DVng4cnYtc2hlNHZod0FKRWNubzUwZ0l3WnIwZ1B0NHppX3JORGttVnBKYXhib2tzbV94Y2pYMnRjbkE4c1dGdy16anNOZzZLSTB1ckxvdmgwZ1hRRW8w?oc=5",
+    "feed": "News - oil",
+    "nid": "N57"
+   }
+  ]
+ }
+}

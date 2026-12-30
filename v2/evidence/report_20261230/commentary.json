@@ -1,0 +1,38 @@
+{
+ "source": {
+  "en": "ai:claude-sonnet:attempt1",
+  "nl": "ai:claude-sonnet:attempt1"
+ },
+ "problems": {
+  "en": [],
+  "nl": []
+ },
+ "en": {
+  "headline": "Portfolio rose 0.43% this week; the rules made no trades.",
+  "what_happened": "The model portfolio rose 0.43% this week and 11.53% since the start, to 111492.05 euros. The benchmark, euros earning the ECB rate, returned 0.05% this week and 2.19% since the start.",
+  "why": "Since the start, the Norwegian krone contributed most at 5053.31 euros, followed by the US dollar at 2372.98 euros and the Mexican peso at 2156.91 euros. Interest earned over that period was 5082.93 euros.",
+  "what_we_do": "No trades this week. The US dollar ranks 1, the Norwegian krone 2 and the British pound 5, all within the hold limit of 6 and in upward trends. The Australian dollar scores 67, short of the 76 needed to replace a holding.",
+  "trades": [],
+  "markets": "Policy rates: ECB 2.5%, Federal Reserve 4.125% (changed 2026-12-10), Bank of England 4.0%, Norges Bank 4.5%. The Bank of Japan's rate is 1.5% (changed 2026-12-21). Against the euro this week, the dollar rose 0.76%, the pound 0.27% and the krone 0.02%.",
+  "outlook": "In November readings, the market leans towards hikes for the Federal Reserve (0.28) and the ECB (0.26), and shows almost no lean for Norges Bank (-0.01). The Bank of England reading is not current. The Federal Reserve and Bank of Japan (both 0.28) are priced to move most. The rules would act if a holding ranked below 6, lost its upward 200-day trend, or a candidate reached the score needed to replace one.",
+  "watch": [
+   "British pound: rank 5 against a hold limit of 6, 2.87% above trend.",
+   "Australian dollar: score 67, with 76 needed to replace a holding.",
+   "Norwegian krone: 2.93% above its 200-day trend."
+  ]
+ },
+ "nl": {
+  "headline": "Portefeuille steeg deze week 0,43%; de regels brengen geen wijzigingen aan.",
+  "what_happened": "De modelportefeuille steeg deze week 0,43%, tegenover 0,05% voor euro's tegen de ECB-rente. Sinds de start is dat 11,53% tegenover 2,19%. De eerste live week was die van 16 december.",
+  "why": "Sinds de start droegen de Noorse kroon (5053,31 euro), de Amerikaanse dollar (2372,98 euro) en de Mexicaanse peso (2156,91 euro) het meest bij. De rente leverde in die periode 5082,93 euro op.",
+  "what_we_do": "Er zijn deze week geen transacties. Het pond (rang 5), de kroon (rang 2) en de dollar (rang 1) staan binnen de houdgrens van rang 6 en hebben een stijgende trend. De regels houden ze daarom aan.",
+  "trades": [],
+  "markets": "De ECB-rente is 2,5%. De Federal Reserve (4,125%), Bank of Canada (2,75%) en Reserve Bank of New Zealand (3,0%) wijzigden op 10 december, de Bank of Japan (1,5%) op 21 december. Tegenover de euro steeg de dollar deze week 0,76% en de peso 1,35%; de Zweedse kroon daalde 0,08%.",
+  "outlook": "Met peilmaand november neigt de markt voor de Federal Reserve (0,28 punt) en de ECB (0,26 punt) naar verhogingen. Voor Norges Bank (-0,01) is er vrijwel geen richting; het cijfer voor de Bank of England is niet actueel. Van alle centrale banken zijn de Federal Reserve en de Bank of Japan (beide 0,28) het sterkst geprijsd. De regels komen onder meer in actie als een aangehouden munt onder rang 6 zakt of haar trend draait.",
+  "watch": [
+   "Het pond staat 2,87% boven zijn 200-daagse trend, de Noorse kroon 2,93%.",
+   "De Amerikaanse dollar staat 7,97% boven zijn 200-daagse trend.",
+   "De Australische dollar (rang 3) scoort 67; vervangen vraagt een score van 76."
+  ]
+ }
+}

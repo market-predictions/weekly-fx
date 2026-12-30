@@ -1,0 +1,206 @@
+{
+ "analyst": {
+  "worldview": [
+   {
+    "type": "monetary",
+    "title_en": "Most central banks are tightening, and the ECB is among them",
+    "title_nl": "De meeste centrale banken verhogen de rente, ook de ECB",
+    "now": "The Federal Reserve, Bank of Japan, Bank of Canada and Reserve Bank of New Zealand all raised rates in December (D02, D04, D07, D08). The ECB stands at 2.5% and is reported to be keeping the door open to further hikes in 2027 (D01, N48). The US 10-year yield is 5.056% (D14).",
+    "priced": "Money markets price a further 0.28 points for the Fed, 0.28 for the Bank of Japan, 0.26 for the ECB, 0.22 for New Zealand and 0.19 for Canada. They price almost nothing for Australia, Norway, Sweden, Switzerland and Mexico. The known rate gaps are therefore no edge; only deviations from these paths are.",
+    "breaks_if": "Weak growth or inflation data make the Fed or the ECB signal a pause, so that the priced hikes disappear.",
+    "evidence": [
+     "D01",
+     "D02",
+     "D04",
+     "D07",
+     "D08",
+     "D14",
+     "N48"
+    ]
+   },
+   {
+    "type": "currency",
+    "title_en": "The dollar is strong, but much good news is already priced",
+    "title_nl": "De dollar is sterk, maar veel goed nieuws is al ingeprijsd",
+    "now": "The dollar gained 10.95% against the euro over twelve months and 0.76% in the past week (D02). Headlines point to its best year since 2022 on the Fed rate outlook (N34), with haven demand after the US strike on Cuba as an extra push (N44).",
+    "priced": "The dollar deposit is 7.97% above its 200d average, and further Fed tightening is priced. The Cuba premium already began to fade when strike fears eased (N50).",
+    "breaks_if": "The Fed minutes (N02) or new data show clear reluctance to raise rates again, or the ECB sounds firmer than the Fed.",
+    "evidence": [
+     "D02",
+     "N34",
+     "N44",
+     "N50",
+     "N02"
+    ]
+   },
+   {
+    "type": "commodities",
+    "title_en": "Falling oil prices erode support for the oil currencies",
+    "title_nl": "Dalende olieprijzen ondergraven de steun voor olievaluta's",
+    "now": "Brent fell 10.7% in one month and 16.5% in three months to 85.44 dollars (D15). Reports cite ample supplies, easing supply concerns and a battle for Middle East market share (N12, N27, N42).",
+    "priced": "Oil is still 38.0% higher than a year ago, and a lower price next year is already a published forecast (N57). The krone has kept its gains against the euro despite the recent fall in oil (D10).",
+    "breaks_if": "A new supply disruption or a producer agreement pushes Brent back up. One headline still speaks of an oil shock (N24).",
+    "evidence": [
+     "D15",
+     "N12",
+     "N27",
+     "N42",
+     "N57",
+     "D10",
+     "N24"
+    ]
+   },
+   {
+    "type": "currency",
+    "title_en": "Japan is increasingly uneasy about the weak yen",
+    "title_nl": "Japan maakt zich steeds meer zorgen over de zwakke yen",
+    "now": "The yen is near 163 per dollar while markets weigh intervention risk (N36). The Bank of Japan raised its rate to 1.5% in December (D04) and flagged concerns about the weak yen at that meeting (N06).",
+    "priced": "Money markets already price a further 0.28 points of tightening (D04). Yen buyers remain hesitant because of uncertainty about the Bank of Japan (N51).",
+    "breaks_if": "Tokyo tolerates further weakness against the dollar and the Bank of Japan signals a long pause.",
+    "evidence": [
+     "N36",
+     "N06",
+     "D04",
+     "N51"
+    ]
+   },
+   {
+    "type": "risk_sentiment",
+    "title_en": "Markets look calm, but the foundation under shares is weakening",
+    "title_nl": "Markten ogen kalm, maar het fundament onder aandelen verzwakt",
+    "now": "The VIX fell from 21.96 to 16.82 in a month (D12), which supports carry currencies. Meanwhile the S&P 500 is down 4.2% over three months and sits 1.0% below its 200d average (D13). Copper is down 15.0% over three months (D16).",
+    "priced": "Expected volatility is below its twelve-month median of 17.48, so little stress is priced despite worries about AI shares (N59) and trade policy (N60).",
+    "breaks_if": "Shares recover convincingly and copper and iron ore turn up, which would favour the Australian dollar and the peso.",
+    "evidence": [
+     "D12",
+     "D13",
+     "D16",
+     "N59",
+     "N60"
+    ]
+   }
+  ],
+  "scores": {
+   "USD": 0.53,
+   "NOK": 0.44,
+   "AUD": 0.49,
+   "MXN": 0.54,
+   "GBP": 0.51,
+   "CAD": 0.48,
+   "JPY": 0.54,
+   "NZD": 0.48,
+   "SEK": 0.48,
+   "CHF": 0.47
+  },
+  "theses": [
+   {
+    "title": "Falling oil prices threaten the Norwegian krone's gains",
+    "title_nl": "Dalende olieprijzen bedreigen de winst van de Noorse kroon",
+    "instrument": "NOK",
+    "direction": "down",
+    "horizon": "1m",
+    "probability": 0.56,
+    "driver_type": "commodities",
+    "trigger": "Brent fell 10.7% in one month as supply concerns eased and supplies were reported as ample (D15, N12, N42), while the krone barely moved against the euro in the past week (D10).",
+    "evidence": [
+     "D15",
+     "N12",
+     "N42",
+     "N27",
+     "D10",
+     "D01"
+    ],
+    "chain": [
+     {
+      "step": "Ample supply and a battle for market share push the oil price down.",
+      "mechanism": "Producers competing for buyers have less reason to hold back output, so the risk premium in crude shrinks.",
+      "precedent": "In 2014 a fight for market share led to a long fall in oil prices."
+     },
+     {
+      "step": "Norway's terms of trade weaken.",
+      "mechanism": "Lower export income and weaker energy shares reduce investors' appetite for krone assets.",
+      "precedent": "The krone weakened against the euro during the oil price falls of 2014 and 2020."
+     },
+     {
+      "step": "The krone lags a euro deposit despite its higher interest rate.",
+      "mechanism": "Norges Bank is not expected to tighten further while the ECB is, so the rate gap may narrow. Over four weeks the extra interest is small compared with normal currency swings.",
+      "precedent": "In earlier oil declines the krone's exchange-rate loss outweighed its interest advantage."
+     }
+    ],
+    "priced_in": "Brent is already 11.1% below its 200d average, so part of the oil news is known. The krone deposit nevertheless returned 2.88% over three months and is 2.93% above its own 200d average, which suggests the currency has not fully followed oil. Markets price -0.01 points for Norges Bank against 0.26 for the ECB.",
+    "falsified_if": [
+     "Brent recovers its loss of the past month.",
+     "Norges Bank signals another rate rise that money markets do not price.",
+     "The krone keeps rising against the euro while oil falls further."
+    ],
+    "counter": "The krone has a rate advantage of 2.0 points and strong momentum, and oil is still 38.0% higher than a year ago. Calm markets also favour high-yielding currencies."
+   },
+   {
+    "title": "Tokyo's unease about the weak yen opens room for recovery",
+    "title_nl": "Onrust in Tokio over de zwakke yen biedt ruimte voor herstel",
+    "instrument": "JPY",
+    "direction": "up",
+    "horizon": "1m",
+    "probability": 0.54,
+    "driver_type": "currency",
+    "trigger": "The Bank of Japan flagged concerns about the weak yen at its December meeting (N06), while the yen nears 163 per dollar and markets weigh intervention (N36).",
+    "evidence": [
+     "N06",
+     "N36",
+     "N51",
+     "D04",
+     "D13"
+    ],
+    "chain": [
+     {
+      "step": "The weak yen becomes a policy problem.",
+      "mechanism": "A weak currency raises import prices, which gives the Bank of Japan a reason to tighten sooner and the finance ministry a reason to act.",
+      "precedent": "In 2022 and 2024 Japan bought yen after rapid declines against the dollar."
+     },
+     {
+      "step": "The risk of holding bets against the yen increases.",
+      "mechanism": "Investors who borrow in yen face sudden losses if Tokyo intervenes or the next rate rise comes sooner, so some reduce their positions.",
+      "precedent": "In the summer of 2024 a rate rise and intervention were followed by a rapid unwinding of yen-funded positions."
+     },
+     {
+      "step": "The yen also rises against the euro.",
+      "mechanism": "Intervention is usually conducted against the dollar, but buying yen lifts it against other currencies too. Renewed share-market stress would add haven demand.",
+      "precedent": "The yen also strengthened against the euro during the 2024 unwinding."
+     }
+    ],
+    "priced_in": "A further 0.28 points of tightening is already priced, and the yen deposit returned 3.32% over three months. Intervention risk is openly discussed, but reports describe yen buyers as hesitant, so a forceful move does not appear fully priced.",
+    "falsified_if": [
+     "The yen weakens clearly beyond 163 per dollar without any action from Tokyo.",
+     "The Bank of Japan signals that it will wait a long time before the next rate rise.",
+     "The ECB signals faster tightening than money markets price."
+    ],
+    "counter": "The yen yields 1.0 point less than the euro, volatility is low and high US yields keep the dollar attractive. Without intervention or market stress, the yen could simply drift lower."
+   }
+  ]
+ },
+ "reviews": {
+  "new:JPY": {
+   "key": "new:JPY",
+   "verdict": "keep",
+   "probability": 0.47,
+   "counter": "The yen is weak against the dollar, not against the euro: the yen deposit already returned 3.32% over three months and stands 4.79% above its 200-day average in euro terms, so much of the rebound this thesis wants has already happened. The Bank of Japan raised its rate to 1.5% only on 2026-12-21, which makes another step within one month unlikely, and a further 0.28 points is already priced. The euro side cancels that out: money markets price 0.26 points of ECB tightening and reports expect the ECB to keep the door open to more hikes, so the rate gap is barely expected to narrow. The holder also gives up 1.0 point of yearly interest compared with a euro deposit. Intervention risk is openly discussed near 163 per dollar, yet yen buyers are described as hesitant. Intervention would mainly hit the dollar, and part of the effect could show up as a stronger euro against the dollar rather than a stronger yen against the euro. With the VIX at 16.82, down from 21.96 a month ago, there is no panic forcing investors out of yen-funded positions. The US 10-year yield at 5.056% keeps those positions attractive. In the thesis's favour, a market panic would probably help the yen rather than hurt it, so the crash risk works for this position, and the monthly interest cost is small. That makes it close to a coin flip, slightly unfavourable without a trigger.",
+   "evidence": [
+    "N06",
+    "N36",
+    "N48",
+    "N51",
+    "D01",
+    "D04",
+    "D12",
+    "D14"
+   ],
+   "title_en": "Tokyo's concern about the weak yen leaves room for a recovery",
+   "title_nl": "Zorgen in Tokio over de zwakke yen bieden ruimte voor herstel"
+  }
+ },
+ "rejected": [
+  "world view 'The dollar is strong, but much good news': numbers not in the inputs",
+  "world view 'Markets look calm, but the foundation un': numbers not in the inputs",
+  "NOK: numbers not in the inputs: 200, 200"
+ ]
+}
