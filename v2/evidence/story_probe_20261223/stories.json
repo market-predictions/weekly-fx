@@ -13,16 +13,16 @@
     "horizon": "1m",
     "direction": "down",
     "nl": {
-     "title": "Waarschuwing: rentepauze kan het pond raken",
-     "text": "De Bank of England hield onverwacht de rente vast [N04], terwijl de ECB verhoogde [N16]. Het pond daalde [N18]. Als beleggers minder Britse verhogingen verwachten, kan het achterblijven bij de euro. Het renteverschil met de euro kan in paniek snel door koersverlies verdampen. De portefeuille houdt ponden. Dit idee doorstond de tegencontrole niet; het is informatie, de regels beslissen. Kans: 0,51 op één maand.",
-     "counter": "Het pond staat over de week nog 0,26% hoger en de trend wijst omhoog.",
-     "wrong_if": "De Bank of England noemt verhoging slechts uitgesteld, of de ECB sluit verdere verhoging uit."
+     "title": "Britse rentepauze kan het pond kwetsbaar maken",
+     "text": "De Bank of England hield de rente onverwacht vast [N04], terwijl de ECB verhoogde en meer openliet [N16]. Daardoor kan het verwachte renteverschil met de euro krimpen. Het pond (GBP) zou dan kunnen achterblijven. Raken markten in paniek, dan kan een koersval de extra rente snel wegvagen. Deze waarschuwing doorstond de kritische toets niet. Ze is informatie; de regels beslissen.",
+     "counter": "Ondanks de schok staat het pond over de week nog 0,26% hoger tegenover de euro.",
+     "wrong_if": "De Bank of England noemt verhoging slechts uitgesteld, of Britse inflatie valt duidelijk hoger uit."
     },
     "en": {
-     "title": "Warning: rate pause could hurt the pound",
-     "text": "The Bank of England unexpectedly held rates [N04], while the ECB raised them [N16]. The pound fell [N18]. If investors expect fewer UK hikes, it could lag the euro. In a panic, currency losses can quickly wipe out the rate gap with the euro. The portfolio holds pounds. This idea failed the red team; it is information, and the rules decide. Probability: 0.51 over one month.",
-     "counter": "The pound is still up 0.26% over the week and its trend points up.",
-     "wrong_if": "The Bank of England calls a hike merely delayed, or the ECB rules out another."
+     "title": "UK rate pause could leave pound exposed",
+     "text": "The Bank of England unexpectedly held rates [N04], while the ECB raised them and left room for more [N16]. The expected rate gap with the euro could therefore shrink. The pound (GBP) might then lag. If markets panic, a falling exchange rate could quickly wipe out the extra interest. This warning did not pass the red team. It is information; the rules decide.",
+     "counter": "Despite the surprise, the pound is still up 0.26% against the euro over the week.",
+     "wrong_if": "The Bank of England signals a hike is merely delayed, or UK inflation surprises clearly upward."
     }
    },
    {
@@ -35,20 +35,20 @@
     "horizon": null,
     "direction": null,
     "nl": {
-     "title": "Centrale banken verrassen in verschillende richtingen",
-     "text": "De Britse centrale bank pauzeerde onverwacht en zachte Canadese inflatie temperde renteverwachtingen. De Mexicaanse inflatie piekte op een tweejaarshoogte, Australië waarschuwde voor hardnekkige inflatie en Nieuw-Zeeland noemde zijn zwakke munt een probleem. Voor Mexico en Australië is bijna niets ingeprijsd. Daar zouden renteverhogende verrassingen de peso en Australische dollar het meest kunnen steunen, al moeten ze opboksen tegen een verkrappende ECB.",
-     "counter": "In een paniek kunnen deze munten hard vallen, ongeacht wat hun centrale banken doen.",
-     "wrong_if": "De Mexicaanse of Australische centrale bank kijkt door de inflatie heen en verlaagt de rente."
+     "title": "ECB legt de lat hoger voor valuta's",
+     "text": "De ECB verhoogde in december de rente en hield de deur open voor meer, omdat de inflatie oploopt [N16]. Volgens het nieuws is de rente nu 2,75% [N44]; de datareeks toont nog 2,5%. Het renteverschil met de euro kan dus kleiner zijn dan vermeld. De geldmarkt rekent op 0,26 punt ECB-verandering, mogelijk deels de al aangekondigde stap. Komt er meer, dan moeten andere valuta's meer bieden.",
+     "counter": "Ook voor de Amerikaanse centrale bank is 0,28 punt ingeprijsd; de ECB staat niet alleen.",
+     "wrong_if": "ECB-sprekers temperen de kans op verhoging, of de inflatie in de eurozone koelt duidelijk af."
     },
     "en": {
-     "title": "Central banks surprise in different directions",
-     "text": "The Bank of England paused unexpectedly and soft Canadian inflation cooled rate expectations. Mexican inflation hit a two-year high, Australia warned of sticky inflation and New Zealand called its weak currency a problem. Almost nothing is priced for Mexico and Australia. Hawkish surprises there could help the peso and Australian dollar most, though they must compete with a tightening ECB.",
-     "counter": "In a panic these currencies can fall hard, whatever their central banks do.",
-     "wrong_if": "Mexico's or Australia's central bank looks through inflation and cuts rates."
+     "title": "ECB raises the bar for other currencies",
+     "text": "The ECB raised rates in December and left the door open to more as inflation rises [N16]. News reports put the key rate at 2.75% [N44]; the data feed still shows 2.5%. The rate gap with the euro may therefore be smaller than listed. The money market prices 0.26 points of ECB change, possibly partly the announced step. If more follows, other currencies must offer more.",
+     "counter": "The US central bank also has 0.28 points priced, so the ECB is not alone.",
+     "wrong_if": "ECB speakers play down another hike, or euro area inflation cools clearly."
     }
    },
    {
-    "key": "driver:monetary",
+    "key": "driver:risk_sentiment",
     "status": "driver",
     "rejected": false,
     "instrument": null,
@@ -57,20 +57,20 @@
     "horizon": null,
     "direction": null,
     "nl": {
-     "title": "Centrale banken verrassen in verschillende richtingen",
-     "text": "De Britse centrale bank pauzeerde onverwacht en zachte Canadese inflatie temperde renteverwachtingen. De Mexicaanse inflatie piekte op een tweejaarshoogte, Australië waarschuwde voor hardnekkige inflatie en Nieuw-Zeeland noemde zijn zwakke munt een probleem. Voor Mexico en Australië is bijna niets ingeprijsd. Daar zouden renteverhogende verrassingen de peso en Australische dollar het meest kunnen steunen, al moeten ze opboksen tegen een verkrappende ECB.",
-     "counter": "In een paniek kunnen deze munten hard vallen, ongeacht wat hun centrale banken doen.",
-     "wrong_if": "De Mexicaanse of Australische centrale bank kijkt door de inflatie heen en verlaagt de rente."
+     "title": "Minder beursangst helpt valuta's met hogere rente",
+     "text": "De onrust is weggeëbd. De VIX, een graadmeter voor beursangst, daalde in een maand van 26,62 naar 15,68. Amerikaanse aandelen beleefden hun beste vierdaagse rally sinds april 2025 [N54]. De Noorse kroon en Australische dollar wonnen deze week 1,99% en 1,74% op de euro. Aanhoudende rust kan zulke valuta's verder helpen. Bij nieuwe paniek kan koersverlies hun rentevoordeel snel wegvagen.",
+     "counter": "Veel van de opluchting is mogelijk al verwerkt in de sterke weekwinsten.",
+     "wrong_if": "De VIX stijgt weer boven zijn jaarmediaan van 17,49 en aandelen dalen opnieuw."
     },
     "en": {
-     "title": "Central banks surprise in different directions",
-     "text": "The Bank of England paused unexpectedly and soft Canadian inflation cooled rate expectations. Mexican inflation hit a two-year high, Australia warned of sticky inflation and New Zealand called its weak currency a problem. Almost nothing is priced for Mexico and Australia. Hawkish surprises there could help the peso and Australian dollar most, though they must compete with a tightening ECB.",
-     "counter": "In a panic these currencies can fall hard, whatever their central banks do.",
-     "wrong_if": "Mexico's or Australia's central bank looks through inflation and cuts rates."
+     "title": "Calmer markets favour higher-yielding currencies",
+     "text": "Stress has faded. The VIX, a gauge of market fear, fell from 26.62 to 15.68 in a month. US shares posted their best four-day rally since April 2025 [N54]. The Norwegian krone and Australian dollar gained 1.99% and 1.74% against the euro this week. Lasting calm could help such currencies further. In a new panic, exchange losses could quickly wipe out their interest advantage.",
+     "counter": "Much of the relief may already be reflected in the strong weekly gains.",
+     "wrong_if": "The VIX climbs back above its yearly median of 17.49 and shares fall again."
     }
    }
   ],
   "problems": [],
-  "source": "ai:claude-sonnet:attempt2"
+  "source": "ai:claude-sonnet:attempt1"
  }
 }
